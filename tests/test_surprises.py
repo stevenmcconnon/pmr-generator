@@ -1,6 +1,7 @@
 """Inputs the system has not seen: extra files, missing files, bad rows, another quarter, another client.
 Each run must end in a draft or a readable failure report, never a traceback, and never an invented figure."""
 
+import io
 import json
 import re
 import shutil
@@ -489,3 +490,54 @@ def test_a_deck_exported_to_pdf_has_its_vector_charts_read_from_the_rendered_pag
     from pmr.review_app import create_app
     image = create_app(package, out.parent).test_client().get(f"/chart-image?run=CPERS_4Q25&claim={chart[0]['id']}")
     assert image.status_code == 200 and image.data.startswith(b"\x89PNG")
+
+
+def test_a_limit_stated_as_a_formula_is_not_reduced_to_its_first_figure(tmp_path):
+    from pmr import prior_report
+    doc = pymupdf.open()
+    doc.new_page().insert_text((72, 72), "Performance Measurement Report\nFirst Quarter 2026")
+    doc.new_page().insert_textbox((72, 72, 540, 400), (
+        "Exposure to each property type is limited to the greater of 40% or the index weight plus 10%, except the "
+        "Other sector which has a maximum limit of 25%."))
+    doc.new_page().insert_text((72, 72), "Disclosure")
+    doc.save(tmp_path / "prior.pdf")
+    prior = prior_report.load(tmp_path / "prior.pdf", "prior.pdf")
+    assert prior.guideline("sector") is None
+    assert {"limit_formula_sector", "limit_missing_sector"} <= {i.code for i in prior.issues}
+
+
+def test_native_charts_are_read_from_their_own_data_and_grouped_pictures_are_found(package, tmp_path):
+    from pptx.chart.data import CategoryChartData
+    from pptx.enum.chart import XL_CHART_TYPE
+    from pmr import documents, narrative
+    deck = package / "market_outlook_4Q25.pptx"
+    prs = Presentation(deck)
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    data = CategoryChartData(number_format="0.0%")
+    data.categories = ["1-Yr", "3-Yr", "5-Yr"]
+    data.add_series("Office", (0.047, -0.021, 0.013))
+    frame = slide.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(1), Inches(1), Inches(6), Inches(4), data)
+    frame.chart.value_axis.tick_labels.number_format = "0.0%"
+    frame.chart.value_axis.tick_labels.number_format_is_linked = False
+    frame.chart.has_title = True
+    frame.chart.chart_title.text_frame.text = "Office total return"
+    picture = next(sh for s in prs.slides for sh in s.shapes if sh.shape_type == 13)
+    group = slide.shapes.add_group_shape()
+    group.shapes.add_picture(io.BytesIO(picture.image.blob), Inches(1), Inches(5))
+    prs.save(deck)
+
+    last = documents.read_deck(deck)[-1]
+    assert len(last.images) == 1  # the picture inside the group
+    points = [(e.point.series, e.point.label, e.point.value, e.point.unit) for e in narrative.chart_data([last], deck.name)]
+    assert points == [("Office", "1-Yr", 4.7, "%"), ("Office", "3-Yr", -2.1, "%"), ("Office", "5-Yr", 1.3, "%")]
+
+    monkey = pytest.MonkeyPatch()
+    monkey.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkey.delenv("OPENAI_API_KEY", raising=False)
+    try:  # no model at all: the stored numbers still reach the market table, each awaiting a named confirmation
+        review = pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
+    finally:
+        monkey.undo()
+    chart = [c for c in _manifest(pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25"))["claims"] if c["kind"] == "chart"]
+    assert [c["display"] for c in chart] == ["4.7%", "-2.1%", "1.3%"] and "embedded data" in chart[0]["sources"][0]["note"]
+    assert review["blockers"] == 0 and any(i["code"] == "chart_value" and i["needs_ack"] for i in review["issues"])

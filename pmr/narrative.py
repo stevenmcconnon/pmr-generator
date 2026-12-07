@@ -55,11 +55,13 @@ class ChartPoint:
     unit: str
     estimated: bool
     exhibit: int
-    readers: int
+    readers: int  # models that read the image; 0 when code read a native chart's own data
 
     def evidence(self, deck: str, slide: int) -> Evidence:
         method = "two models within tolerance" if self.readers == 2 else "one model"
-        src = Source(deck, slide=slide, note=f"exhibit {self.exhibit}: {self.title}; read from the image by {method}")
+        note = f"exhibit {self.exhibit}: {self.title}; read from the image by {method}" if self.readers else \
+            f"chart {self.exhibit}: {self.title}; read by code from the chart's embedded data"
+        src = Source(deck, slide=slide, note=note)
         value = _shown(self.value, self.unit)
         estimate = " (estimated from the axis)" if self.estimated else ""
         return Evidence("", f"Slide {slide} exhibit “{self.title}” — {self.series}, {self.label}: {value}{estimate}",
@@ -196,7 +198,7 @@ def read_charts(slides: list[Slide], deck: str, llm: LLM, tolerance: float) -> t
         for s in reading["series"]:
             # Pick before filtering. An unconfirmed endpoint cannot silently become an interior point.
             points = s["points"]
-            for p in (points if len(points) <= 4 else [points[0], points[-1]]):
+            for p in _selected(points):
                 match = check.get((series_key(s), canonical(p["label"])[0]))
                 estimated = not p["printed"] or (match is not None and not match["printed"])
                 v = round(p["value"], 1) if estimated else p["value"]
@@ -214,6 +216,18 @@ def read_charts(slides: list[Slide], deck: str, llm: LLM, tolerance: float) -> t
                                 "outside the chart's axis.", "Market Update",
                                 sources=[Source(deck, slide=slide.number, note=f"exhibit {n}")]))
     return out, issues
+
+
+def _selected(points: list) -> list:
+    """Every point of a short series; the first and last of a longer one."""
+    return points if len(points) <= 4 else [points[0], points[-1]]
+
+
+def chart_data(slides: list[Slide], deck: str) -> list[Evidence]:
+    """Points from native chart objects, whose numbers are stored in the deck and need no model."""
+    return [ChartPoint(chart["title"], name, label, value, chart["unit"], False, n, 0).evidence(deck, slide.number)
+            for slide in slides for n, chart in enumerate(slide.charts, start=1)
+            for name, points in chart["series"] for label, value in _selected(points)]
 
 
 def replay_charts(snapshot: dict, deck: str, deck_hash: str, slides: list[Slide]) -> list[Evidence]:

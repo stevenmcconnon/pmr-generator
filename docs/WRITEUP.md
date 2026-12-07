@@ -93,7 +93,8 @@ available.
 Three inputs outside the sample's shape are handled with a named confirmation, not a failure. Guideline
 limits written as sentences are read where the prior report has no compliance table. A scanned manager
 report is transcribed by a model and used for wording only, because a transcribed figure is ungrounded.
-A deck exported to PDF has its pages rendered so charts drawn as vectors are read like images. Scans
-are not read without a key, and a limit stated as a formula is read only as its first figure.
+A deck exported to PDF has its pages rendered so charts drawn as vectors are read like images, and a
+native PowerPoint chart is read by code from its stored data. Scans are not read without a key. A limit
+stated as a formula is flagged and not applied, so that check blocks.
 A next improvement would be a deterministic extraction method for
 common chart layouts so re-created market figures are less dependent on model readings.

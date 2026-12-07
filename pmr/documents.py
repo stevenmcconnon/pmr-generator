@@ -53,6 +53,7 @@ class Slide:
     title: str
     text: str
     images: list[tuple[bytes, str]] = field(default_factory=list)  # (bytes, media type)
+    charts: list[dict] = field(default_factory=list)  # native chart objects: title, unit, series [(name, [(label, value)])]
 
 
 def read_pdf(path: Path, rel: str) -> Doc:
@@ -100,7 +101,38 @@ def read_deck(path: Path | BytesIO) -> list[Slide]:
                 slides.append(Slide(i, texts[0] if texts else "", "\n".join(texts), images))
         return slides
     for i, s in enumerate(Presentation(BytesIO(data)).slides, start=1):
-        texts = [sh.text_frame.text.strip() for sh in s.shapes if sh.has_text_frame and sh.text_frame.text.strip()]
-        images = [(sh.image.blob, sh.image.content_type) for sh in s.shapes if sh.shape_type == MSO_SHAPE_TYPE.PICTURE]
-        slides.append(Slide(i, texts[0] if texts else "", "\n".join(texts), images))
+        shapes = list(_leaves(s.shapes))
+        texts = [sh.text_frame.text.strip() for sh in shapes if sh.has_text_frame and sh.text_frame.text.strip()]
+        images = [(sh.image.blob, sh.image.content_type) for sh in shapes if sh.shape_type == MSO_SHAPE_TYPE.PICTURE]
+        title = texts[0] if texts else ""
+        charts = [c for sh in shapes if getattr(sh, "has_chart", False) and (c := _chart_data(sh.chart, title))]
+        slides.append(Slide(i, title, "\n".join(texts), images, charts))
     return slides
+
+
+def _leaves(shapes):
+    """Every shape on a slide, including those inside groups."""
+    for sh in shapes:
+        if sh.shape_type == MSO_SHAPE_TYPE.GROUP:
+            yield from _leaves(sh.shapes)
+        else:
+            yield sh
+
+
+def _chart_data(chart, slide_title: str) -> dict | None:
+    """The numbers stored in a native PowerPoint chart: exact, so no model is needed to read them."""
+    try:
+        plot = chart.plots[0]
+        labels = [str(c) for c in plot.categories]
+        series = [(s.name, [(lb, float(v)) for lb, v in zip(labels, s.values) if v is not None]) for s in plot.series]
+    except (IndexError, TypeError, ValueError, AttributeError):  # scatter and other chart kinds without categories
+        return None
+    try:
+        fmt = chart.value_axis.tick_labels.number_format or ""
+    except (ValueError, AttributeError):
+        fmt = ""
+    percent = "%" in fmt and "\\%" not in fmt and '"%"' not in fmt  # a true percent format stores 0.047 for 4.7%
+    series = [(name, [(lb, round(v * 100 if percent else v, 4)) for lb, v in pts]) for name, pts in series if pts]
+    title = chart.chart_title.text_frame.text.strip() if chart.has_title and chart.chart_title.has_text_frame else ""
+    return {"title": title or slide_title, "unit": "%" if "%" in fmt else "$" if "$" in fmt else "", "series": series} \
+        if series else None

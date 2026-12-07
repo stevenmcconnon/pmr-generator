@@ -120,6 +120,13 @@ def _prose_guidelines(prior: Prior, rel: str) -> None:
         if not found:
             continue
         page_no, sentence, m = found
+        if re.search(r"\b(?:greater|lesser|higher|lower) of\b|\bwhichever\b", sentence, re.I):
+            # "the greater of 40% or the index plus 10%" is not one number; applying its first figure could print a
+            # breach that is not one. The missing-limit blocker below then stands, with this as the reason.
+            prior.issues.append(Issue("warning", f"limit_formula_{kind}", f"The {name.lower()} limit on page {page_no} of "
+                                      f"{rel} is stated as a formula and was not applied: “{sentence[:200]}”", "Compliance",
+                                      sources=[Source(rel, page=page_no)]))
+            continue
         tail = sentence[m.start(m.lastindex):]  # "50% for the Core portfolio and 75% for the Tactical portfolio"
         limits = [float(x) for x in re.findall(_PCT, tail)]
         sleeves = [w.lower() for w in re.findall(r"%\s*(?:[a-z-]+\s+){0,2}?(?:for|in|on)\s+(?:the\s+)?([A-Za-z-]+)", tail)]
