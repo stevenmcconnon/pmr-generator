@@ -144,10 +144,11 @@ def peek(path: Path) -> tuple[str, Quarter | None, bool] | None:
         ws = _sheet(wb, c.SHEET_FUNDING)
         if ws is None:
             return None
-        head = [v for row in ws.iter_rows(max_row=12, values_only=True) for v in row if isinstance(v, str)]
-        name = _client_name(head)
+        head = [v for row in ws.iter_rows(max_row=3, values_only=True) for v in row if isinstance(v, str)]
         quarter = next((q for q in map(Quarter.in_text, head) if q), None)
-        return name, quarter, any(norm(v) == "investment" for v in head)
+        # the fund table starts wherever the summary above it ends, so look down the whole first column
+        has_data = any(isinstance(v, str) and norm(v) == "investment" for (v,) in ws.iter_rows(max_col=1, values_only=True))
+        return _client_name(head), quarter, has_data
     finally:
         wb.close()
 

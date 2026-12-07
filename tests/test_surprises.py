@@ -173,3 +173,35 @@ def test_figures_are_looked_for_on_their_own_page(golden):
     claims = _manifest(folder)["claims"]
     assert next(c["page"] for c in claims if c["text"] == "open approvals") == 3  # not the "2" in "2025" on the cover
     assert all(c["page"] >= 11 for c in claims if c["section"].startswith("Appendix"))
+
+
+def test_a_longer_performance_summary_does_not_hide_the_fund_table(package, tmp_path):
+    """Found on a published report: several index rows sit above the fund table, pushing it down the sheet."""
+    def change(wb):
+        ws = wb["FundingStatus(Agg)"]
+        ws.insert_rows(10, amount=8)
+        for r in range(10, 16):
+            ws.cell(r, 1, f"Index {r}")
+            ws.cell(r, 2, 1.0)
+    _edit(package / "flash_4Q25.xlsx", change)
+    review = pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
+    assert review["blockers"] == 0  # as on the untouched package
+    assert "$436.1M" in _pdf_text(pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25"), review)
+
+
+def test_prior_report_in_another_house_style(tmp_path):
+    """Found on a published report: other defined terms come before the client's, and the range is '6.0%-10.0%'."""
+    from pmr import prior_report, report
+    doc = pymupdf.open()
+    for text in ("Lakeshore Employees' Retirement System\nPerformance Measurement Report\nFirst Quarter 2026",
+                 "Value-Add: potential to increase Net Operating Income (“NOI”) through improvements.\n\n"
+                 "LERS has a target allocation of 8% with an allowable range of 6.0%-10.0%.",
+                 "Thank you"):
+        doc.new_page().insert_text((72, 72), text)
+    doc.save(tmp_path / "prior.pdf")
+    prior = prior_report.load(tmp_path / "prior.pdf", "prior.pdf")
+    assert prior.client_code is None and prior.intro == []  # "NOI" is not the client
+    assert prior.allocation_range.value == (6.0, 10.0)
+    titles = {"sleeve_titles": {"Tactical": "Tactical and Special Situations Portfolio"}}
+    assert [report.sleeve_title(n, titles) for n in ("Value Added Portfolio", "Core Commingled Funds", "Tactical Investments")] == \
+        ["Value Added Portfolio", "Core Portfolio", "Tactical and Special Situations Portfolio"]

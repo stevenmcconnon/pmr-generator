@@ -68,9 +68,18 @@ python -m pmr CPERS 4Q25 --finalize --by "Your Name"
 python -m pytest
 ```
 
-32 tests, about 20 seconds, no network and no API key. They cover the 4Q25 answers, each rule on its
+34 tests, about 20 seconds, no network and no API key. They cover the 4Q25 answers, each rule on its
 own, the narrative checks with a scripted model, and damaged or unfamiliar input packages. One test
 runs the report twice in clean folders and compares the PDF and manifest byte for byte.
+
+**A real portfolio.** `tools/real_flash.py` rebuilds a flash workbook from the "Performance Flash Report"
+pages of a consultant's report that a public pension board has posted, so the generator can be run on
+real funds and figures (test tooling only; the PDFs are not kept in this repository):
+
+```powershell
+python tools/real_flash.py board_packet.pdf real_inputs\SCERS\flash_2Q26.xlsx
+python -m pmr SCERS 2Q26 --inputs real_inputs\SCERS --out runs_real
+```
 
 ## Where things are
 

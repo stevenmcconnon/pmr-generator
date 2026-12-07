@@ -125,7 +125,7 @@ def _word(n: int) -> str:
 
 def sleeve_title(name: str, template: dict) -> str:
     word = name.split()[0]
-    return template["sleeve_titles"].get(word, f"{word} Portfolio")
+    return template["sleeve_titles"].get(word, name if name.endswith("Portfolio") else f"{word} Portfolio")
 
 
 def build(facts: Facts, inp: Inputs, flash: Flash, prior: Prior | None, template: dict) -> Draft:

@@ -8,3 +8,8 @@ runs/
 .vscode/
 
 interview_prep/
+
+# published third-party reports used for real-data checks (tools/real_flash.py); not redistributed
+real_samples/
+real_inputs/
+runs_real/

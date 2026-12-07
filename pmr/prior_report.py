@@ -106,7 +106,8 @@ def load(path: Path, rel: str) -> Prior:
         prior = Prior(rel, Quarter.in_text(first), _paragraphs(doc))
         tables = [(i + 1, t.extract()) for i, pg in enumerate(doc) for t in pg.find_tables().tables]
 
-    m = _CODE.search(prior.text)
+    # a report defines many terms this way ("NOI", "LTV"); the client is the one named on the cover
+    m = next((m for m in _CODE.finditer(prior.text) if norm(m.group(1)) in norm(first)), None)
     if m:
         prior.client_name, prior.client_code = " ".join(m.group(1).split()), m.group(2)
 
@@ -126,7 +127,7 @@ def load(path: Path, rel: str) -> Prior:
     for i, page in enumerate(prior.pages, start=1):
         src = lambda note: Source(rel, page=i, note=note)  # noqa: E731
         for k, para in enumerate(page):
-            if m := re.search(r"allowable range of\s+(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*%", para):
+            if m := re.search(r"allowable range of\s+(\d+(?:\.\d+)?)\s*%?\s*[–-]\s*(\d+(?:\.\d+)?)\s*%", para):
                 prior.allocation_range = Fig((float(m.group(1)), float(m.group(2))), src("allowable range"))
             if not prior.intro and prior.client_code and f'("{prior.client_code}")' in para.replace("“", '"').replace("”", '"'):
                 keep = []
