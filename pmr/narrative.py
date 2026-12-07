@@ -73,7 +73,8 @@ figures, and do not add causes, outlook or opinion that the evidence does not st
 the axis" must be introduced with "approximately". If the evidence does not support a point, leave the point out; a \
 shorter passage is always acceptable, and an empty list of sentences is the right answer when nothing can be supported.
 
-Style: plain, measured prose in full sentences, third person, past tense for the period. Refer to the reporting \
+Style: plain, measured prose in full sentences, third person. Use the past tense for what happened in the period \
+and the present tense for standing facts such as a fund's strategy. Work chart figures into natural sentences. Refer to the reporting \
 period as "the Quarter". No lists, no headings, no first person."""
 
 JUDGE = """You check sentences drafted for a client report against the evidence passages each one cites. For each \
@@ -112,6 +113,8 @@ def _agree(a: float, b: float, tolerance: float) -> bool:
 
 
 def _shown(value: float, unit: str) -> str:
+    if unit.startswith("$"):  # "$ / month" reads as "$3,400 / month"
+        return f"${value:,.10g}{unit[1:]}".rstrip()
     return f"{value:,.10g}" + (unit if unit == "%" else f" {unit}".rstrip())
 
 
@@ -372,7 +375,7 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
             charts += [e for e in cited if e.kind == "chart"]
         block.text, block.status = "".join(parts), "ok"
         for src in dict.fromkeys(e.source for e in charts):
-            used = "; ".join(e.text.split(" — ", 1)[-1] for e in charts if e.source == src)
+            used = "; ".join(e.text.split("” — ", 1)[-1] for e in charts if e.source == src)
             issues.append(Issue("warning", "chart_value", f"Confirm against slide {src.slide} of the deck ({src.note}): {used}.",
                                 section, needs_ack=True, sources=[src]))
     return issues, record

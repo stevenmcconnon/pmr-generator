@@ -355,15 +355,15 @@
     },
     {
      "kind": "p",
-     "text": "Manager commentary for this Fund was not generated in this run because no language model was available. The manager report is on file (manager_reports/cornerstone_core_property_fund_4Q25.pdf); the figures above are complete.",
+     "text": "{{c563|During the Quarter, three assets shaped the Fund's result.}} {{c564|One Financial Plaza (Chicago office) was written down on lower submarket comparables and a near-term lease expiry.}} {{c565|Bayfront Apartments (San Diego) was held roughly flat as concessions offset rent growth, while Prairie Logistics (Kansas City) contributed positively and partially offset the office drag.}}",
      "rows": null,
      "data": {},
-     "origin": "template",
+     "origin": "ai",
      "slot": {
       "type": "fund_commentary",
       "subject": "Cornerstone Core Property Fund"
      },
-     "status": "unavailable",
+     "status": "ok",
      "id": "b17"
     },
     {
@@ -428,15 +428,15 @@
     },
     {
      "kind": "p",
-     "text": "Manager commentary for this Fund was not generated in this run because no language model was available. The manager report is on file (manager_reports/redwood_logistics_trust_4Q25.pdf); the figures above are complete.",
+     "text": "{{c566|Gateway Logistics Center (Dallas) was marked up during the Quarter following the completion of lease-up to 97% occupancy at rents ahead of underwriting.}} {{c567|Harbor 40 Distribution (Savannah) appreciated modestly on a new 10-year lease to an investment-grade tenant.}} {{c568|Cedar Ridge Infill (Inland Empire) was held flat pending a planned expansion.}}",
      "rows": null,
      "data": {},
-     "origin": "template",
+     "origin": "ai",
      "slot": {
       "type": "fund_commentary",
       "subject": "Redwood Logistics Trust"
      },
-     "status": "unavailable",
+     "status": "ok",
      "id": "b24"
     },
     {
@@ -489,15 +489,15 @@
     },
     {
      "kind": "p",
-     "text": "Manager commentary for this Fund was not generated in this run because no language model was available. The manager report is on file (manager_reports/ironwood_value_add_fund_3_4Q25.pdf); the figures above are complete.",
+     "text": "{{c569|The Fund's quarterly report stated that two assets drove the result.}} {{c570|Eastgate Industrial (Phoenix) reached stabilized occupancy and was marked up materially.}} {{c571|Northline Logistics (Nashville) appreciated on completion of a build-to-suit.}}",
      "rows": null,
      "data": {},
-     "origin": "template",
+     "origin": "ai",
      "slot": {
       "type": "fund_commentary",
       "subject": "Ironwood Value-Add Fund III"
      },
-     "status": "unavailable",
+     "status": "ok",
      "id": "b29"
     },
     {
@@ -563,15 +563,15 @@
     },
     {
      "kind": "p",
-     "text": "The strategy description for this commitment was not generated in this run because no language model was available. The strategy document is on file (manager_reports/northgate_logistics_partners_4Q25.pdf).",
+     "text": "{{c572|The Fund is a value-add industrial fund targeting the acquisition and repositioning of infill logistics and outdoor-storage assets in high-growth Sun Belt and Mountain-West markets.}} {{c573|The strategy focuses on lease-up, mark-to-market of below-market rents, and selective development completion.}} {{c574|The Fund is newly formed and is in its initial deployment period, and no capital had been drawn as of Quarter-end.}}",
      "rows": null,
      "data": {},
-     "origin": "template",
+     "origin": "ai",
      "slot": {
       "type": "strategy",
       "subject": "Northgate Logistics Partners"
      },
-     "status": "unavailable",
+     "status": "ok",
      "id": "b35"
     },
     {
@@ -586,15 +586,15 @@
     },
     {
      "kind": "p",
-     "text": "The strategy description for this commitment was not generated in this run because no language model was available. The strategy document is on file (manager_reports/ridgeline_value_fund_iv_4Q25.pdf).",
+     "text": "{{c575|The Fund is the fourth vintage in Ridgeline Capital's diversified value-add series and targets the acquisition and repositioning of multifamily and mixed-use assets in supply-constrained coastal and Mountain-West metros.}} {{c576|The strategy emphasizes operational improvement, unit renovation, and mark-to-market of below-market rents, with selective ground-up completion.}} {{c577|The Fund is in its initial deployment period, and the near-term pipeline under evaluation includes a garden-apartment portfolio (Portland / Salt Lake City), a mixed-use repositioning in the Pacific Northwest, and a suburban multifamily package (Denver).}}",
      "rows": null,
      "data": {},
-     "origin": "template",
+     "origin": "ai",
      "slot": {
       "type": "strategy",
       "subject": "Ridgeline Value Fund IV"
      },
-     "status": "unavailable",
+     "status": "ok",
      "id": "b37"
     },
     {
@@ -627,15 +627,15 @@
    "blocks": [
     {
      "kind": "p",
-     "text": "The market commentary was not generated in this run because no language model was available. The house-view deck is on file (market_outlook_4Q25.pptx).",
+     "text": "{{c578|The Market Outlook — Fourth Quarter 2025 stated that core real-estate values are stabilizing after the 2023–2024 repricing and that U.S. private funds have turned positive over the past year.}} {{c579|The U.S. Private Real Estate — Fund Total Return (net) market figure was 1% for the Latest Qtr, 3.3% for 1-Yr, -2.4% for 3-Yr, and 3.3% for 5-Yr.}} {{c580|The NPI Val-Wtd Cap Rate was approximately 4.6% in 25Q4 and approximately 4.7% in 24Q1, while the 10-Yr Treasury Yield was approximately 4.2% in both 24Q1 and 25Q4.}} {{c581|The house view maintains leverage discipline, prefers moderate loan-to-value, and deploys patiently into the recovery as pricing stabilizes.}}\n\n{{c582|Industrial / Logistics is favored, and the deck described it as the top overweight with tight fundamentals and rent growth normalizing from double-digit peaks.}} {{c583|NPI-Industrial total return market figures were 4.4% for 1-Yr, 1.6% for 3-Yr, and 10.2% for 5-Yr.}} {{c584|Residential / Multifamily is favored, and a widening own-versus-rent affordability gap supports durable rental demand; in 4Q25, Cost to Own was $3,400 / month and Cost to Rent was $2,500 / month.}} {{c585|Forecast NOI growth favored Residential and Industrial, with 2025 at approximately 2.2% for Residential and approximately 1.7% for Industrial, compared with approximately 0.6% for Office and approximately 0.2% for Retail.}}",
      "rows": null,
      "data": {},
-     "origin": "template",
+     "origin": "ai",
      "slot": {
       "type": "market",
       "subject": "market_outlook_4Q25.pptx"
      },
-     "status": "unavailable",
+     "status": "ok",
      "id": "b40"
     },
     {
@@ -14137,6 +14137,521 @@
    "verified": true,
    "display": "90.4%",
    "page": 12
+  },
+  {
+   "id": "c563",
+   "section": "Strategic Portfolio",
+   "kind": "manager_report",
+   "text": "supported by: Three assets shaped the quarter. One Financial Plaza (Chicago office) was written down on lower submarket comparables and a near-term lease expiry. Bayfront Apartments (San Diego) was held roughly flat as concessions offset rent growth. Prairie Logistics (Kansas City) contributed positively, partially offsetting the office drag. Leverage was conservative at ~28% LTV.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/cornerstone_core_property_fund_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "During the Quarter, three assets shaped the Fund's result.",
+   "page": 5
+  },
+  {
+   "id": "c564",
+   "section": "Strategic Portfolio",
+   "kind": "manager_report",
+   "text": "supported by: Three assets shaped the quarter. One Financial Plaza (Chicago office) was written down on lower submarket comparables and a near-term lease expiry. Bayfront Apartments (San Diego) was held roughly flat as concessions offset rent growth. Prairie Logistics (Kansas City) contributed positively, partially offsetting the office drag. Leverage was conservative at ~28% LTV.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/cornerstone_core_property_fund_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "One Financial Plaza (Chicago office) was written down on lower submarket comparables and a near-term lease expiry.",
+   "page": 5
+  },
+  {
+   "id": "c565",
+   "section": "Strategic Portfolio",
+   "kind": "manager_report",
+   "text": "supported by: Three assets shaped the quarter. One Financial Plaza (Chicago office) was written down on lower submarket comparables and a near-term lease expiry. Bayfront Apartments (San Diego) was held roughly flat as concessions offset rent growth. Prairie Logistics (Kansas City) contributed positively, partially offsetting the office drag. Leverage was conservative at ~28% LTV.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/cornerstone_core_property_fund_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Bayfront Apartments (San Diego) was held roughly flat as concessions offset rent growth, while Prairie Logistics (Kansas City) contributed positively and partially offset the office drag.",
+   "page": 5
+  },
+  {
+   "id": "c566",
+   "section": "Strategic Portfolio",
+   "kind": "manager_report",
+   "text": "supported by: Three assets drove the quarter. Gateway Logistics Center (Dallas) was marked up following the completion of lease-up to 97% occupancy at rents ahead of underwriting. Harbor 40 Distribution (Savannah) appreciated modestly on a new 10-year lease to an investment-grade tenant. Cedar Ridge Infill (Inland Empire) was held flat pending a planned expansion. Leverage remained conservative at approximately 31% loan-to-value.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/redwood_logistics_trust_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Gateway Logistics Center (Dallas) was marked up during the Quarter following the completion of lease-up to 97% occupancy at rents ahead of underwriting.",
+   "page": 5
+  },
+  {
+   "id": "c567",
+   "section": "Strategic Portfolio",
+   "kind": "manager_report",
+   "text": "supported by: Three assets drove the quarter. Gateway Logistics Center (Dallas) was marked up following the completion of lease-up to 97% occupancy at rents ahead of underwriting. Harbor 40 Distribution (Savannah) appreciated modestly on a new 10-year lease to an investment-grade tenant. Cedar Ridge Infill (Inland Empire) was held flat pending a planned expansion. Leverage remained conservative at approximately 31% loan-to-value.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/redwood_logistics_trust_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Harbor 40 Distribution (Savannah) appreciated modestly on a new 10-year lease to an investment-grade tenant.",
+   "page": 5
+  },
+  {
+   "id": "c568",
+   "section": "Strategic Portfolio",
+   "kind": "manager_report",
+   "text": "supported by: Three assets drove the quarter. Gateway Logistics Center (Dallas) was marked up following the completion of lease-up to 97% occupancy at rents ahead of underwriting. Harbor 40 Distribution (Savannah) appreciated modestly on a new 10-year lease to an investment-grade tenant. Cedar Ridge Infill (Inland Empire) was held flat pending a planned expansion. Leverage remained conservative at approximately 31% loan-to-value.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/redwood_logistics_trust_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Cedar Ridge Infill (Inland Empire) was held flat pending a planned expansion.",
+   "page": 5
+  },
+  {
+   "id": "c569",
+   "section": "Tactical and Special Situations Portfolio",
+   "kind": "manager_report",
+   "text": "supported by: Ironwood Value-Add Fund 3, L.P. | Quarterly Report — Fourth Quarter 2025 ¦ Two assets drove the result. Eastgate Industrial (Phoenix) reached stabilized occupancy and was marked up materially. Northline Logistics (Nashville) appreciated on completion of a build-to-suit. The Fund is unlevered at the fund level.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/ironwood_value_add_fund_3_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "The Fund's quarterly report stated that two assets drove the result.",
+   "page": 6
+  },
+  {
+   "id": "c570",
+   "section": "Tactical and Special Situations Portfolio",
+   "kind": "manager_report",
+   "text": "supported by: Two assets drove the result. Eastgate Industrial (Phoenix) reached stabilized occupancy and was marked up materially. Northline Logistics (Nashville) appreciated on completion of a build-to-suit. The Fund is unlevered at the fund level.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/ironwood_value_add_fund_3_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Eastgate Industrial (Phoenix) reached stabilized occupancy and was marked up materially.",
+   "page": 6
+  },
+  {
+   "id": "c571",
+   "section": "Tactical and Special Situations Portfolio",
+   "kind": "manager_report",
+   "text": "supported by: Two assets drove the result. Eastgate Industrial (Phoenix) reached stabilized occupancy and was marked up materially. Northline Logistics (Nashville) appreciated on completion of a build-to-suit. The Fund is unlevered at the fund level.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/ironwood_value_add_fund_3_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Northline Logistics (Nashville) appreciated on completion of a build-to-suit.",
+   "page": 6
+  },
+  {
+   "id": "c572",
+   "section": "Recent Investment Activity",
+   "kind": "manager_report",
+   "text": "supported by: Northgate Logistics Partners is a value-add industrial fund targeting the acquisition and repositioning of infill logistics and outdoor-storage assets in high-growth Sun Belt and Mountain-West markets. The strategy focuses on lease-up, mark-to-market of below-market rents, and selective development completion.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/northgate_logistics_partners_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "The Fund is a value-add industrial fund targeting the acquisition and repositioning of infill logistics and outdoor-storage assets in high-growth Sun Belt and Mountain-West markets.",
+   "page": 7
+  },
+  {
+   "id": "c573",
+   "section": "Recent Investment Activity",
+   "kind": "manager_report",
+   "text": "supported by: Northgate Logistics Partners is a value-add industrial fund targeting the acquisition and repositioning of infill logistics and outdoor-storage assets in high-growth Sun Belt and Mountain-West markets. The strategy focuses on lease-up, mark-to-market of below-market rents, and selective development completion.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/northgate_logistics_partners_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "The strategy focuses on lease-up, mark-to-market of below-market rents, and selective development completion.",
+   "page": 7
+  },
+  {
+   "id": "c574",
+   "section": "Recent Investment Activity",
+   "kind": "manager_report",
+   "text": "supported by: The Fund is in its initial deployment period. The near-term pipeline under evaluation includes Sunbelt Distribution Portfolio (Phoenix/Las Vegas), an infill last-mile package, and Front Range Outdoor Storage (Denver). No capital had been drawn as of quarter-end. ¦ The Fund holds a first close in the fourth quarter of 2025. No performance is reported for the period as the Fund is newly formed and unfunded.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/northgate_logistics_partners_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "The Fund is newly formed and is in its initial deployment period, and no capital had been drawn as of Quarter-end.",
+   "page": 7
+  },
+  {
+   "id": "c575",
+   "section": "Recent Investment Activity",
+   "kind": "manager_report",
+   "text": "supported by: Ridgeline Value Fund IV is the fourth vintage in Ridgeline Capital's diversified value-add series, targeting the acquisition and repositioning of multifamily and mixed-use assets in supply-constrained coastal and Mountain-West metros. The strategy emphasizes operational improvement, unit renovation, and mark-to-market of below-market rents, with selective ground-up completion.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/ridgeline_value_fund_iv_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "The Fund is the fourth vintage in Ridgeline Capital's diversified value-add series and targets the acquisition and repositioning of multifamily and mixed-use assets in supply-constrained coastal and Mountain-West metros.",
+   "page": 7
+  },
+  {
+   "id": "c576",
+   "section": "Recent Investment Activity",
+   "kind": "manager_report",
+   "text": "supported by: Ridgeline Value Fund IV is the fourth vintage in Ridgeline Capital's diversified value-add series, targeting the acquisition and repositioning of multifamily and mixed-use assets in supply-constrained coastal and Mountain-West metros. The strategy emphasizes operational improvement, unit renovation, and mark-to-market of below-market rents, with selective ground-up completion.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/ridgeline_value_fund_iv_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "The strategy emphasizes operational improvement, unit renovation, and mark-to-market of below-market rents, with selective ground-up completion.",
+   "page": 7
+  },
+  {
+   "id": "c577",
+   "section": "Recent Investment Activity",
+   "kind": "manager_report",
+   "text": "supported by: The Fund is in its initial deployment period. The near-term pipeline under evaluation includes a garden-apartment portfolio (Portland / Salt Lake City), a mixed-use repositioning in the Pacific Northwest, and a suburban multifamily package (Denver). No capital had been drawn as of quarter-end.",
+   "value": null,
+   "sources": [
+    {
+     "file": "manager_reports/ridgeline_value_fund_iv_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
+     "page": 1,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "The Fund is in its initial deployment period, and the near-term pipeline under evaluation includes a garden-apartment portfolio (Portland / Salt Lake City), a mixed-use repositioning in the Pacific Northwest, and a suburban multifamily package (Denver).",
+   "page": 7
+  },
+  {
+   "id": "c578",
+   "section": "Market Update",
+   "kind": "deck",
+   "text": "supported by: Slide 1 “Market Outlook — Fourth Quarter 2025\nVectera Advisors — House View”: Market Outlook — Fourth Quarter 2025 ¦ Slide 2 “Key Themes”: Core real-estate values are stabilizing after the 2023–2024 repricing; U.S. private funds have turned positive over the past year (see exhibits).",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 1,
+     "note": null
+    },
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 2,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "The Market Outlook — Fourth Quarter 2025 stated that core real-estate values are stabilizing after the 2023–2024 repricing and that U.S. private funds have turned positive over the past year.",
+   "page": 7
+  },
+  {
+   "id": "c579",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "supported by: Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), Latest Qtr: 1% ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 1-Yr: 3.3% ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 3-Yr: -2.4% ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 5-Yr: 3.3%",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 4,
+     "note": "exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by one model"
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "The U.S. Private Real Estate — Fund Total Return (net) market figure was 1% for the Latest Qtr, 3.3% for 1-Yr, -2.4% for 3-Yr, and 3.3% for 5-Yr.",
+   "page": 7
+  },
+  {
+   "id": "c580",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "supported by: Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — NPI Val-Wtd Cap Rate, 24Q1: 4.7% (estimated from the axis) ¦ Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — NPI Val-Wtd Cap Rate, 25Q4: 4.6% (estimated from the axis) ¦ Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — 10-Yr Treasury Yield, 24Q1: 4.2% (estimated from the axis) ¦ Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — 10-Yr Treasury Yield, 25Q4: 4.2% (estimated from the axis)",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 5,
+     "note": "exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by one model"
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "The NPI Val-Wtd Cap Rate was approximately 4.6% in 25Q4 and approximately 4.7% in 24Q1, while the 10-Yr Treasury Yield was approximately 4.2% in both 24Q1 and 25Q4.",
+   "page": 7
+  },
+  {
+   "id": "c581",
+   "section": "Market Update",
+   "kind": "deck",
+   "text": "supported by: Slide 13 “Positioning Summary”: Maintain leverage discipline; prefer moderate loan-to-value. ¦ Slide 13 “Positioning Summary”: Deploy patiently into the recovery as pricing stabilizes.",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 13,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "The house view maintains leverage discipline, prefers moderate loan-to-value, and deploys patiently into the recovery as pricing stabilizes.",
+   "page": 7
+  },
+  {
+   "id": "c582",
+   "section": "Market Update",
+   "kind": "deck",
+   "text": "supported by: Slide 2 “Key Themes”: We favor industrial / logistics and multifamily, remain underweight office, and are selective in retail. ¦ Slide 7 “Industrial & Logistics — Overweight”: Our top overweight: fundamentals remain tight and rent growth is normalizing from double-digit peaks.",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 2,
+     "note": null
+    },
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 7,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Industrial / Logistics is favored, and the deck described it as the top overweight with tight fundamentals and rent growth normalizing from double-digit peaks.",
+   "page": 7
+  },
+  {
+   "id": "c583",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "supported by: Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 1-Yr: 4.4% ¦ Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 3-Yr: 1.6% ¦ Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 5-Yr: 10.2%",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 7,
+     "note": "exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by one model"
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "NPI-Industrial total return market figures were 4.4% for 1-Yr, 1.6% for 3-Yr, and 10.2% for 5-Yr.",
+   "page": 7
+  },
+  {
+   "id": "c584",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "supported by: Slide 8 “Residential / Multifamily — Favored”: A widening own-versus-rent affordability gap supports durable rental demand (exhibit). ¦ Slide 8 exhibit “U.S. Residential — Monthly Cost to Own vs. Rent” — Cost to Own, 4Q25: $3,400 / month ¦ Slide 8 exhibit “U.S. Residential — Monthly Cost to Own vs. Rent” — Cost to Rent, 4Q25: $2,500 / month",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 8,
+     "note": null
+    },
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 8,
+     "note": "exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by one model"
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Residential / Multifamily is favored, and a widening own-versus-rent affordability gap supports durable rental demand; in 4Q25, Cost to Own was $3,400 / month and Cost to Rent was $2,500 / month.",
+   "page": 7
+  },
+  {
+   "id": "c585",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "supported by: Slide 6 “Sector Outlook — Forecast NOI Growth”: Residential and industrial lead forecast income growth; office and retail lag across the horizon. ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Residential: 2.2% (estimated from the axis) ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Industrial: 1.7% (estimated from the axis) ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Office: 0.6% (estimated from the axis) ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Retail: 0.2% (estimated from the axis)",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": null
+    },
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by one model"
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Forecast NOI growth favored Residential and Industrial, with 2025 at approximately 2.2% for Residential and approximately 1.7% for Industrial, compared with approximately 0.6% for Office and approximately 0.2% for Retail.",
+   "page": 7
   }
  ],
  "missing": []

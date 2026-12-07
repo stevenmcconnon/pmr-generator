@@ -3,21 +3,11 @@
  "client": "CPERS",
  "quarter": "4Q25",
  "pdf": "CPERS_4Q25_PMR_DRAFT.pdf",
- "can_finalize": true,
+ "can_finalize": false,
  "blockers": 0,
- "warnings": 2,
- "awaiting_confirmation": 0,
+ "warnings": 7,
+ "awaiting_confirmation": 5,
  "issues": [
-  {
-   "id": "i79d4ace2",
-   "level": "warning",
-   "code": "no_model",
-   "message": "No API key is set (ANTHROPIC_API_KEY or OPENAI_API_KEY), so the manager commentary, strategy descriptions and market commentary were not written. Every figure, selection and compliance result is complete.",
-   "section": null,
-   "needs_ack": false,
-   "sources": [],
-   "ack": null
-  },
   {
    "id": "icfb93fcd",
    "level": "warning",
@@ -26,6 +16,120 @@
    "section": "Tactical and Special Situations Portfolio",
    "needs_ack": false,
    "sources": [],
+   "ack": null
+  },
+  {
+   "id": "i4a1a53ab",
+   "level": "warning",
+   "code": "chart_points_dropped",
+   "message": "Slide 9, “U.S. Office — Appraisal vs. Transaction Cap Rate”: 1 chart value(s) were left out because the two readings disagreed or fell outside the chart's axis.",
+   "section": "Market Update",
+   "needs_ack": false,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 9,
+     "note": "exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by one model"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "i2eadf582",
+   "level": "warning",
+   "code": "chart_value",
+   "message": "Confirm against slide 4 of the deck (exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by one model): Fund Total Return (net), Latest Qtr: 1%; Fund Total Return (net), 1-Yr: 3.3%; Fund Total Return (net), 3-Yr: -2.4%; Fund Total Return (net), 5-Yr: 3.3%.",
+   "section": "Market Update",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 4,
+     "note": "exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by one model"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "ie3b43103",
+   "level": "warning",
+   "code": "chart_value",
+   "message": "Confirm against slide 5 of the deck (exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by one model): NPI Val-Wtd Cap Rate, 24Q1: 4.7% (estimated from the axis); NPI Val-Wtd Cap Rate, 25Q4: 4.6% (estimated from the axis); 10-Yr Treasury Yield, 24Q1: 4.2% (estimated from the axis); 10-Yr Treasury Yield, 25Q4: 4.2% (estimated from the axis).",
+   "section": "Market Update",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 5,
+     "note": "exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by one model"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "i062b39fb",
+   "level": "warning",
+   "code": "chart_value",
+   "message": "Confirm against slide 7 of the deck (exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by one model): NPI-Industrial, 1-Yr: 4.4%; NPI-Industrial, 3-Yr: 1.6%; NPI-Industrial, 5-Yr: 10.2%.",
+   "section": "Market Update",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 7,
+     "note": "exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by one model"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "i2fab15c8",
+   "level": "warning",
+   "code": "chart_value",
+   "message": "Confirm against slide 8 of the deck (exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by one model): Cost to Own, 4Q25: $3,400 / month; Cost to Rent, 4Q25: $2,500 / month.",
+   "section": "Market Update",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 8,
+     "note": "exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by one model"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "if0839e75",
+   "level": "warning",
+   "code": "chart_value",
+   "message": "Confirm against slide 6 of the deck (exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by one model): 2025, Residential: 2.2% (estimated from the axis); 2025, Industrial: 1.7% (estimated from the axis); 2025, Office: 0.6% (estimated from the axis); 2025, Retail: 0.2% (estimated from the axis).",
+   "section": "Market Update",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by one model"
+    }
+   ],
    "ack": null
   }
  ],
