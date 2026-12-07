@@ -32,11 +32,15 @@ class Doc:
 
     def chunks(self) -> list[Chunk]:
         """Paragraph-sized pieces, each with its page, for search and citation."""
-        out = []
+        out: list[Chunk] = []
         for i, page in enumerate(self.pages, start=1):
-            for para in re.split(r"\n\s*\n", page):
-                if para.strip():
-                    out.append(Chunk(" ".join(para.split()), Source(self.rel, page=i)))
+            short = False  # a run of short pieces is a table read cell by cell: keep it together
+            for para in (" ".join(p.split()) for p in re.split(r"\n\s*\n", page) if p.strip()):
+                if short and len(para) <= 60:
+                    out[-1].text += " | " + para
+                else:
+                    out.append(Chunk(para, Source(self.rel, page=i)))
+                short = len(para) <= 60
         return out
 
 

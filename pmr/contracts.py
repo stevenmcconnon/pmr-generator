@@ -181,4 +181,6 @@ class Claim:
     value: object = None
     sources: list[Source] = field(default_factory=list)
     formula: str | None = None
-    verified: bool | None = None
+    verified: bool | None = None  # True once a check has tied the printed figure back to its source
+    display: str = ""  # the figure or passage exactly as printed
+    page: int | None = None  # page of the output PDF it appears on

@@ -92,13 +92,13 @@ class Ledger:
         if num.value is None and display in (fmt.MISSING, ""):
             return display
         cid = f"c{len(self.claims) + 1}"
-        self.claims.append(Claim(cid, self.section, kind or num.kind, f"{what}: {display}", num.value,
-                                 list(num.sources), num.formula))
+        self.claims.append(Claim(cid, self.section, kind or num.kind, what, num.value, list(num.sources),
+                                 num.formula, display=display))
         return f"{{{{{cid}|{display}}}}}"
 
     def quote(self, fig: Fig, what: str, kind: str = "prior_report") -> str:
         cid = f"c{len(self.claims) + 1}"
-        self.claims.append(Claim(cid, self.section, kind, f"{what}: {fig.value}", None, [fig.source], verified=True))
+        self.claims.append(Claim(cid, self.section, kind, what, None, [fig.source], verified=True, display=str(fig.value)))
         return f"{{{{{cid}|{fig.value}}}}}"
 
     def block(self, kind: str, text: str = "", **kw) -> Block:
@@ -353,7 +353,7 @@ def _activity(L: Ledger, P, facts: Facts, code: str, template: dict) -> list[Blo
             when = Num(None, [x.approved.sources["Meeting Date"]])
             month = f"{MONTHS[x.approved.when.month - 1]} {x.approved.when.year}"
             out.append(L.block("lead", f"{x.fund} — {L.cite(amount, fmt.usd_m(x.amount), f'{x.fund} commitment', 'ic_log')}, "
-                                       f"approved {L.cite(Num(float(x.approved.when.toordinal()), when.sources), month, f'{x.fund} approval date', 'ic_log')}"))
+                                       f"approved {L.cite(Num(None, when.sources), month, f'{x.fund} approval date {x.approved.when.isoformat()}', 'ic_log')}"))
             out.append(P("", origin="ai", status="pending", slot={"type": "strategy", "subject": x.fund}))
     for r in act.reversals:
         amount = Num(r.amount, [r.approved.sources["Recommendation"]])
@@ -362,7 +362,7 @@ def _activity(L: Ledger, P, facts: Facts, code: str, template: dict) -> list[Blo
         verb = "was withdrawn" if norm(r.reversed.action) == "withdrawn" else norm(r.reversed.action)
         reason = f"; {r.reason}" if r.reason else ""
         out.append(P(f"The {L.cite(amount, fmt.usd_m(r.amount), f'{r.fund} commitment', 'ic_log')} commitment to {r.fund} "
-                     f"approved in {month} {L.cite(Num(float(r.reversed.when.toordinal()), action.sources), verb, f'{r.fund} reversal', 'ic_log')} "
+                     f"approved in {month} {L.cite(Num(None, action.sources), verb, f'{r.fund} reversal {r.reversed.when.isoformat()}', 'ic_log')} "
                      f"during the Quarter{reason}."))
     return out
 

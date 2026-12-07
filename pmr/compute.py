@@ -243,8 +243,9 @@ def load_allocation(path: Path, rel: str, quarter: Quarter) -> list[tuple[str, N
                 if (when.year, when.q) <= (quarter.year, quarter.q):
                     def num(header) -> Num:  # the header says the unit, e.g. "(USD MM)"
                         x = row[header.column - 1]
-                        scale = 1e6 if "mm" in norm(header.value).split() else 1.0
-                        return Num(float(x.value) * scale, [Source(rel, ws.title, x.coordinate)])
+                        mm = "mm" in norm(header.value).split()
+                        return Num(float(x.value) * (1e6 if mm else 1.0), [Source(rel, ws.title, x.coordinate)],
+                                   "cell value × 1,000,000 (the column header states $MM)" if mm else None)
                     out.append(((when.year, when.q), when.code, num(t), num(n)))
             return [x[1:] for x in sorted(out, key=lambda x: x[0])]
     return []

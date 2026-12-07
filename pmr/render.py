@@ -182,10 +182,9 @@ def _flowables(draft: Draft, template: dict) -> list:
                 out += [_table(b, st), Spacer(1, 8)]
             elif b.kind == "chart":
                 out += [_chart(b, st), Spacer(1, 6)]
-            elif b.status in ("pending", "unavailable", "withheld", "rejected"):
-                out.append(Paragraph(_markup(b.text), sty["pending"]))
             else:
-                out.append(Paragraph(_markup(b.text), sty[{"p": "body"}.get(b.kind, b.kind)]))
+                style = sty["pending" if b.status != "ok" else {"p": "body"}.get(b.kind, b.kind)]
+                out += [Paragraph(_markup(part), style) for part in b.text.split("\n\n")]
     return out
 
 
