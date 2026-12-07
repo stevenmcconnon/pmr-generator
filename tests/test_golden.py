@@ -1,0 +1,91 @@
+"""The supplied 4Q25 package must produce these answers. They were worked out by hand from the flash and
+the IC log using the SPEC's rules, independently of the code, and are the regression baseline."""
+
+import json
+
+import pymupdf
+
+from pmr import pipeline
+from pmr.report import Draft, plain_text
+
+
+def _text(folder, review):
+    with pymupdf.open(folder / review["pdf"]) as doc:
+        return " ".join(" ".join(pg.get_text().split()) for pg in doc)
+
+
+def test_no_blockers_and_every_check_passes(golden):
+    review, folder, state = golden
+    assert review["status"] == "draft" and review["blockers"] == 0 and review["can_finalize"]
+    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    assert len(manifest["footing_checks"]) > 50 and all(c["ok"] for c in manifest["footing_checks"])
+    assert all(c["ok"] for c in manifest["cross_document_checks"])
+
+
+def test_selection_roles_and_order(golden):
+    review, folder, state = golden
+    draft = Draft.from_json(state["draft"])
+    table = next(b for s in draft.sections if s.key == "performance" for b in s.blocks if b.kind == "table")
+    rows = [[plain_text(c) for c in r] for r in table.rows[1:]]
+    assert [(r[0], r[1], r[5]) for r in rows] == [
+        ("Redwood Logistics Trust", "Largest contributor and second-largest individual position", "1,367,036"),
+        ("Ironwood Value-Add Fund III", "Second-largest contributor", "1,036,289"),
+        ("Meridian Opportunity Fund V", "Largest detractor", "(469,294)"),
+        ("Cornerstone Core Property Fund", "Second-largest detractor and largest individual position", "(187,176)"),
+    ]
+
+
+def test_headline_figures_are_printed(golden):
+    review, folder, state = golden
+    text = _text(folder, review)
+    for figure in ("$436.1M", "$456.8M", "14 individual", "1.28%", "1.52%", "9.3%", "1.45x", "$4.96 billion",
+                   "Northgate Logistics Partners — $40.0M, approved October 2025",
+                   "Ridgeline Value Fund IV — $25.0M, approved November 2025"):
+        assert figure in text, figure
+    assert "Alder Creek" in text and "Sentinel" in text  # reversals of earlier approvals are reported
+    assert "Kestrel" not in text.split("Appendix A")[0].split("Strategic Portfolio")[0]  # a report existing is not a reason to feature
+
+
+def test_compliance(golden):
+    review, folder, state = golden
+    draft = Draft.from_json(state["draft"])
+    table = next(b for s in draft.sections if s.key == "compliance" for b in s.blocks if b.kind == "table")
+    rows = [[plain_text(c) for c in r] for r in table.rows[1:]]
+    assert all(r[-1] == "In compliance" for r in rows) and len(rows) == 4
+    joined = " ".join(" ".join(r) for r in rows)
+    for figure in ("36.2% (Industrial)", "34.0%", "37.7%", "9.6%", "5.46%", "2.66%"):
+        assert figure in joined, figure
+
+
+def test_every_figure_is_traceable_and_verified(golden):
+    review, folder, state = golden
+    claims = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))["claims"]
+    assert len(claims) > 500
+    assert all(c["sources"] and all(s["file"] for s in c["sources"]) for c in claims)
+    direct = [c for c in claims if c["kind"] == "flash" and len(c["sources"]) == 1]
+    assert len(direct) > 400 and all(c["verified"] for c in direct)  # each re-read from its own cell
+
+
+def test_two_clean_runs_agree(golden, inputs, tmp_path):
+    """SPEC §1.18: same inputs, clean folder, identical PDF bytes and identical manifest."""
+    review, folder, state = golden
+    pipeline.start("CPERS", "4Q25", inputs, tmp_path)
+    again = pipeline.run_dir(tmp_path, "CPERS", "4Q25")
+    for name in (review["pdf"], "manifest.json", "draft.json", "inventory.json"):
+        assert (again / name).read_bytes() == (folder / name).read_bytes(), name
+
+
+def test_review_gate_and_final_pdf(inputs, tmp_path):
+    pipeline.start("CPERS", "4Q25", inputs, tmp_path)
+    out = pipeline.run_dir(tmp_path, "CPERS", "4Q25")
+    assert pipeline.act(out, {"action": "finalize", "by": ""})["status"] == "draft"  # nobody to hold accountable
+    block = next(b for b in Draft.from_json(pipeline.state_of(out)["draft"]).blocks() if not b.slot and b.kind == "p")
+    refused = pipeline.act(out, {"action": "edit", "block": block.id, "text": "NAV was $1", "by": "R"})
+    assert "refused" in refused["history"][-1]["result"]  # flash-derived text cannot be overwritten
+    slot = next(b for b in Draft.from_json(pipeline.state_of(out)["draft"]).blocks() if b.slot)
+    edited = pipeline.act(out, {"action": "edit", "block": slot.id, "text": "Occupancy reached 97%.", "by": "R"})
+    assert edited["awaiting_confirmation"] == 1 and not edited["can_finalize"]  # a typed figure must be confirmed
+    waiting = next(i for i in edited["issues"] if i["needs_ack"])
+    assert pipeline.act(out, {"action": "ack", "issue": waiting["id"], "by": "R"})["can_finalize"]
+    final = pipeline.act(out, {"action": "finalize", "by": "R"})
+    assert final["status"] == "final" and "DRAFT" not in _text(out, final)

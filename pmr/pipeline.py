@@ -119,10 +119,6 @@ def _load(state: State) -> State:
     names = entities.Resolver(list(dict.fromkeys(run.resolver.entities + pending)), trace=run.resolver.trace)
     for rel in inp.manager_reports:
         doc = documents.read_pdf(inp.path(rel), rel)
-        if not doc.text.strip():
-            issues.append(Issue("warning", "no_text_layer", f"{rel} has no readable text (a scanned document) and was not used.",
-                                sources=[Source(rel)]))
-            continue
         match = documents.match_fund(doc, names)
         doc.fund = match.entity
         if match.status == "ambiguous":

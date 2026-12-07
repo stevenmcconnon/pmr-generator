@@ -1,0 +1,12 @@
+[project]
+name = "pmr"
+version = "1.0.0"
+description = "Generates a quarterly Performance Measurement Report from a client's input package."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:builtin type .* has no __module__ attribute:DeprecationWarning"]
+
+[tool.ruff]
+line-length = 130

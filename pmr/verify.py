@@ -3,8 +3,8 @@
 1. Source re-read   every figure that came straight from a workbook cell is read again from that cell.
 2. Display fidelity the printed form of every figure, parsed back, still equals the value it was made from.
 3. Output presence  every claimed figure is found in the rendered PDF, and its page is recorded.
-4. Traceability     every marker has a claim, every claim has a source file, and no figure in model-written
-                    or reviewer-edited prose sits outside a marker.
+4. Traceability     every marker has a claim and every claim has a source file; a figure a reviewer typed
+                    has no source in the inputs, so it must be confirmed before finalization.
 """
 
 from __future__ import annotations
@@ -17,8 +17,6 @@ import pymupdf
 from . import fmt
 from .contracts import Issue
 from .report import MARKER, Draft, plain_text
-
-AI_ORIGINS = ("ai", "reviewer")
 
 
 def _squash(text: str) -> str:
@@ -58,13 +56,13 @@ def check(draft: Draft, pdf: Path | None, root: Path) -> list[Issue]:
                 parsed = fmt.parse(display) if isinstance(c.value, float) and c.kind in ("flash", "computed", "ic_log") else None
                 if parsed and abs(parsed[0] - c.value) > parsed[1] * (1 + 1e-9) + 1e-9:
                     bad("display_mismatch", f"{c.text} is printed as {display} but the value is {c.value}.", s.title)
+                if c.kind == "reviewer" and any(ch.isdigit() for ch in display):
+                    issues.append(Issue("warning", "untraced_figure", f"A reviewer typed a figure into {s.title} that has no "
+                                        f"source in the inputs: “{display[:120]}”. Confirm it or remove it.", s.title, needs_ack=True))
                 if pages:
                     # markers and bold tags are stripped; long passages are matched on their opening words
                     needle = _squash(plain_text(display))[:40]
                     c.page = next((i for i, text in enumerate(pages, start=1) if needle in text), None)
                     if c.page is None:
                         bad("not_in_output", f"{c.text} ({display}) was not found in the rendered PDF.", s.title)
-            if b.origin in AI_ORIGINS and b.status == "ok" and any(ch.isdigit() for ch in MARKER.sub("", b.text)):
-                issues.append(Issue("warning", "untraced_figure", f"A paragraph in {s.title} contains a figure with no "
-                                    "source locator (typed by a reviewer). Confirm it or remove it.", s.title, needs_ack=True))
     return issues

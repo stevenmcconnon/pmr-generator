@@ -21,7 +21,7 @@ from .contracts import Issue, Quarter, norm
 @dataclass
 class FileInfo:
     rel: str
-    kind: str  # flash | flash_pdf | prior_pmr | ic_log | allocation | deck | manager_report | unknown | unreadable
+    kind: str  # flash | flash_pdf | prior_pmr | ic_log | allocation | deck | manager_report | scanned | unknown | unreadable
     client: str | None = None
     quarter: Quarter | None = None
     has_data: bool = True
@@ -68,9 +68,12 @@ def _classify(path: Path, rel: str) -> FileInfo:
         with pymupdf.open(path) as doc:
             text = "\n".join(pg.get_text() for pg in doc[:2])
             quarter = Quarter.in_text(text)
+        from_manager = any(norm(part) == "manager reports" for part in Path(rel).parts[:-1])
         if not text.strip():
-            return FileInfo(rel, "unreadable", decision="ignored: the PDF has no text layer")
-        if any(norm(part) == "manager reports" for part in Path(rel).parts[:-1]):
+            # shortcut: scanned PDFs are reported, not read; add OCR (docling) if managers start sending scans
+            return FileInfo(rel, "scanned" if from_manager else "unreadable", quarter=_quarter_in_name(rel),
+                            decision="ignored: the PDF has no text layer (a scan)")
+        if from_manager:
             return FileInfo(rel, "manager_report", None, quarter or _quarter_in_name(rel), text=text)
         if "portfolio composition" in text.casefold():
             return FileInfo(rel, "flash_pdf", None, quarter, text=text)
@@ -231,4 +234,8 @@ def discover(root: Path, client: str, quarter: Quarter) -> Inputs:
     pdfs = pick("flash_pdf", lambda f: f.quarter == quarter and mentions(f), why_not)
     inp.flash_pdf = pdfs[0].rel if pdfs else None
     inp.manager_reports = [f.rel for f in pick("manager_report", lambda f: f.quarter == quarter, why_not)]
+    for f in inp.inventory:
+        if f.kind == "scanned" and f.quarter in (quarter, None):
+            inp.issues.append(Issue("warning", "no_text_layer", f"{f.rel} is a scanned document with no readable text and was "
+                                    "not used. If it is a manager report for a featured fund, its commentary is missing."))
     return inp
