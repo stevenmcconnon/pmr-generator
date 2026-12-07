@@ -1,0 +1,92 @@
+# The report's format: firm-level text, selection rules and section order.
+# Change the report here, not in code. Nothing in this file is specific to a client or a quarter.
+
+[firm]
+name = "Vectera Advisors"
+confidentiality = "Trade Secret & Confidential"
+report_title = "Performance Measurement Report"
+
+[rules]
+featured_per_category = 2      # SPEC §1.4: two contributors, two detractors, two positions
+twr_horizons = [1, 3, 5]       # years shown in the annualized TWR chart
+chart_cross_check_tolerance = 0.15   # two models reading the same chart point may differ by this much
+
+[style]
+navy = "#1B2A4A"
+gold = "#C8A24B"
+rule = "#C9D0DC"
+stripe = "#EEF1F6"
+muted = "#555555"
+footer = "#666666"
+chart = ["#1B2A4A", "#C8A24B", "#5A7FA6", "#9EADCC", "#B08D57", "#8A94A6"]
+font = "Helvetica"
+body_size = 9.2
+
+# Section titles for a sleeve, keyed by the first word of its flash label. SPEC §1.2: the Tactical
+# sleeve's section keeps its historical title. Any other sleeve gets "<Word> Portfolio".
+[sleeve_titles]
+Tactical = "Tactical and Special Situations Portfolio"
+
+# Order of the report. `page` starts the section on a new page. A "sleeves" entry expands to one
+# section per sleeve found in the flash.
+[[sections]]
+key = "overview"
+title = "Portfolio Overview"
+page = true
+[[sections]]
+key = "statistics"
+title = "Investment Guidelines & Fund Statistics"
+level = 2
+[[sections]]
+key = "managers"
+title = "Portfolio Managers"
+level = 2
+[[sections]]
+key = "twr"
+title = "Annualized Time-Weighted Return"
+page = true
+[[sections]]
+key = "performance"
+title = "Performance Update"
+[[sections]]
+key = "sleeves"
+title = ""
+page = true
+[[sections]]
+key = "activity"
+title = "Recent Investment Activity"
+page = true
+[[sections]]
+key = "market"
+title = "Market Update"
+[[sections]]
+key = "allocation"
+title = "Allocation Over Time"
+page = true
+[[sections]]
+key = "diversification"
+title = "Diversification"
+page = true
+[[sections]]
+key = "compliance"
+title = "Compliance"
+page = true
+[[sections]]
+key = "disclosure"
+title = "Disclosure Statements"
+[[sections]]
+key = "appendix"
+title = "Appendix A: Quarterly Flash Report"
+page = true
+
+[text]
+no_manager_report = "No manager report was supplied for this Fund for the Quarter. Commentary is therefore limited to the flash-derived role, market value, return and dollar contribution above; no asset-level drivers are reported for the Fund this Quarter."
+no_model_commentary = "Manager commentary for this Fund was not generated in this run because no language model was available. The manager report is on file ({source}); the figures above are complete."
+commentary_not_grounded = "Manager commentary for this Fund is withheld: the drafted text could not be verified against the manager report ({source}). The figures above are complete."
+no_strategy_document = "No strategy document was supplied for this commitment, so no description of the strategy is given."
+no_model_strategy = "The strategy description for this commitment was not generated in this run because no language model was available. The strategy document is on file ({source})."
+no_model_market = "The market commentary was not generated in this run because no language model was available. The house-view deck is on file ({source})."
+market_note = "Market figures above are drawn from the house-view deck's exhibits and describe broad market indices. They are not the {benchmark}, which is a distinct client-specific series and is the basis for the return-objective test; the two are related but not interchangeable."
+ltv_note = "Leverage is reported using the value-weighted loan-to-value subtotals for each sleeve, not an average of individual fund ratios."
+ex_us_note = "Look-through Ex-US property exposure was {look_through}. The compliance test below uses the separate fund-level Ex-US classification, {fund_level}; the two measure different things — one looks through to where the underlying assets sit, the other classifies the vehicle."
+appendix_intro = "The exhibits below are the {quarter} quarterly flash from which every figure in this report is derived."

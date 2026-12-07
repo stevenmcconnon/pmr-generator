@@ -81,8 +81,9 @@ class Resolver:
             m = Match(label, where, key, self.overrides[key], "override", "confirmed by a reviewer")
         elif len(hits) == 1:
             exact = label.strip() == hits[0]
+            both = rules + [f"{r} (in '{hits[0]}')" for r in canonical(hits[0])[1]]
             m = Match(label, where, key, hits[0], "exact" if exact else "rule",
-                      "identical label" if exact else "; ".join(rules) or "case, spacing or punctuation only")
+                      "identical label" if exact else "; ".join(both) or "case, spacing or punctuation only")
         elif len(hits) > 1:
             m = Match(label, where, key, None, "ambiguous", f"key matches several entities: {', '.join(hits)}")
         else:

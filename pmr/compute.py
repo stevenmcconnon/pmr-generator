@@ -224,26 +224,29 @@ def _compliance(flash: Flash, prior: Prior | None, sleeves: list[SleeveFacts], b
 
 
 def load_allocation(path: Path, rel: str, quarter: Quarter) -> list[tuple[str, Num, Num]]:
-    """Target allocation and NAV per quarter, up to and including the reporting quarter, in $MM."""
+    """Target allocation and NAV per quarter, in dollars, up to and including the reporting quarter."""
     wb = openpyxl.load_workbook(path, data_only=True)
     for ws in wb.worksheets:
         for head in ws.iter_rows(max_row=5):
-            cols = {norm(x.value): x.column - 1 for x in head if isinstance(x.value, str)}
-            q = next((i for k, i in cols.items() if k == "quarter"), None)
-            t = next((i for k, i in cols.items() if "target allocation" in k), None)
-            n = next((i for k, i in cols.items() if "net asset value" in k), None)
+            cols = {norm(x.value): x for x in head if isinstance(x.value, str)}
+            q = next((x for k, x in cols.items() if k == "quarter"), None)
+            t = next((x for k, x in cols.items() if "target allocation" in k), None)
+            n = next((x for k, x in cols.items() if "net asset value" in k), None)
             if None in (q, t, n):
                 continue
             out = []
             for row in ws.iter_rows(min_row=head[0].row + 1):
                 try:
-                    when = Quarter.parse(str(row[q].value))
+                    when = Quarter.parse(str(row[q.column - 1].value))
                 except ValueError:
                     continue
                 if (when.year, when.q) <= (quarter.year, quarter.q):
-                    num = lambda x: Num(float(x.value), [Source(rel, ws.title, x.coordinate)])  # noqa: E731
-                    out.append(((when.year, when.q), when.code, num(row[t]), num(row[n])))
-            return [x[1:] for x in sorted(out)]
+                    def num(header) -> Num:  # the header says the unit, e.g. "(USD MM)"
+                        x = row[header.column - 1]
+                        scale = 1e6 if "mm" in norm(header.value).split() else 1.0
+                        return Num(float(x.value) * scale, [Source(rel, ws.title, x.coordinate)])
+                    out.append(((when.year, when.q), when.code, num(t), num(n)))
+            return [x[1:] for x in sorted(out, key=lambda x: x[0])]
     return []
 
 
@@ -307,7 +310,7 @@ def compute(flash: Flash, prior: Prior | None, activity: Activity | None, alloca
     allocation: list[tuple[str, Num, Num]] = []
     for series in allocations:
         last = series[-1] if series else None
-        if last and last[0] == quarter.code and nav.value and abs(last[2].value - nav.value / 1e6) <= 1.0:
+        if last and last[0] == quarter.code and nav.value and abs(last[2].value - nav.value) <= 1e6:
             allocation = series
     if allocations and not allocation:
         issues.append(Issue("warning", "allocation_mismatch", "No allocation history series ends at this Quarter with a "
