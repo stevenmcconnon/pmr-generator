@@ -81,7 +81,9 @@ JUDGE = """You check sentences drafted for a client report against the evidence 
 sentence decide whether the cited passages, read on their own, fully support it: every fact, figure, name, direction \
 of change and causal link. A sentence is unsupported if it adds anything the passages do not say, attributes a cause \
 the passages do not give, or reverses a direction. Capitalization rates and property values move inversely: a rising \
-cap rate means falling values. Return one verdict per sentence, by its index, with a one-line reason."""
+cap rate means falling values. Each passage is labelled with the kind of document it \
+comes from. A sentence may attribute what a passage says to that document's author: the fund's manager for a manager \
+report, the adviser for the outlook deck. Return one verdict per sentence, by its index, with a one-line reason."""
 
 CHART_READER = """You read one exhibit from an investment outlook slide so its values can be checked by a person. \
 Report what is drawn, nothing more. Give the chart's title as printed, the unit of the value axis (for example "%"), \
@@ -223,7 +225,7 @@ def _loop(llm: LLM, purpose: str):
         passing = [i for i in range(len(state["sentences"])) if i not in problems]
         if passing:
             body = "\n\n".join(f"Sentence {i}: {state['sentences'][i]['text']}\nCited passages:\n" + "\n".join(
-                f"- {by_id[e].text}" for e in state["sentences"][i]["evidence"]) for i in passing)
+                f"- [{by_id[e].kind.replace('_', ' ')}] {by_id[e].text}" for e in state["sentences"][i]["evidence"]) for i in passing)
             answer = llm.ask(f"{purpose}: judge", JUDGE, [body], VERDICTS, judge_with)
             verdicts = {v["index"]: v for v in (answer or {}).get("verdicts", [])}
             for i in passing:  # no verdict counts as not supported: the judge must positively pass a sentence

@@ -7,9 +7,9 @@
    "paragraph": "Manager commentary, Cornerstone Core Property Fund",
    "passages": 14,
    "selection": "all passages (document is short)",
-   "accepted": 3,
+   "accepted": 4,
    "trail": [
-    "draft 1: 3 sentence(s), 0 rejected"
+    "draft 1: 4 sentence(s), 0 rejected"
    ]
   },
   {
@@ -19,8 +19,7 @@
    "selection": "all passages (document is short)",
    "accepted": 3,
    "trail": [
-    "draft 1: 4 sentence(s), 1 rejected; [0] the judge found it unsupported: The passage says three assets drove the quarter, but does not explicitly say they drove the Fund's result.",
-    "draft 2: 3 sentence(s), 0 rejected"
+    "draft 1: 3 sentence(s), 0 rejected"
    ]
   },
   {
@@ -30,8 +29,7 @@
    "selection": "all passages (document is short)",
    "accepted": 3,
    "trail": [
-    "draft 1: 3 sentence(s), 1 rejected; [0] the judge found it unsupported: The passage says two assets drove the result, but does not state that it was the Fund's result or that it occurred during the Quarter.",
-    "draft 2: 3 sentence(s), 0 rejected"
+    "draft 1: 3 sentence(s), 0 rejected"
    ]
   },
   {
@@ -61,9 +59,7 @@
    "selection": "all deck text and agreed chart readings",
    "accepted": 8,
    "trail": [
-    "draft 1: 8 sentence(s), 2 rejected; [3] the name(s) Advisors do not appear in the cited passages; [7] the name(s) Vectera, Advisors do not appear in the cited passages",
-    "draft 2: 8 sentence(s), 1 rejected; [0] the judge found it unsupported: The cited passage supports the two value/return statements, but does not state they were expressed “During the Quarter” or as the “house view.”",
-    "draft 3: 8 sentence(s), 0 rejected"
+    "draft 1: 8 sentence(s), 0 rejected"
    ]
   }
  ],
@@ -74,22 +70,50 @@
    "embedding": "text-embedding-3-small"
   },
   "keys": {
-   "anthropic": false,
+   "anthropic": true,
    "openai": true
   },
-  "calls": 27,
-  "from_cache": 8,
-  "live_calls": 19,
-  "input_tokens": 29623,
-  "output_tokens": 12682,
+  "calls": 26,
+  "from_cache": 20,
+  "live_calls": 6,
+  "input_tokens": 4791,
+  "output_tokens": 2348,
   "estimated_usd": 0,
-  "seconds": 155.8,
+  "seconds": 32.3,
   "log": [
+   {
+    "purpose": "read chart, slide 4",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "13afcf598418",
+    "cached": true
+   },
    {
     "purpose": "read chart, slide 4",
     "provider": "openai",
     "model": "gpt-5.5",
     "request": "d19ae0ee77fb",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 5",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "82e96c700c7e",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 6",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "d654e034d678",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 6",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "053cdc125e33",
     "cached": true
    },
    {
@@ -107,10 +131,17 @@
     "cached": true
    },
    {
-    "purpose": "read chart, slide 9",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "bea3e9ecc02f",
+    "purpose": "read chart, slide 7",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "b78127b4ecf0",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 8",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "8c2f19e9f909",
     "cached": true
    },
    {
@@ -121,10 +152,24 @@
     "cached": true
    },
    {
-    "purpose": "read chart, slide 6",
+    "purpose": "read chart, slide 9",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "f15d7b87d00b",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 9",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "053cdc125e33",
+    "request": "bea3e9ecc02f",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 10",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "06c6fa4116a2",
     "cached": true
    },
    {
@@ -136,185 +181,103 @@
    },
    {
     "purpose": "Manager commentary, Cornerstone Core Property Fund: write",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "9db501386998",
-    "input_tokens": 1036,
-    "output_tokens": 522,
-    "seconds": 6.65
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "efccf8c3c4ff",
+    "cached": true
    },
    {
     "purpose": "Manager commentary, Redwood Logistics Trust: write",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "28292e95e64b",
-    "input_tokens": 1043,
-    "output_tokens": 504,
-    "seconds": 6.07
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "8b17a27ec61b",
+    "cached": true
    },
    {
     "purpose": "Manager commentary, Ironwood Value-Add Fund III: write",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "482cbe998911",
-    "input_tokens": 842,
-    "output_tokens": 279,
-    "seconds": 3.93
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "e1ee8d4ba270",
+    "cached": true
    },
    {
     "purpose": "Strategy description, Northgate Logistics Partners: write",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "f336763ae6f2",
-    "input_tokens": 630,
-    "output_tokens": 547,
-    "seconds": 7.32
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "4dc99aa45b83",
+    "cached": true
    },
    {
     "purpose": "Strategy description, Ridgeline Value Fund IV: write",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "73c5020e9860",
-    "input_tokens": 655,
-    "output_tokens": 390,
-    "seconds": 5.38
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "7b67d2bba32c",
+    "cached": true
    },
    {
     "purpose": "Market Update: write",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "63b1bb15edaa",
-    "input_tokens": 5073,
-    "output_tokens": 4086,
-    "seconds": 48.0
-   },
-   {
-    "purpose": "Manager commentary, Ironwood Value-Add Fund III: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "06e1ce914dd0",
-    "input_tokens": 394,
-    "output_tokens": 204,
-    "seconds": 2.86
-   },
-   {
-    "purpose": "Strategy description, Ridgeline Value Fund IV: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "5795ca53c0f9",
-    "input_tokens": 507,
-    "output_tokens": 147,
-    "seconds": 2.73
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "526cf8eb103f",
+    "cached": true
    },
    {
     "purpose": "Manager commentary, Redwood Logistics Trust: judge",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "0181febe19ae",
-    "input_tokens": 631,
-    "output_tokens": 291,
-    "seconds": 4.31
-   },
-   {
-    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "c8fd8770c40d",
-    "cached": true
-   },
-   {
-    "purpose": "Manager commentary, Ironwood Value-Add Fund III: write",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "061c3a1e1843",
-    "input_tokens": 950,
-    "output_tokens": 625,
-    "seconds": 8.15
+    "request": "e19efe7fe6ed",
+    "input_tokens": 597,
+    "output_tokens": 337,
+    "seconds": 4.95
    },
    {
     "purpose": "Strategy description, Northgate Logistics Partners: judge",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "520765a687a5",
-    "input_tokens": 468,
-    "output_tokens": 313,
-    "seconds": 4.27
+    "request": "658016ecea72",
+    "input_tokens": 572,
+    "output_tokens": 292,
+    "seconds": 3.79
    },
    {
-    "purpose": "Manager commentary, Redwood Logistics Trust: write",
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "022b4ea60e02",
-    "input_tokens": 1180,
-    "output_tokens": 557,
-    "seconds": 7.75
+    "request": "525313ea1c88",
+    "input_tokens": 633,
+    "output_tokens": 529,
+    "seconds": 7.88
+   },
+   {
+    "purpose": "Market Update: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "718517e8c24c",
+    "input_tokens": 1983,
+    "output_tokens": 759,
+    "seconds": 8.93
    },
    {
     "purpose": "Manager commentary, Ironwood Value-Add Fund III: judge",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "0e6eca8f8ffe",
-    "input_tokens": 419,
-    "output_tokens": 197,
-    "seconds": 3.39
+    "request": "065acf03f0a2",
+    "input_tokens": 470,
+    "output_tokens": 236,
+    "seconds": 3.48
    },
    {
-    "purpose": "Manager commentary, Redwood Logistics Trust: judge",
+    "purpose": "Strategy description, Ridgeline Value Fund IV: judge",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "2434a5344764",
-    "input_tokens": 528,
-    "output_tokens": 127,
-    "seconds": 2.03
-   },
-   {
-    "purpose": "Market Update: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "55c8cd017570",
-    "input_tokens": 1351,
-    "output_tokens": 538,
-    "seconds": 5.65
-   },
-   {
-    "purpose": "Market Update: write",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "4e068e97351f",
-    "input_tokens": 5552,
-    "output_tokens": 1058,
-    "seconds": 12.9
-   },
-   {
-    "purpose": "Market Update: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "7e8002388fec",
-    "input_tokens": 1412,
-    "output_tokens": 743,
-    "seconds": 8.41
-   },
-   {
-    "purpose": "Market Update: write",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "f8d28ce0221e",
-    "input_tokens": 5508,
-    "output_tokens": 1063,
-    "seconds": 11.27
-   },
-   {
-    "purpose": "Market Update: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "632d6a602b08",
-    "input_tokens": 1444,
-    "output_tokens": 491,
-    "seconds": 4.75
+    "request": "989c11979649",
+    "input_tokens": 536,
+    "output_tokens": 195,
+    "seconds": 3.23
    }
   ]
  },
- "seconds": 92.1,
+ "seconds": 10.1,
  "inputs_sha256": {
   "allocation_history.xlsx": "55c36017ab81730d48785e4344b0e2d5cdf933c06c3e2bd83f40b794e5f6cc3d",
   "flash_3Q25.xlsx": "5558132c748c382f8afcbe1764356588fc2069a00f1e30404fbfb153ce0663f4",
