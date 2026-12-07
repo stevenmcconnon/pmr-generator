@@ -22,7 +22,7 @@
    "formula": null,
    "verified": true,
    "display": "Cascadia Public Employees' Retirement System (\"CPERS\") retained Vectera Advisors (\"Vectera\") as investment manager to invest and manage its real estate portfolio (\"Portfolio\" or \"Program\") in 2001.",
-   "page": 1
+   "page": 3
   },
   {
    "id": "c2",
@@ -165,7 +165,7 @@
    "formula": "count of funds in the flash",
    "verified": null,
    "display": "12",
-   "page": 2
+   "page": 3
   },
   {
    "id": "c4",
@@ -196,7 +196,7 @@
    "formula": "count of open approvals in the IC log",
    "verified": null,
    "display": "2",
-   "page": 1
+   "page": 3
   },
   {
    "id": "c5",
@@ -375,7 +375,7 @@
    "formula": "funded investments + open approvals",
    "verified": null,
    "display": "14",
-   "page": 2
+   "page": 3
   },
   {
    "id": "c7",
@@ -866,7 +866,7 @@
    "formula": "count of funds in the flash",
    "verified": null,
    "display": "12",
-   "page": 2
+   "page": 3
   },
   {
    "id": "c24",
@@ -897,7 +897,7 @@
    "formula": "count of open approvals in the IC log",
    "verified": null,
    "display": "2",
-   "page": 1
+   "page": 3
   },
   {
    "id": "c25",
@@ -1329,7 +1329,7 @@
    "formula": null,
    "verified": true,
    "display": "5.46%",
-   "page": 3
+   "page": 4
   },
   {
    "id": "c43",
@@ -1351,7 +1351,7 @@
    "formula": null,
    "verified": true,
    "display": "2.66%",
-   "page": 3
+   "page": 4
   },
   {
    "id": "c44",
@@ -1439,7 +1439,7 @@
    "formula": null,
    "verified": true,
    "display": "1.28%",
-   "page": 3
+   "page": 4
   },
   {
    "id": "c48",
@@ -1461,7 +1461,7 @@
    "formula": null,
    "verified": true,
    "display": "$436.1M",
-   "page": 3
+   "page": 4
   },
   {
    "id": "c49",
@@ -2133,7 +2133,7 @@
    "formula": null,
    "verified": true,
    "display": "85.0%",
-   "page": 3
+   "page": 5
   },
   {
    "id": "c73",
@@ -2177,7 +2177,7 @@
    "formula": null,
    "verified": true,
    "display": "$54.4M",
-   "page": 4
+   "page": 5
   },
   {
    "id": "c75",
@@ -2305,7 +2305,7 @@
    "formula": "Gross Income − Manager Fees + Appreciation",
    "verified": null,
    "display": "-$187,176",
-   "page": 4
+   "page": 5
   },
   {
    "id": "c80",
@@ -2657,7 +2657,7 @@
    "formula": null,
    "verified": true,
    "display": "$51.9M",
-   "page": 4
+   "page": 5
   },
   {
    "id": "c96",
@@ -2785,7 +2785,7 @@
    "formula": "Gross Income − Manager Fees + Appreciation",
    "verified": null,
    "display": "$1,367,036",
-   "page": 4
+   "page": 5
   },
   {
    "id": "c101",
@@ -2873,7 +2873,7 @@
    "formula": null,
    "verified": true,
    "display": "15.0%",
-   "page": 3
+   "page": 6
   },
   {
    "id": "c105",
@@ -2939,7 +2939,7 @@
    "formula": null,
    "verified": true,
    "display": "0.0%",
-   "page": 3
+   "page": 6
   },
   {
    "id": "c108",
@@ -2983,7 +2983,7 @@
    "formula": null,
    "verified": true,
    "display": "0.0%",
-   "page": 3
+   "page": 6
   },
   {
    "id": "c110",
@@ -3089,7 +3089,7 @@
    "formula": "Gross Income − Manager Fees + Appreciation",
    "verified": null,
    "display": "$1,036,289",
-   "page": 4
+   "page": 6
   },
   {
    "id": "c114",
@@ -3239,7 +3239,7 @@
    "formula": "Gross Income − Manager Fees + Appreciation",
    "verified": null,
    "display": "-$469,294",
-   "page": 4
+   "page": 6
   },
   {
    "id": "c120",
@@ -3336,7 +3336,7 @@
    "formula": "count of approvals this Quarter",
    "verified": null,
    "display": "2",
-   "page": 1
+   "page": 7
   },
   {
    "id": "c124",
@@ -3640,7 +3640,7 @@
    "formula": null,
    "verified": true,
    "display": "$436.1M",
-   "page": 3
+   "page": 8
   },
   {
    "id": "c137",
@@ -4036,7 +4036,7 @@
    "formula": null,
    "verified": true,
    "display": "23.5%",
-   "page": null
+   "page": 9
   },
   {
    "id": "c155",
@@ -4058,7 +4058,7 @@
    "formula": null,
    "verified": true,
    "display": "7.9%",
-   "page": null
+   "page": 9
   },
   {
    "id": "c156",
@@ -4080,7 +4080,7 @@
    "formula": null,
    "verified": true,
    "display": "36.2%",
-   "page": null
+   "page": 9
   },
   {
    "id": "c157",
@@ -4102,7 +4102,7 @@
    "formula": null,
    "verified": true,
    "display": "8.2%",
-   "page": null
+   "page": 9
   },
   {
    "id": "c158",
@@ -4124,7 +4124,7 @@
    "formula": null,
    "verified": true,
    "display": "1.2%",
-   "page": null
+   "page": 9
   },
   {
    "id": "c159",
@@ -4146,7 +4146,7 @@
    "formula": null,
    "verified": true,
    "display": "23.1%",
-   "page": null
+   "page": 9
   },
   {
    "id": "c160",
@@ -4432,7 +4432,7 @@
    "formula": null,
    "verified": true,
    "display": "36.2%",
-   "page": 9
+   "page": 10
   },
   {
    "id": "c173",
@@ -4476,7 +4476,7 @@
    "formula": null,
    "verified": true,
    "display": "9.6%",
-   "page": 9
+   "page": 10
   },
   {
    "id": "c175",
@@ -4586,7 +4586,7 @@
    "formula": null,
    "verified": true,
    "display": "5.46%",
-   "page": 3
+   "page": 10
   },
   {
    "id": "c180",
@@ -4608,7 +4608,7 @@
    "formula": null,
    "verified": true,
    "display": "2.66%",
-   "page": 3
+   "page": 10
   },
   {
    "id": "c181",
@@ -4784,7 +4784,7 @@
    "formula": null,
    "verified": true,
    "display": "1.52%",
-   "page": 4
+   "page": 11
   },
   {
    "id": "c189",
@@ -4806,7 +4806,7 @@
    "formula": null,
    "verified": true,
    "display": "1.28%",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c190",
@@ -4850,7 +4850,7 @@
    "formula": null,
    "verified": true,
    "display": "5.46%",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c192",
@@ -5004,7 +5004,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c199",
@@ -5092,7 +5092,7 @@
    "formula": null,
    "verified": true,
    "display": "2011",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c203",
@@ -5158,7 +5158,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c206",
@@ -5312,7 +5312,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c213",
@@ -5466,7 +5466,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c220",
@@ -5620,7 +5620,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c227",
@@ -5774,7 +5774,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c234",
@@ -5928,7 +5928,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c241",
@@ -6082,7 +6082,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c248",
@@ -6170,7 +6170,7 @@
    "formula": null,
    "verified": true,
    "display": "2011",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c252",
@@ -6236,7 +6236,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c255",
@@ -6830,7 +6830,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c282",
@@ -7226,7 +7226,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c300",
@@ -7248,7 +7248,7 @@
    "formula": null,
    "verified": true,
    "display": "534,035",
-   "page": 4
+   "page": 11
   },
   {
    "id": "c301",
@@ -7270,7 +7270,7 @@
    "formula": null,
    "verified": true,
    "display": "163,257",
-   "page": 4
+   "page": 11
   },
   {
    "id": "c302",
@@ -7292,7 +7292,7 @@
    "formula": null,
    "verified": true,
    "display": "(557,954)",
-   "page": 4
+   "page": 11
   },
   {
    "id": "c303",
@@ -7336,7 +7336,7 @@
    "formula": null,
    "verified": true,
    "display": "28.2%",
-   "page": 5
+   "page": 11
   },
   {
    "id": "c305",
@@ -7402,7 +7402,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c308",
@@ -7534,7 +7534,7 @@
    "formula": null,
    "verified": true,
    "display": "28.0%",
-   "page": 5
+   "page": 11
   },
   {
    "id": "c314",
@@ -7600,7 +7600,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c317",
@@ -7710,7 +7710,7 @@
    "formula": null,
    "verified": true,
    "display": "22.2%",
-   "page": 5
+   "page": 11
   },
   {
    "id": "c322",
@@ -7776,7 +7776,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c325",
@@ -7886,7 +7886,7 @@
    "formula": null,
    "verified": true,
    "display": "50.0%",
-   "page": 5
+   "page": 11
   },
   {
    "id": "c330",
@@ -7952,7 +7952,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c333",
@@ -8062,7 +8062,7 @@
    "formula": null,
    "verified": true,
    "display": "49.3%",
-   "page": 5
+   "page": 11
   },
   {
    "id": "c338",
@@ -8128,7 +8128,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c341",
@@ -8238,7 +8238,7 @@
    "formula": null,
    "verified": true,
    "display": "25.3%",
-   "page": 5
+   "page": 11
   },
   {
    "id": "c346",
@@ -8304,7 +8304,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c349",
@@ -8326,7 +8326,7 @@
    "formula": null,
    "verified": true,
    "display": "346,623",
-   "page": 4
+   "page": 11
   },
   {
    "id": "c350",
@@ -8348,7 +8348,7 @@
    "formula": null,
    "verified": true,
    "display": "61,356",
-   "page": 4
+   "page": 11
   },
   {
    "id": "c351",
@@ -8370,7 +8370,7 @@
    "formula": null,
    "verified": true,
    "display": "1,081,768",
-   "page": 4
+   "page": 11
   },
   {
    "id": "c352",
@@ -8414,7 +8414,7 @@
    "formula": null,
    "verified": true,
    "display": "31.2%",
-   "page": 5
+   "page": 11
   },
   {
    "id": "c354",
@@ -8502,7 +8502,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c358",
@@ -8612,7 +8612,7 @@
    "formula": null,
    "verified": true,
    "display": "44.5%",
-   "page": 5
+   "page": 11
   },
   {
    "id": "c363",
@@ -8656,7 +8656,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c365",
@@ -8678,7 +8678,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c366",
@@ -8788,7 +8788,7 @@
    "formula": null,
    "verified": true,
    "display": "0.0%",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c371",
@@ -8854,7 +8854,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c374",
@@ -8876,7 +8876,7 @@
    "formula": null,
    "verified": true,
    "display": "125,530",
-   "page": 4
+   "page": 11
   },
   {
    "id": "c375",
@@ -8898,7 +8898,7 @@
    "formula": null,
    "verified": true,
    "display": "32,150",
-   "page": 4
+   "page": 11
   },
   {
    "id": "c376",
@@ -8920,7 +8920,7 @@
    "formula": null,
    "verified": true,
    "display": "942,909",
-   "page": 4
+   "page": 11
   },
   {
    "id": "c377",
@@ -8964,7 +8964,7 @@
    "formula": null,
    "verified": true,
    "display": "0.0%",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c379",
@@ -8986,7 +8986,7 @@
    "formula": null,
    "verified": true,
    "display": "$30,706,443",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c380",
@@ -9008,7 +9008,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c381",
@@ -9030,7 +9030,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c382",
@@ -9052,7 +9052,7 @@
    "formula": null,
    "verified": true,
    "display": "(31,854)",
-   "page": 4
+   "page": 12
   },
   {
    "id": "c383",
@@ -9074,7 +9074,7 @@
    "formula": null,
    "verified": true,
    "display": "(31,290)",
-   "page": 4
+   "page": 12
   },
   {
    "id": "c384",
@@ -9096,7 +9096,7 @@
    "formula": null,
    "verified": true,
    "display": "(468,730)",
-   "page": 4
+   "page": 12
   },
   {
    "id": "c385",
@@ -9140,7 +9140,7 @@
    "formula": null,
    "verified": true,
    "display": "42.2%",
-   "page": 6
+   "page": 12
   },
   {
    "id": "c387",
@@ -9206,7 +9206,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c390",
@@ -9316,7 +9316,7 @@
    "formula": null,
    "verified": true,
    "display": "49.7%",
-   "page": 6
+   "page": 12
   },
   {
    "id": "c395",
@@ -9514,7 +9514,7 @@
    "formula": null,
    "verified": true,
    "display": "34.0%",
-   "page": 10
+   "page": 12
   },
   {
    "id": "c404",
@@ -9558,7 +9558,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c406",
@@ -9602,7 +9602,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 3
+   "page": 11
   },
   {
    "id": "c408",
@@ -9712,7 +9712,7 @@
    "formula": null,
    "verified": true,
    "display": "37.7%",
-   "page": 10
+   "page": 12
   },
   {
    "id": "c413",
@@ -9998,7 +9998,7 @@
    "formula": null,
    "verified": true,
    "display": "-0.34%",
-   "page": 5
+   "page": 12
   },
   {
    "id": "c426",
@@ -10086,7 +10086,7 @@
    "formula": null,
    "verified": true,
    "display": "$54,424,849",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c430",
@@ -10174,7 +10174,7 @@
    "formula": null,
    "verified": true,
    "display": "1.12%",
-   "page": 5
+   "page": 12
   },
   {
    "id": "c434",
@@ -10262,7 +10262,7 @@
    "formula": null,
    "verified": true,
    "display": "$41,870,447",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c438",
@@ -10350,7 +10350,7 @@
    "formula": null,
    "verified": true,
    "display": "1.22%",
-   "page": 5
+   "page": 12
   },
   {
    "id": "c442",
@@ -10438,7 +10438,7 @@
    "formula": null,
    "verified": true,
    "display": "$48,575,998",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c446",
@@ -10526,7 +10526,7 @@
    "formula": null,
    "verified": true,
    "display": "1.04%",
-   "page": 5
+   "page": 12
   },
   {
    "id": "c450",
@@ -10614,7 +10614,7 @@
    "formula": null,
    "verified": true,
    "display": "$30,830,684",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c454",
@@ -10702,7 +10702,7 @@
    "formula": null,
    "verified": true,
    "display": "0.75%",
-   "page": 5
+   "page": 12
   },
   {
    "id": "c458",
@@ -10790,7 +10790,7 @@
    "formula": null,
    "verified": true,
    "display": "$50,199,121",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c462",
@@ -10878,7 +10878,7 @@
    "formula": null,
    "verified": true,
    "display": "1.66%",
-   "page": 5
+   "page": 12
   },
   {
    "id": "c466",
@@ -10966,7 +10966,7 @@
    "formula": null,
    "verified": true,
    "display": "$49,729,238",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c470",
@@ -11054,7 +11054,7 @@
    "formula": null,
    "verified": true,
    "display": "2.69%",
-   "page": 5
+   "page": 12
   },
   {
    "id": "c474",
@@ -11142,7 +11142,7 @@
    "formula": null,
    "verified": true,
    "display": "$51,915,756",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c478",
@@ -11230,7 +11230,7 @@
    "formula": null,
    "verified": true,
    "display": "1.31%",
-   "page": 5
+   "page": 12
   },
   {
    "id": "c482",
@@ -11318,7 +11318,7 @@
    "formula": null,
    "verified": true,
    "display": "$43,274,370",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c486",
@@ -11384,7 +11384,7 @@
    "formula": null,
    "verified": true,
    "display": "$112,620",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c489",
@@ -11472,7 +11472,7 @@
    "formula": null,
    "verified": true,
    "display": "10.22%",
-   "page": 6
+   "page": 12
   },
   {
    "id": "c493",
@@ -11560,7 +11560,7 @@
    "formula": null,
    "verified": true,
    "display": "$11,103,969",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c497",
@@ -11604,7 +11604,7 @@
    "formula": null,
    "verified": true,
    "display": "-1.53%",
-   "page": 6
+   "page": 12
   },
   {
    "id": "c499",
@@ -11648,7 +11648,7 @@
    "formula": null,
    "verified": true,
    "display": "-1.53%",
-   "page": 6
+   "page": 12
   },
   {
    "id": "c501",
@@ -11736,7 +11736,7 @@
    "formula": null,
    "verified": true,
    "display": "$30,237,150",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c505",
@@ -11824,7 +11824,7 @@
    "formula": null,
    "verified": true,
    "display": "3.13%",
-   "page": 6
+   "page": 12
   },
   {
    "id": "c509",
@@ -11912,7 +11912,7 @@
    "formula": null,
    "verified": true,
    "display": "$23,841,867",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c513",
@@ -11956,7 +11956,7 @@
    "formula": null,
    "verified": true,
    "display": "0.47%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c515",
@@ -12000,7 +12000,7 @@
    "formula": null,
    "verified": true,
    "display": "1.16%",
-   "page": 5
+   "page": 12
   },
   {
    "id": "c517",
@@ -12088,7 +12088,7 @@
    "formula": null,
    "verified": true,
    "display": "$370,820,464",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c521",
@@ -12176,7 +12176,7 @@
    "formula": null,
    "verified": true,
    "display": "2.02%",
-   "page": 6
+   "page": 12
   },
   {
    "id": "c525",
@@ -12264,7 +12264,7 @@
    "formula": null,
    "verified": true,
    "display": "$65,295,606",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c529",
@@ -12330,7 +12330,7 @@
    "formula": null,
    "verified": true,
    "display": "1.52%",
-   "page": 4
+   "page": 12
   },
   {
    "id": "c532",
@@ -12352,7 +12352,7 @@
    "formula": null,
    "verified": true,
    "display": "1.28%",
-   "page": 3
+   "page": 12
   },
   {
    "id": "c533",
@@ -12374,7 +12374,7 @@
    "formula": null,
    "verified": true,
    "display": "5.46%",
-   "page": 3
+   "page": 12
   },
   {
    "id": "c534",
@@ -12418,7 +12418,7 @@
    "formula": null,
    "verified": true,
    "display": "1.45x",
-   "page": 3
+   "page": 12
   },
   {
    "id": "c536",
@@ -12440,7 +12440,7 @@
    "formula": null,
    "verified": true,
    "display": "$436,116,069",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c537",
@@ -12462,7 +12462,7 @@
    "formula": null,
    "verified": true,
    "display": "0.70%",
-   "page": 3
+   "page": 12
   },
   {
    "id": "c538",
@@ -12484,7 +12484,7 @@
    "formula": null,
    "verified": true,
    "display": "2.66%",
-   "page": 3
+   "page": 12
   },
   {
    "id": "c539",
@@ -12638,7 +12638,7 @@
    "formula": null,
    "verified": true,
    "display": "10.22%",
-   "page": 6
+   "page": 12
   },
   {
    "id": "c546",
@@ -12858,7 +12858,7 @@
    "formula": null,
    "verified": true,
    "display": "2.66%",
-   "page": 3
+   "page": 12
   },
   {
    "id": "c556",
@@ -12924,7 +12924,7 @@
    "formula": null,
    "verified": true,
    "display": "5.46%",
-   "page": 3
+   "page": 12
   },
   {
    "id": "c559",
@@ -12946,7 +12946,7 @@
    "formula": null,
    "verified": true,
    "display": "-0.47%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c560",
@@ -12990,7 +12990,7 @@
    "formula": null,
    "verified": true,
    "display": "9.6%",
-   "page": 9
+   "page": 12
   },
   {
    "id": "c562",

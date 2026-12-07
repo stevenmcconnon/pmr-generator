@@ -105,6 +105,8 @@ def _load(state: State) -> State:
     run = _RUNS[state["out"]]
     inp, issues = run.inp, []
     run.flash = flash.load(inp.path(inp.flash), inp.flash)
+    if not run.flash.has_data:  # the loader has already said which sheet or table is missing
+        return {"issues": state["issues"] + _issues(run.flash.issues), "failed": True}
     if inp.prior:
         run.prior = next(f.parsed for f in inp.inventory if f.rel == inp.prior)
         issues += run.prior.issues
@@ -116,7 +118,8 @@ def _load(state: State) -> State:
         issues += ic_issues + run.activity.issues
     # Documents may be about a held fund or about a commitment that is only in the IC log.
     pending = [x.fund for x in (run.activity.new + run.activity.open if run.activity else [])]
-    names = entities.Resolver(list(dict.fromkeys(run.resolver.entities + pending)), trace=run.resolver.trace)
+    pending = [n for n in dict.fromkeys(pending) if not run.resolver.resolve(n, "IC log", record=False).entity]
+    names = entities.Resolver(run.resolver.entities + pending, trace=run.resolver.trace)
     for rel in inp.manager_reports:
         doc = documents.read_pdf(inp.path(rel), rel)
         match = documents.match_fund(doc, names)
@@ -184,8 +187,8 @@ def review_state(state: State) -> dict:
 def _write(state: State, draft: Draft, final: bool) -> State:
     out, template = Path(state["out"]), report.load_template()
     pdf = out / _name(draft, final)
-    render.render(draft, template, pdf, final)
-    found = _issues(verify.check(draft, pdf, Path(state["inputs"])))  # also records each claim's page
+    started = render.render(draft, template, pdf, final)
+    found = _issues(verify.check(draft, pdf, Path(state["inputs"]), started))  # also records each claim's page
     _dump(out / "draft.json", draft.to_json())
     _dump(out / "manifest.json", {
         "client": draft.client_name, "quarter": draft.quarter_code,
@@ -297,7 +300,7 @@ def _graph(out: Path):
 # ---------- entry points ----------
 
 def run_dir(out_root: Path, client: str, quarter: str) -> Path:
-    return out_root / ("".join(ch if ch.isalnum() else "_" for ch in client).strip("_") + "_" + quarter.upper())
+    return out_root / ("".join(ch if ch.isalnum() else "_" for ch in client).strip("_") + "_" + Quarter.parse(quarter).code)
 
 
 def start(client: str, quarter: str, inputs: Path, out_root: Path) -> dict:

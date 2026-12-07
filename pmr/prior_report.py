@@ -62,9 +62,25 @@ def peek(path: Path) -> tuple[Quarter | None, str, int] | None:
         return (Quarter.in_text(first), first, len(doc)) if REPORT_TITLE.casefold() in first.casefold() else None
 
 
+LINE_GAP = 1.8  # points: lines of one paragraph sit closer than this; separate paragraphs and headings do not
+
+
+def _page_paragraphs(page) -> list[str]:
+    """Text blocks in reading order. Justified text can come back one block per line, so a block that starts
+    at the same left edge directly under the previous one continues that paragraph."""
+    out, last = [], None
+    for b in sorted((b for b in page.get_text("blocks") if b[6] == 0), key=lambda b: (b[1], b[0])):
+        text = " ".join(b[4].split())
+        if last is not None and abs(b[0] - last[0]) < 1 and 0 <= b[1] - last[3] < LINE_GAP:
+            out[-1] += " " + text
+        else:
+            out.append(text)
+        last = b
+    return out
+
+
 def _paragraphs(doc) -> list[list[str]]:
-    pages = [[" ".join(b[4].split()) for b in sorted(pg.get_text("blocks"), key=lambda b: (b[1], b[0])) if b[6] == 0]
-             for pg in doc]
+    pages = [_page_paragraphs(pg) for pg in doc]
     strip_no = lambda s: re.sub(r"\d+", "#", s)  # noqa: E731
     seen = Counter(strip_no(p) for page in pages for p in set(page))
     running = {k for k, n in seen.items() if n >= max(3, len(pages) // 2)}  # header / footer lines

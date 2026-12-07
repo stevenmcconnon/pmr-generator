@@ -23,7 +23,9 @@ def _squash(text: str) -> str:
     return "".join(text.split())
 
 
-def check(draft: Draft, pdf: Path | None, root: Path) -> list[Issue]:
+def check(draft: Draft, pdf: Path | None, root: Path, started: dict[str, int] | None = None) -> list[Issue]:
+    """`started` is the page each block begins on, from the renderer; with it a figure is looked for only where
+    its own block was drawn, so the recorded page is exact and a figure cannot be "found" somewhere else."""
     issues: list[Issue] = []
     claims = {c.id: c for c in draft.claims}
     books: dict[str, openpyxl.Workbook] = {}
@@ -45,9 +47,13 @@ def check(draft: Draft, pdf: Path | None, root: Path) -> list[Issue]:
     if pdf and pdf.exists():
         with pymupdf.open(pdf) as doc:
             pages = [_squash(pg.get_text()) for pg in doc]
+    order = [b for s in draft.sections for b in s.blocks]
     for s in draft.sections:
         for b in s.blocks:
-            cells = [b.text] + [x for row in (b.rows or []) for x in row]
+            first = (started or {}).get(b.id, 1)
+            after = order[order.index(b) + 1] if b is not order[-1] else None
+            last = (started or {}).get(after.id, len(pages)) if after else len(pages)  # a block ends where the next begins
+            cells = [b.text] + [x for row in (b.rows or []) for x in row] + list(b.data.get("categories", []))
             for cid, display in MARKER.findall("\n".join(cells)):
                 c = claims.get(cid)
                 if c is None:
@@ -62,7 +68,7 @@ def check(draft: Draft, pdf: Path | None, root: Path) -> list[Issue]:
                 if pages:
                     # markers and bold tags are stripped; long passages are matched on their opening words
                     needle = _squash(plain_text(display))[:40]
-                    c.page = next((i for i, text in enumerate(pages, start=1) if needle in text), None)
+                    c.page = next((i for i in range(first, last + 1) if needle in pages[i - 1]), None)
                     if c.page is None:
                         bad("not_in_output", f"{c.text} ({display}) was not found in the rendered PDF.", s.title)
     return issues

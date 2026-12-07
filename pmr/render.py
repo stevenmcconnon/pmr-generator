@@ -19,8 +19,8 @@ from reportlab.lib.enums import TA_JUSTIFY
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Frame, HRFlowable, PageBreak, PageTemplate, Paragraph,
-                                Spacer, Table, TableStyle)
+from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, HRFlowable, PageBreak, PageTemplate,
+                                Paragraph, Spacer, Table, TableStyle)
 
 from .report import MARKER, Block, Draft
 
@@ -164,6 +164,26 @@ def _chart(block: Block, st: dict) -> Drawing:
     return d
 
 
+class _Anchor(Flowable):
+    """Takes no space; marks where a block starts so its page can be recorded for the manifest."""
+
+    def __init__(self, block_id: str) -> None:
+        super().__init__()
+        self.block_id = block_id
+
+    def wrap(self, *_):
+        return 0, 0
+
+    def draw(self) -> None:
+        pass
+
+
+class _Doc(BaseDocTemplate):
+    def afterFlowable(self, flowable) -> None:
+        if isinstance(flowable, _Anchor):
+            self.started[flowable.block_id] = self.page
+
+
 def _flowables(draft: Draft, template: dict) -> list:
     st, sty = template["style"], _styles(template["style"])
     firm = draft.firm
@@ -178,6 +198,7 @@ def _flowables(draft: Draft, template: dict) -> list:
         out.append(PageBreak() if s.page else CondPageBreak(90))
         out += [Paragraph(_markup(s.title), sty["h1"]), rule] if s.level == 1 else [Paragraph(_markup(s.title), sty["h2"])]
         for b in s.blocks:
+            out.append(_Anchor(b.id))
             if b.kind == "table":
                 out += [_table(b, st), Spacer(1, 8)]
             elif b.kind == "chart":
@@ -188,7 +209,8 @@ def _flowables(draft: Draft, template: dict) -> list:
     return out
 
 
-def render(draft: Draft, template: dict, path: Path, final: bool) -> None:
+def render(draft: Draft, template: dict, path: Path, final: bool) -> dict[str, int]:
+    """Write the PDF. Returns the page each block starts on."""
     st, firm = template["style"], draft.firm
 
     def footer(canvas, doc) -> None:
@@ -201,9 +223,11 @@ def render(draft: Draft, template: dict, path: Path, final: bool) -> None:
             canvas.drawCentredString(letter[0] / 2, 34, "DRAFT — not yet reviewed and approved")
         canvas.restoreState()
 
-    doc = BaseDocTemplate(str(path), pagesize=letter, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=50,
+    doc = _Doc(str(path), pagesize=letter, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=50,
                           bottomMargin=56, invariant=1, author=firm["name"],
                           title=f"{draft.client_code} {firm['report_title']} - {draft.quarter_label}")
     frame = Frame(MARGIN, 56, WIDTH, letter[1] - 50 - 56, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
     doc.addPageTemplates(PageTemplate(id="page", frames=[frame], onPage=footer))
+    doc.started = {}
     doc.build(_flowables(draft, template))
+    return doc.started

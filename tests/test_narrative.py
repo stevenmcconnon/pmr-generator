@@ -75,7 +75,7 @@ def test_chart_points_survive_only_when_two_models_agree_and_sit_on_the_axis(tmp
     evidence, issues = narrative.read_charts(slides, "deck.pptx", agree, 0.15)
     texts = [e.text for e in evidence]
     assert any("Office, 25Q4: 7.7% (estimated from the axis)" in t for t in texts)
-    assert any("change from 24Q4 to 25Q4 of +0.6%" in t for t in texts)  # the difference is computed by code
+    assert any("change from 24Q4 to 25Q4 of +0.6 percentage points" in t for t in texts)  # the difference is computed by code
     assert not any("Industrial" in t for t in texts) and issues[0].code == "chart_points_dropped"  # 12.0 is off the axis
     assert evidence[0].source.slide == 9 and "two models" in evidence[0].source.note
 

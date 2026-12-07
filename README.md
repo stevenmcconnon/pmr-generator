@@ -28,8 +28,8 @@ Nothing in the code names a client, a quarter, a fund or a file.
 | Keys set | What you get |
 |---|---|
 | none | Every figure, the fund selection, compliance, all exhibits and the appendix. The manager commentary, strategy descriptions and market commentary are each replaced by one italic line saying they were not generated. |
-| Anthropic only | The narrative as well. Charts are read by one model, and the keyword search runs without embeddings. |
-| both | Charts are read by two models and only agreed values are used; an OpenAI model judges what Claude wrote; passage search adds embeddings. |
+| one of the two | The narrative as well, written and checked by that provider's model. Charts are read by one model. Without the OpenAI key, passage search is keyword-only. |
+| both | Claude writes; charts are read by both models and only agreed values are used; the OpenAI model judges what Claude wrote; passage search adds embeddings. |
 
 No docling is used, so nothing is downloaded on first run.
 
@@ -68,7 +68,7 @@ python -m pmr CPERS 4Q25 --finalize --by "Your Name"
 python -m pytest
 ```
 
-29 tests, about 20 seconds, no network and no API key. They cover the 4Q25 answers, each rule on its
+32 tests, about 20 seconds, no network and no API key. They cover the 4Q25 answers, each rule on its
 own, the narrative checks with a scripted model, and damaged or unfamiliar input packages. One test
 runs the report twice in clean folders and compares the PDF and manifest byte for byte.
 

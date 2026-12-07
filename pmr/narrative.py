@@ -147,10 +147,14 @@ def read_charts(slides: list[Slide], deck: str, llm: LLM, tolerance: float) -> t
                 kept.append((p["label"], v))
                 out.append(Evidence("", f"Slide {slide.number} exhibit “{reading['title']}” — {s['name']}, {p['label']}: "
                                     f"{_shown(v, unit)}" + ("" if p["printed"] else " (estimated from the axis)"), src, "chart"))
-            if len(kept) >= 2:  # the change across a series is arithmetic, so code does it (SPEC §1.16)
+            # The change across a series is arithmetic, so code does it (SPEC §1.16); only along a time axis,
+            # where every label carries a date ("24Q4", "2025"), never between categories such as sectors.
+            if len(kept) >= 2 and all(any(ch.isdigit() for ch in label) for label, _ in kept):
                 (l0, v0), (l1, v1) = kept[0], kept[-1]
+                change = round(v1 - v0, 1)
+                shown = f"{change:+g} percentage points" if unit == "%" else ("+" if change > 0 else "") + _shown(change, unit)
                 out.append(Evidence("", f"Slide {slide.number} exhibit “{reading['title']}” — {s['name']}: change from "
-                                    f"{l0} to {l1} of {'+' if v1 > v0 else ''}{_shown(round(v1 - v0, 1), unit)} (computed by code from two chart readings; "
+                                    f"{l0} to {l1} of {shown} (computed by code from two chart readings; "
                                     "estimated from the axis)", src, "chart"))
         if dropped:
             issues.append(Issue("warning", "chart_points_dropped", f"Slide {slide.number}, “{reading['title']}”: {dropped} "

@@ -168,8 +168,8 @@ def _checks(flash: Flash) -> list[Check]:
                     sum(val(s.subtotal, key) for s in table.sleeves) - val(tot, key), tol * max(len(table.sleeves), 1))
     for f in flash.funds():
         for other in (f.returns, f.cash):
-            if other is None:
-                out.append(Check(f"{f.name} appears on every sheet", False, "missing from a sheet"))
+            if other is None or other.num("Market Value ($)") is None or f.funding.num("Market Value ($)") is None:
+                out.append(Check(f"{f.name} has a market value on every sheet", False, "missing or blank on a sheet"))
             else:
                 add(f"Market value agrees across sheets: {f.name} ({other.fig('Market Value ($)').source.sheet})",
                     val(f.funding, "Market Value ($)") - val(other, "Market Value ($)"), 0.01)
@@ -242,6 +242,8 @@ def load_allocation(path: Path, rel: str, quarter: Quarter) -> list[tuple[str, N
                     when = Quarter.parse(str(row[q.column - 1].value))
                 except ValueError:
                     continue
+                if not all(isinstance(row[h.column - 1].value, (int, float)) for h in (t, n)):
+                    continue  # a blank quarter is left out of the exhibit
                 if (when.year, when.q) <= (quarter.year, quarter.q):
                     def num(header) -> Num:  # the header says the unit, e.g. "(USD MM)"
                         x = row[header.column - 1]
@@ -287,7 +289,8 @@ def compute(flash: Flash, prior: Prior | None, activity: Activity | None, alloca
         "funded_committed": funded, "open_amount": open_amount,
         "committed_or_approved": calc("flash committed total + open approvals", lambda a, b: a + b, funded, open_amount),
         "n_funded": Num(float(len(funds)), [f.mv.sources[0] for f in funds if f.mv.sources], "count of funds in the flash"),
-        "n_open": Num(float(len(open_items)), open_amount.sources, "count of open approvals in the IC log"),
+        "n_open": Num(float(len(open_items)), open_amount.sources or (activity.examined if activity else []),
+                      "count of open approvals in the IC log"),
         "nav_pct_plan": calc("NAV ÷ total plan assets × 100", lambda a, b: a / b * 100, nav, plan),
         "nav_pct_target": calc("NAV ÷ target allocation × 100", lambda a, b: a / b * 100, nav, target),
         "irr": of(total_r, "NET IRR"), "multiple": of(total_r, "Net Multiple"),
@@ -325,7 +328,7 @@ def compute(flash: Flash, prior: Prior | None, activity: Activity | None, alloca
             issues.append(Issue("blocker", "footing", f"Footing check failed — {chk.name}: {chk.detail}."))
     return Facts(quarter, funds, sleeves, pos, neg, held, len([f for f in funds if (f.contribution.value or 0) < 0]),
                  nums, twr,
-                 [(k, of(prop_row, k)) for k in (prop_row.cells if prop_row else {})],
-                 [(k, of(geo_row, k)) for k in (geo_row.cells if geo_row else {})],
+                 [(k, n) for k in (prop_row.cells if prop_row else {}) if (n := of(prop_row, k)).value is not None],
+                 [(k, n) for k in (geo_row.cells if geo_row else {}) if (n := of(geo_row, k)).value is not None],
                  allocation, compliance, bench_r.label if bench_r else (bench_a.label if bench_a else None),
                  activity, checks, issues)

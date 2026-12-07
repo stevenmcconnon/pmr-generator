@@ -26,7 +26,7 @@ Four independent layers, each able to block finalization:
 
 1. **Footing** (`compute._checks`): the per-fund roll-forward, sleeve and portfolio sums, cross-sheet agreement, mixes summing to 100%.
 2. **Source re-read** (`verify.py`): each figure taken straight from a cell is read again from that cell by separate code and compared (509 figures on 4Q25).
-3. **Display fidelity and output presence**: each printed figure is parsed back and must equal its value within half a unit of its last digit, and must be found in the rendered PDF. The page is recorded.
+3. **Display fidelity and output presence**: each printed figure is parsed back and must equal its value within half a unit of its last digit, and must be found in the rendered PDF on the page where its own paragraph or table was drawn.
 4. **Narrative grounding**: a deterministic gate requires every number and proper name in a sentence to appear in the passages it cites; then a second model (OpenAI when available, so it is independent of the writer) judges whether the passages support it. A sentence is revised up to twice, then dropped. If nothing survives, the paragraph is withheld and says so.
 
 Cross-document checks compare the flash workbook with the flash PDF, manager-reported NAV with the
@@ -35,7 +35,8 @@ flash, and one-pager commitments with the committee log. A disagreement warns; i
 **Regressions.** `tests/test_golden.py` pins the 4Q25 answers, worked out by hand from the SPEC.
 `tests/test_surprises.py` runs damaged and unfamiliar packages: 200 extra files, a missing prior report,
 two candidate flashes, an unknown committee action, a scanned report, the next quarter, and a different
-client (no trace of CPERS may appear). One test plants a wrong number and expects the verifier to catch it.
+client (no trace of CPERS may appear). One test plants a wrong number and expects the verifier to catch it;
+another reads this system's own PDF back as next quarter's prior report.
 
 ## 3. Human review, warnings and blockers
 
@@ -59,8 +60,8 @@ code, benchmark label, guideline limits and policy range are read from the flash
 sleeves, funds and section titles come from the data. The tests run 1Q26 and a second client unedited.
 
 **When the contract shifts:** a moved column or reordered rows are tolerated because tables are read by
-label. A third sleeve gets its own section. A renamed label stops with a blocker naming the figure that
-could not be read, never a guess. The labels the code depends on are in one place, `contracts.py`;
+label. A third sleeve gets its own section. A renamed label becomes a blocker naming the figure that
+could not be read; nothing prints as a guess or a silent "n/a". The labels the code depends on are in one place, `contracts.py`;
 changes to the report's format go in `template.toml`.
 
 ## Shorter points

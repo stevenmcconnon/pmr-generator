@@ -70,7 +70,7 @@ def create_app(inputs: Path, out_root: Path) -> Flask:
             pipeline.start(body["client"].strip(), body["quarter"].strip(), inputs, out_root)
         except ValueError:
             return jsonify({"error": "Give the quarter as, for example, 4Q25."}), 400
-        return jsonify(view(pipeline.run_dir(out_root, body["client"].strip(), body["quarter"].strip().upper())))
+        return jsonify(view(pipeline.run_dir(out_root, body["client"].strip(), body["quarter"].strip())))
 
     @app.get("/api/view")
     def get_view():

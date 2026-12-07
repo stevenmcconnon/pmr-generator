@@ -311,14 +311,17 @@ def _performance(L: Ledger, P, facts: Facts, featured_n: int) -> list[Block]:
 def _fund_line(L: Ledger, f: FundFacts) -> str:
     mv = L.cite(f.mv, fmt.usd_m(f.mv.value), f"{f.name} market value")
     ltv = f"{L.cite(f.ltv, fmt.pct(f.ltv.value, 1), f'{f.name} LTV')} LTV" if f.ltv.value is not None else "no LTV reported"
-    if f.net_qtr.value is None:
+    has_return = f.net_qtr.value is not None
+    net = L.cite(f.net_qtr, fmt.pct(f.net_qtr.value), f"{f.name} quarter net return") if has_return else ""
+    if not f.roles and not has_return:
         return (f"<b>{f.name}</b> had a market value of {mv} at Quarter-end and {ltv}; the flash reports no quarterly "
                 "return for the Fund.")
-    net = L.cite(f.net_qtr, fmt.pct(f.net_qtr.value), f"{f.name} quarter net return")
     if not f.roles:
         return f"<b>{f.name}</b> returned {net} net during the Quarter, with a market value of {mv} and {ltv}."
     app_word = "depreciation" if (f.appreciation.value or 0) < 0 else "appreciation"
-    return (f"<b>{f.name}</b> was the Portfolio's {_join(f.roles)}. The Fund returned {net} net during the Quarter on "
+    returned = f"The Fund returned {net} net during the Quarter on" if has_return else \
+        "The flash reports no quarterly return for the Fund; it recorded"
+    return (f"<b>{f.name}</b> was the Portfolio's {_join(f.roles)}. {returned} "
             f"{L.cite(f.income, fmt.usd(f.income.value), f'{f.name} gross income')} of income and "
             f"{L.cite(f.appreciation, fmt.usd(f.appreciation.value), f'{f.name} appreciation')} of {app_word}, "
             f"contributing {L.cite(f.contribution, fmt.usd(f.contribution.value), f'{f.name} contribution')}. Its market "
@@ -348,7 +351,9 @@ def _activity(L: Ledger, P, facts: Facts, code: str) -> list[Block]:
         k = len(act.new)
         count = Num(float(k), [x.approved.sources["Committee Action"] for x in act.new], "count of approvals this Quarter")
         unfunded = [x for x in act.new if not x.funded]
-        if len(unfunded) == k:
+        if not unfunded:
+            status = ("It" if k == 1 else "Each") + " closed during the Quarter and is carried in the flash."
+        elif len(unfunded) == k:
             status = {1: "It had not", 2: "Neither had"}.get(k, "None had") + " closed or funded by Quarter-end; accordingly " + \
                 ("it is" if k == 1 else "they are") + " reflected here as new investment activity rather than in funded holdings or performance."
         else:
@@ -363,7 +368,8 @@ def _activity(L: Ledger, P, facts: Facts, code: str) -> list[Block]:
             month = f"{MONTHS[x.approved.when.month - 1]} {x.approved.when.year}"
             out.append(L.block("lead", f"{x.fund} — {L.cite(amount, fmt.usd_m(x.amount), f'{x.fund} commitment', 'ic_log')}, "
                                        f"approved {L.cite(when, month, f'{x.fund} approval date {x.approved.when.isoformat()}', 'ic_log')}"))
-            out.append(P("", origin="ai", status="pending", slot={"type": "strategy", "subject": x.fund}))
+            if not x.funded:  # a funded commitment is described with the holdings, from its manager report
+                out.append(P("", origin="ai", status="pending", slot={"type": "strategy", "subject": x.fund}))
     for r in act.reversals:
         amount = Num(r.amount, [r.approved.sources["Recommendation"]])
         month = f"{MONTHS[r.approved.when.month - 1]} {r.approved.when.year}"

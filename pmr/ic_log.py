@@ -61,6 +61,7 @@ class Activity:
     open: list[Commitment] = field(default_factory=list)  # approved, not closed, not reversed at quarter-end
     reversals: list[Reversal] = field(default_factory=list)  # withdrawn or lapsed this quarter
     issues: list[Issue] = field(default_factory=list)
+    examined: list[Source] = field(default_factory=list)  # the client's commitment rows, so a count of zero has a source
 
 
 def parse_amount(text: str) -> float | None:
@@ -133,6 +134,7 @@ def activity(decisions: list[Decision], client_names: list[str], quarter: Quarte
     clients = {canonical(n)[0] for n in client_names if n}  # same rules as funds: "C.P.E.R.S." is CPERS
     mine = [d for d in decisions if canonical(d.client or "")[0] in clients and norm(d.category) == c.IC_COMMITMENT
             and d.when <= quarter.end]
+    act.examined = [d.sources["Committee Action"] for d in mine]
     by_fund: dict[str, list[Decision]] = {}
     for d in sorted(mine, key=lambda d: (d.when, d.order)):
         by_fund.setdefault(canonical(d.fund)[0], []).append(d)
