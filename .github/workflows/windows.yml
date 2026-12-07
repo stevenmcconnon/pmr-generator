@@ -1,0 +1,23 @@
+# Runs the tests and one full report on Windows with Python 3.12, the environment the brief specifies.
+# No API key is set here, so no model is called: this checks installation, file handling and output.
+name: windows
+on: [push, workflow_dispatch]
+jobs:
+  run:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest
+      - run: python -m pmr CPERS 4Q25
+      - run: python -m pmr CPERS 4Q25 --status
+      - run: |
+          python tools/make_package.py lakeshore generated\lakeshore
+          python -m pmr LMEPF 2Q26 --inputs generated\lakeshore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports-built-on-windows
+          path: runs/**/*.pdf
