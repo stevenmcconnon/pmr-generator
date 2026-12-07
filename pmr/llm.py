@@ -30,14 +30,18 @@ class LLM:
         self.prices = models.get("prices", {})
         self.calls: list[dict] = []
         self._clients: dict = {}
+        self._plain = False  # set once the API has refused the fallback beta
 
     def has(self, provider: str) -> bool:
         return bool(os.environ.get(KEYS[provider], "").strip())
 
-    def other(self, provider: str) -> str:
-        """The second provider when its key is set, so a check is made by a different model; else the same one."""
-        alt = "openai" if provider == "anthropic" else "anthropic"
-        return alt if self.has(alt) else provider
+    def primary(self) -> str | None:
+        """The provider that writes and reads: Claude when its key is set, else GPT, else none."""
+        return next((p for p in KEYS if self.has(p)), None)
+
+    def other(self) -> str | None:
+        """The provider that checks: the second one when its key is set, so the check is independent; else the same."""
+        return next((p for p in reversed(KEYS) if self.has(p)), None)
 
     def _client(self, provider: str):
         if provider not in self._clients:
@@ -75,8 +79,9 @@ class LLM:
         path.write_text(json.dumps(result), encoding="utf-8")
         return result
 
-    def ask(self, purpose: str, system: str, parts: list[Part], schema: dict, provider: str = "anthropic",
+    def ask(self, purpose: str, system: str, parts: list[Part], schema: dict, provider: str | None = None,
             effort: str = "medium") -> dict | None:
+        provider = provider or self.primary() or "anthropic"
         model = self.models[provider]
         payload = [system, schema, effort] + [p if isinstance(p, str) else hashlib.sha256(p[0]).hexdigest() for p in parts]
         b64 = lambda data: base64.standard_b64encode(data).decode()  # noqa: E731
@@ -88,8 +93,10 @@ class LLM:
                       output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}})
             client = self._client("anthropic")
             try:
-                r = client.beta.messages.create(betas=[FALLBACK_BETA], fallbacks="default", **kw)
-            except anthropic.BadRequestError:  # the fallback beta is not offered to every account
+                r = client.messages.create(**kw) if self._plain else \
+                    client.beta.messages.create(betas=[FALLBACK_BETA], fallbacks="default", **kw)
+            except anthropic.BadRequestError:  # the fallback beta is not offered to every account: stop asking for it
+                self._plain = True
                 r = client.messages.create(**kw)
             text = next((b.text for b in r.content if b.type == "text"), None)
             ok = r.stop_reason == "end_turn" and text

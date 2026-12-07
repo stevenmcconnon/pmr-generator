@@ -28,6 +28,7 @@ class FileInfo:
     text: str = ""  # first-page text for PDFs
     labels: frozenset[str] = frozenset()  # first-column labels, for workbooks
     decision: str = "ignored: not needed for this report"
+    parsed: object = None  # a prior report read during discovery, kept so it is not read twice
 
 
 @dataclass
@@ -121,7 +122,7 @@ def _resolve_client(arg: str, files: list[FileInfo], root: Path) -> tuple[str | 
         if f.kind == "prior_pmr":
             if not f.has_data:
                 continue
-            p = prior_report.load(root / f.rel, f.rel)
+            p = f.parsed = prior_report.load(root / f.rel, f.rel)
             m_name, m_code = p.client_name, p.client_code
             if m_name and m_code:
                 names.add(m_name)

@@ -1,5 +1,6 @@
 # The report's format: firm-level text, selection rules and section order.
-# Change the report here, not in code. Nothing in this file is specific to a client or a quarter.
+# Section order, titles, standing text, colours, the selection rule and model names are changed here.
+# Sentences that carry figures are built in report.py. Nothing in this file is specific to a client or a quarter.
 
 [firm]
 name = "Vectera Advisors"

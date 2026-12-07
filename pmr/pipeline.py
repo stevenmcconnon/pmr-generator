@@ -30,12 +30,13 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
-from . import compute, consistency, documents, entities, flash, ic_log, narrative, prior_report, render, report, verify
+from . import compute, consistency, documents, entities, flash, ic_log, narrative, render, report, verify
 from .contracts import Claim, Issue, Quarter, Source
 from .discover import discover
 from .llm import LLM
 from .report import MARKER, Draft
 
+MANIFEST_KEYS = ("entity_resolution", "footing_checks", "cross_document_checks")  # the rest of the record goes to run.json
 PACKAGES = ("openpyxl", "pymupdf", "python-pptx", "reportlab", "langgraph", "anthropic", "openai")
 
 
@@ -68,7 +69,6 @@ class Run:
     docs: list = field(default_factory=list)
     slides: list = field(default_factory=list)
     facts: object = None
-    llm: LLM | None = None
 
 
 _RUNS: dict[str, Run] = {}
@@ -106,7 +106,7 @@ def _load(state: State) -> State:
     inp, issues = run.inp, []
     run.flash = flash.load(inp.path(inp.flash), inp.flash)
     if inp.prior:
-        run.prior = prior_report.load(inp.path(inp.prior), inp.prior)
+        run.prior = next(f.parsed for f in inp.inventory if f.rel == inp.prior)
         issues += run.prior.issues
     run.resolver = entities.Resolver([f.name for f in run.flash.funds()])
     if inp.ic_logs:
@@ -141,16 +141,18 @@ def _compute(state: State) -> State:
     cross, cross_issues = consistency.check(run.facts, flash_pdf, run.docs, run.prior, [s.title for s in draft.sections])
     record = {"entity_resolution": [asdict(m) for m in run.resolver.trace],
               "footing_checks": [asdict(c) for c in run.facts.checks], "cross_document_checks": [asdict(c) for c in cross]}
-    return {"draft": draft.to_json(), "record": record, "issues": state["issues"] + _issues(run.facts.issues + cross_issues)}
+    unread = [Issue("blocker", "figure_missing", f"{what} could not be read from the inputs and is printed as n/a.", section)
+              for section, what in draft.missing]
+    return {"draft": draft.to_json(), "record": record, "issues": state["issues"] + _issues(run.facts.issues + cross_issues + unread)}
 
 
 def _narrate(state: State) -> State:
     run, draft = _RUNS[state["out"]], Draft.from_json(state["draft"])
-    run.llm = LLM(Path(".pmr_cache"), run.template["models"])
-    issues, paragraphs = narrative.narrate(draft, run.facts, run.docs, run.slides, run.inp.deck, run.prior, run.llm, run.template)
+    llm = LLM(Path(".pmr_cache"), run.template["models"])
+    issues, paragraphs = narrative.narrate(draft, run.facts, run.docs, run.slides, run.inp.deck, run.prior, llm, run.template)
     files = sorted(f.rel for f in run.inp.inventory)
     record = state["record"] | {
-        "narrative": paragraphs, "models": run.llm.summary(), "seconds": round(time.monotonic() - run.started, 1),
+        "narrative": paragraphs, "models": llm.summary(), "seconds": round(time.monotonic() - run.started, 1),
         "inputs_sha256": {rel: hashlib.sha256(run.inp.path(rel).read_bytes()).hexdigest() for rel in files},
         "environment": {"python": platform.python_version(), "platform": platform.system(),
                         "packages": {p: metadata.version(p) for p in PACKAGES}}}
@@ -183,43 +185,50 @@ def _write(state: State, draft: Draft, final: bool) -> State:
     out, template = Path(state["out"]), report.load_template()
     pdf = out / _name(draft, final)
     render.render(draft, template, pdf, final)
-    found = _issues(verify.check(draft, pdf, Path(state["inputs"])))
-    new = {**state, "draft": draft.to_json(), "verify_issues": found, "pdf": pdf.name}
-    _dump(out / "draft.json", new["draft"])
+    found = _issues(verify.check(draft, pdf, Path(state["inputs"])))  # also records each claim's page
+    _dump(out / "draft.json", draft.to_json())
     _dump(out / "manifest.json", {
         "client": draft.client_name, "quarter": draft.quarter_code,
         "claims": [{**asdict(c), "sources": [{**asdict(s), "locator": s.locator()} for s in c.sources]} for c in draft.claims],
-        **{k: state["record"][k] for k in ("entity_resolution", "footing_checks", "cross_document_checks")}})
+        **{k: state["record"][k] for k in MANIFEST_KEYS}})
     _dump(out / "run.json", {"client": state["client"], "quarter": state["quarter"], **{
-        k: v for k, v in state["record"].items() if k not in ("entity_resolution", "footing_checks", "cross_document_checks")}})
-    return {"draft": new["draft"], "verify_issues": found, "pdf": pdf.name}
+        k: v for k, v in state["record"].items() if k not in MANIFEST_KEYS}})
+    return {"draft": draft.to_json(), "verify_issues": found, "pdf": pdf.name}
 
 
 def _render(state: State) -> State:
-    return {**_write({**state, "status": "draft"}, Draft.from_json(state["draft"]), final=False), "status": "draft"}
+    return {**_write(state, Draft.from_json(state["draft"]), final=False), "status": "draft"}
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def _event(action: dict, result: str) -> dict:
-    return {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **action, "result": result}
+    return {"at": _now(), **action, "result": result}
 
 
 def _review(state: State) -> Command:
     action = interrupt(review_state(state))  # the run stops here until a reviewer acts
     kind, by = action.get("action"), (action.get("by") or "").strip()
     history, now = state.get("history", []), review_state(state)
+
+    def refuse(why: str) -> Command:
+        return Command(goto="review", update={"history": history + [_event(action, f"refused: {why}")]})
+
     if not by:
-        return Command(goto="review", update={"history": history + [_event(action, "refused: the reviewer's name is required")]})
+        return refuse("the reviewer's name is required")
     if kind == "ack":
         if action.get("issue") not in {i["id"] for i in now["issues"]}:
-            return Command(goto="review", update={"history": history + [_event(action, "refused: no such issue")]})
-        acks = state.get("acks", {}) | {action["issue"]: {"by": by, "at": _event({}, "")["at"]}}
+            return refuse("no such issue")
+        acks = state.get("acks", {}) | {action["issue"]: {"by": by, "at": _now()}}
         return Command(goto="render", update={"acks": acks, "history": history + [_event(action, "acknowledged")]})
     if kind in ("edit", "reject"):
         draft = Draft.from_json(state["draft"])
         block = next((b for b in draft.blocks() if b.id == action.get("block")), None)
         if block is None or not block.slot:
             # Paragraphs built from the flash are not editable here: correct the source file and run again.
-            return Command(goto="review", update={"history": history + [_event(action, "refused: only narrative paragraphs can be changed")]})
+            return refuse("only narrative paragraphs can be changed")
         gone = {cid for cid, _ in MARKER.findall(block.text)}
         draft.claims = [c for c in draft.claims if c.id not in gone]
         if kind == "reject":
@@ -229,19 +238,17 @@ def _review(state: State) -> Command:
             text = " ".join(str(action.get("text", "")).split())
             draft.claims.append(Claim(cid, next(s.title for s in draft.sections if block in s.blocks), "reviewer",
                                       f"written by reviewer {by}", None, [Source("review.json", note=f"entered by {by}")], display=text))
-            block.text, block.status, block.origin = f"{{{{{cid}|{text}}}}}", "ok", "reviewer"
+            block.text, block.status, block.origin = report.mark(cid, text), "ok", "reviewer"
         return Command(goto="render", update={"draft": draft.to_json(), "history": history + [_event(action, "applied")]})
     if kind == "finalize":
         if not now["can_finalize"]:
-            why = f"{now['blockers']} blocker(s), {now['awaiting_confirmation']} item(s) awaiting confirmation"
-            return Command(goto="review", update={"history": history + [_event(action, f"refused: {why}")]})
+            return refuse(f"{now['blockers']} blocker(s), {now['awaiting_confirmation']} item(s) awaiting confirmation")
         return Command(goto="finalize", update={"history": history + [_event(action, "approved")]})
-    return Command(goto="review", update={"history": history + [_event(action, "refused: unknown action")]})
+    return refuse("unknown action")
 
 
 def _finalize(state: State) -> State:
-    done = {**state, "status": "final"}
-    return {**_write(done, Draft.from_json(state["draft"]), final=True), "status": "final"}
+    return {**_write(state, Draft.from_json(state["draft"]), final=True), "status": "final"}
 
 
 def _fail(state: State) -> State:

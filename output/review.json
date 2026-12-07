@@ -1,0 +1,33 @@
+{
+ "status": "draft",
+ "client": "CPERS",
+ "quarter": "4Q25",
+ "pdf": "CPERS_4Q25_PMR_DRAFT.pdf",
+ "can_finalize": true,
+ "blockers": 0,
+ "warnings": 2,
+ "awaiting_confirmation": 0,
+ "issues": [
+  {
+   "id": "i79d4ace2",
+   "level": "warning",
+   "code": "no_model",
+   "message": "No API key is set (ANTHROPIC_API_KEY or OPENAI_API_KEY), so the manager commentary, strategy descriptions and market commentary were not written. Every figure, selection and compliance result is complete.",
+   "section": null,
+   "needs_ack": false,
+   "sources": [],
+   "ack": null
+  },
+  {
+   "id": "icfb93fcd",
+   "level": "warning",
+   "code": "document_missing",
+   "message": "No manager report was found for Meridian Opportunity Fund V; the report says so and gives no narrative detail for it.",
+   "section": "Tactical and Special Situations Portfolio",
+   "needs_ack": false,
+   "sources": [],
+   "ack": null
+  }
+ ],
+ "history": []
+}

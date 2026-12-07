@@ -13,13 +13,14 @@ from pathlib import Path
 import anthropic
 
 from . import documents, pipeline, report, search
+from .contracts import Source
 from .llm import LLM
 from .report import MARKER, Draft, plain_text
 
 MAX_TURNS = 8
 
 SYSTEM = """You help a reviewer at an investment adviser check a draft quarterly Performance Measurement Report before it \
-goes to a pension plan client. The reviewer is accountable for the report; you help them inspect it.
+goes to a client. The reviewer is accountable for the report; you help them inspect it.
 
 Use the tools to answer from this run's own records: the draft, the manifest of sources behind every figure, the open \
 issues, and the input documents. Do not answer from memory or estimate a figure; if the records do not hold the answer, \
@@ -92,7 +93,7 @@ class Desk:
             if path.suffix.lower() == ".pdf":
                 chunks += [(c.text, c.source.locator()) for c in documents.read_pdf(path, f["file"]).chunks()]
             elif path.suffix.lower() == ".pptx":
-                chunks += [(s.text, f"{f['file']} · slide {s.number}") for s in documents.read_deck(path)]
+                chunks += [(s.text, Source(f["file"], slide=s.number).locator()) for s in documents.read_deck(path)]
         scores = search.bm25([c[0] for c in chunks], query)
         best = sorted(range(len(chunks)), key=lambda i: -scores[i])[:6]
         return {"passages": [{"source": chunks[i][1], "text": chunks[i][0][:600]} for i in best if scores[i] > 0]}

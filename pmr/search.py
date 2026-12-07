@@ -20,19 +20,19 @@ from .llm import LLM
 RRF_K = 60  # the constant from the original RRF paper; damps the weight of the very top ranks
 
 
-def _tokens(text: str) -> list[str]:
+def tokens(text: str) -> list[str]:
     return re.findall(r"[a-z0-9]+", text.lower())
 
 
 def bm25(passages: list[str], query: str, k1: float = 1.5, b: float = 0.75) -> list[float]:
-    docs = [_tokens(p) for p in passages]
+    docs = [tokens(p) for p in passages]
     avg = sum(len(d) for d in docs) / max(len(docs), 1) or 1.0
     df = Counter(t for d in docs for t in set(d))
-    scores = []
+    scores, terms = [], set(tokens(query))
     for d in docs:
         tf = Counter(d)
         scores.append(sum(math.log(1 + (len(docs) - df[t] + 0.5) / (df[t] + 0.5)) * tf[t] * (k1 + 1) /
-                          (tf[t] + k1 * (1 - b + b * len(d) / avg)) for t in set(_tokens(query)) if t in tf))
+                          (tf[t] + k1 * (1 - b + b * len(d) / avg)) for t in terms if t in tf))
     return scores
 
 
@@ -50,5 +50,6 @@ def rank(passages: list[str], query: str, llm: LLM | None, k: int) -> tuple[list
     if vectors:
         rankings.append(order([_cosine(vectors[0], v) for v in vectors[1:]]))
         method = "hybrid (BM25 + embeddings, reciprocal rank fusion)"
-    fused = [sum(1 / (RRF_K + r.index(i) + 1) for r in rankings) for i in range(len(passages))]
+    places = [{i: n for n, i in enumerate(r, start=1)} for r in rankings]
+    fused = [sum(1 / (RRF_K + place[i]) for place in places) for i in range(len(passages))]
     return sorted(order(fused)[:k]), method

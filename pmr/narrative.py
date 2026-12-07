@@ -18,6 +18,7 @@ confirm every chart value that reaches the report before it can be finalized.
 from __future__ import annotations
 
 import re
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import TypedDict
 
@@ -30,9 +31,10 @@ from .documents import Doc, Slide
 from .entities import canonical
 from .llm import LLM
 from .prior_report import Prior
-from .report import Draft
+from .report import Draft, mark
 
 MAX_REVISIONS = 2
+WORKERS = 6  # model calls in flight at once
 PASSAGES = 14  # passages of one document shown to the writer
 IMAGE_TYPES = ("image/png", "image/jpeg", "image/gif", "image/webp")
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
@@ -63,7 +65,7 @@ CHART = _obj(is_chart=_BOOL, title=_STR, unit=_STR, axis_min=_NULLABLE_NUMBER, a
                  label=_STR, value={"type": "number"}, printed=_BOOL)})})
 
 WRITER = """You write short passages for a quarterly Performance Measurement Report that an investment adviser sends to a \
-pension plan client. You are given numbered evidence passages taken from the source documents.
+client. You are given numbered evidence passages taken from the source documents.
 
 Write only what the evidence states. For every sentence, list the ids of the passages that support it. Copy every \
 figure and every proper name exactly as it is printed in those passages. Do not calculate, round, convert or combine \
@@ -90,10 +92,10 @@ including the first and the last. If the image is not a data chart, set is_chart
 
 # ---------- evidence ----------
 
-def _passages(doc: Doc, kind: str, query: str, llm: LLM, note: str | None = None) -> tuple[list[Evidence], str]:
+def _passages(doc: Doc, query: str, llm: LLM) -> tuple[list[Evidence], str]:
     chunks = doc.chunks()
     keep, method = search.rank([c.text for c in chunks], query, llm, PASSAGES)
-    return [Evidence("", chunks[i].text, Source(doc.rel, page=chunks[i].source.page, note=note), kind) for i in keep], method
+    return [Evidence("", chunks[i].text, chunks[i].source, "manager_report") for i in keep], method
 
 
 def _prior_passages(prior: Prior | None, name: str) -> list[Evidence]:
@@ -117,44 +119,43 @@ def read_charts(slides: list[Slide], deck: str, llm: LLM, tolerance: float) -> t
     """Chart points as evidence. With two providers, only points both models read alike are kept."""
     out: list[Evidence] = []
     issues: list[Issue] = []
-    second = llm.other("anthropic")
-    for slide in slides:
-        for n, (image, media) in enumerate(slide.images, start=1):
-            if media not in IMAGE_TYPES:
-                continue
-            first = llm.ask(f"read chart, slide {slide.number}", CHART_READER, [(image, media)], CHART, "anthropic", "high")
-            other = llm.ask(f"read chart again, slide {slide.number}", CHART_READER, [(image, media)], CHART, second, "high") \
-                if second != "anthropic" else None
-            reading = first or other
-            if not reading or not reading["is_chart"]:
-                continue
-            both = bool(first and other)
-            check = {(canonical(s["name"])[0], canonical(p["label"])[0]): p["value"]
-                     for s in (other["series"] if both else []) for p in s["points"]}
-            src = Source(deck, slide=slide.number, note=f"exhibit {n}: {reading['title']}; " + (
-                "read from the image by two models that agreed" if both else "read from the image by one model"))
-            lo, hi, unit, dropped = reading["axis_min"], reading["axis_max"], reading["unit"], 0
-            for s in reading["series"]:
-                kept = []
-                for p in s["points"]:
-                    v = round(p["value"], 1) if not p["printed"] else p["value"]
-                    inside = lo is None or hi is None or lo - 0.01 * (hi - lo) <= v <= hi + 0.01 * (hi - lo)
-                    match = check.get((canonical(s["name"])[0], canonical(p["label"])[0]))
-                    if not inside or (both and (match is None or not _agree(v, match, tolerance))):
-                        dropped += 1
-                        continue
-                    kept.append((p["label"], v))
-                    out.append(Evidence("", f"Slide {slide.number} exhibit “{reading['title']}” — {s['name']}, {p['label']}: "
-                                        f"{_shown(v, unit)}" + ("" if p["printed"] else " (estimated from the axis)"), src, "chart"))
-                if len(kept) >= 2:  # the change across a series is arithmetic, so code does it (SPEC §1.16)
-                    (l0, v0), (l1, v1) = kept[0], kept[-1]
-                    out.append(Evidence("", f"Slide {slide.number} exhibit “{reading['title']}” — {s['name']}: change from "
-                                        f"{l0} to {l1} of {'+' if v1 > v0 else ''}{_shown(round(v1 - v0, 1), unit)} (computed by code from two chart readings; "
-                                        "estimated from the axis)", src, "chart"))
-            if dropped:
-                issues.append(Issue("warning", "chart_points_dropped", f"Slide {slide.number}, “{reading['title']}”: {dropped} "
-                                    "chart value(s) were left out because the two readings disagreed or fell outside the "
-                                    "chart's axis.", "Market Update", sources=[src]))
+    charts = [(slide, n, image) for slide in slides for n, image in enumerate(slide.images, start=1) if image[1] in IMAGE_TYPES]
+    readers = list(dict.fromkeys([llm.primary(), llm.other()]))  # one provider twice would not be a second opinion
+    read = lambda job: llm.ask(f"read chart, slide {job[0][0].number}", CHART_READER, [job[0][2]], CHART, job[1], "high")  # noqa: E731
+    with ThreadPoolExecutor(WORKERS) as pool:  # the readings are independent, and each takes many seconds
+        answers = iter(list(pool.map(read, [(c, r) for c in charts for r in readers])))
+    for slide, n, _ in charts:
+        first, other = next(answers), (next(answers) if len(readers) == 2 else None)
+        reading = first or other
+        if not reading or not reading["is_chart"]:
+            continue
+        both = bool(first and other)
+        check = {(canonical(s["name"])[0], canonical(p["label"])[0]): p["value"]
+                 for s in (other["series"] if both else []) for p in s["points"]}
+        src = Source(deck, slide=slide.number, note=f"exhibit {n}: {reading['title']}; " + (
+            "read from the image by two models that agreed" if both else "read from the image by one model"))
+        lo, hi, unit, dropped = reading["axis_min"], reading["axis_max"], reading["unit"], 0
+        for s in reading["series"]:
+            kept = []
+            for p in s["points"]:
+                v = round(p["value"], 1) if not p["printed"] else p["value"]
+                inside = lo is None or hi is None or lo - 0.01 * (hi - lo) <= v <= hi + 0.01 * (hi - lo)
+                match = check.get((canonical(s["name"])[0], canonical(p["label"])[0]))
+                if not inside or (both and (match is None or not _agree(v, match, tolerance))):
+                    dropped += 1
+                    continue
+                kept.append((p["label"], v))
+                out.append(Evidence("", f"Slide {slide.number} exhibit “{reading['title']}” — {s['name']}, {p['label']}: "
+                                    f"{_shown(v, unit)}" + ("" if p["printed"] else " (estimated from the axis)"), src, "chart"))
+            if len(kept) >= 2:  # the change across a series is arithmetic, so code does it (SPEC §1.16)
+                (l0, v0), (l1, v1) = kept[0], kept[-1]
+                out.append(Evidence("", f"Slide {slide.number} exhibit “{reading['title']}” — {s['name']}: change from "
+                                    f"{l0} to {l1} of {'+' if v1 > v0 else ''}{_shown(round(v1 - v0, 1), unit)} (computed by code from two chart readings; "
+                                    "estimated from the axis)", src, "chart"))
+        if dropped:
+            issues.append(Issue("warning", "chart_points_dropped", f"Slide {slide.number}, “{reading['title']}”: {dropped} "
+                                "chart value(s) were left out because the two readings disagreed or fell outside the "
+                                "chart's axis.", "Market Update", sources=[src]))
     return out, issues
 
 
@@ -183,7 +184,7 @@ def code_problem(sentence: dict, evidence: dict[str, Evidence], names: str) -> s
     missing = _numbers(sentence["text"]) - _numbers(support)
     if missing:
         return f"the figure(s) {', '.join(sorted(missing))} are not printed in the cited passages"
-    known = set(re.findall(r"[a-z0-9]+", (support + " " + names).lower())) | COMMON
+    known = set(search.tokens(support + " " + names)) | COMMON
     words = re.findall(r"(?<!^)(?<![.!?] )\b[A-Z][A-Za-z0-9]+", sentence["text"])
     unknown = [w for w in words if w.lower() not in known]
     if unknown:
@@ -195,7 +196,7 @@ def code_problem(sentence: dict, evidence: dict[str, Evidence], names: str) -> s
 
 
 def _loop(llm: LLM, purpose: str):
-    judge_with = llm.other("anthropic")
+    judge_with = llm.other()
 
     def listing(state: Loop) -> str:
         return "\n".join(f"[{e.id}] {e.text}" for e in state["evidence"])
@@ -248,104 +249,126 @@ def _compose(llm: LLM, purpose: str, task: str, names: str, evidence: list[Evide
 
 # ---------- filling the slots ----------
 
+# Standing text when a paragraph cannot be written: (no source document, no model key, what the document is called).
+STANDING = {"fund_commentary": ("no_manager_report", "no_model_commentary", "manager report"),
+            "strategy": ("no_strategy_document", "no_model_strategy", "strategy document"),
+            "market": ("no_deck", "no_model_market", "market outlook deck")}
+FUND_QUERY = "assets that drove performance valuation appreciation leasing occupancy sale income"
+STRATEGY_QUERY = "fund strategy target markets property type pipeline"
+
+
+@dataclass
+class Job:
+    """One paragraph to write: everything the loop needs, gathered before any model is called."""
+    block: object
+    purpose: str
+    task: str
+    evidence: list[Evidence]
+    method: str
+    source: str
+
+
+def _fund_task(subject: str, roles: list[str]) -> str:
+    return (f"Subject: {subject}. It is featured this Quarter as the Portfolio's {' and '.join(roles)}. Its returns, market "
+            "value and dollar contribution are already printed from the client's accounting data, so do not restate fund-level "
+            "returns, net asset value or dollar totals. Write two to four sentences on what drove the Fund's result at the "
+            "asset level: the named assets, valuation changes, leasing and sales the manager reports. Call it \"the Fund\". "
+            "Passages marked [prior quarter report] describe last quarter and may be used only for an explicit comparison "
+            "with last quarter.")
+
+
+def _strategy_task(subject: str) -> str:
+    return (f"Subject: {subject}, a commitment approved this Quarter that had not closed or funded by Quarter-end. The "
+            "commitment amount and approval date are already printed, so do not restate them. Write two or three sentences "
+            "describing the fund's strategy, the property types and markets it targets, and its stage. Call it \"the Fund\".")
+
+
+def _market_task(facts: Facts) -> str:
+    sectors = [k for k, v in sorted(facts.property_mix, key=lambda kv: -(kv[1].value or 0)) if v.value][:3]
+    return ("Write the Market Update: a concise condensation of the adviser's house-view deck for this client, in two "
+            "paragraphs of three or four sentences each. Give most weight to what matters for a portfolio whose largest "
+            f"property-type exposures are {', '.join(sectors) or 'diversified'}. Reflect the quantitative signals in the chart "
+            "exhibits, not only the prose. The deck's market index returns are a different series from the client's benchmark: "
+            "report them as market figures and do not compare them with the client's portfolio or benchmark. Capitalization "
+            "rates and values move inversely.")
+
+
 def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], deck: str | None, prior: Prior | None,
             llm: LLM, template: dict) -> tuple[list[Issue], list[dict]]:
     """Fill every slot block in place. Returns reviewer issues and a per-paragraph record of how it was written."""
-    text, issues, record = template["text"], [], []
+    text, issues, record, jobs = template["text"], [], [], []
     by_fund = {d.fund: d for d in docs if d.fund}
-    has_model = llm.has("anthropic")
     section_of = {b.id: s.title for s in draft.sections for b in s.blocks}
 
     def standing(block, key: str, status: str, **kw) -> None:
         block.text, block.status, block.origin = text[key].format(**kw), status, "template"
 
-    def fill(block, purpose: str, task: str, evidence: list[Evidence], method: str, withheld_key: str, **kw) -> None:
-        sentences, trail = _compose(llm, purpose, task, block.slot["subject"], evidence)
-        record.append({"block": block.id, "paragraph": purpose, "passages": len(evidence), "selection": method,
+    if not llm.primary():
+        issues.append(Issue("warning", "no_model", "No API key is set (ANTHROPIC_API_KEY or OPENAI_API_KEY), so the manager "
+                            "commentary, strategy descriptions and market commentary were not written. Every figure, "
+                            "selection and compliance result is complete."))
+
+    # 1. Decide, per paragraph, whether it can be written and from what evidence.
+    for block in (b for b in draft.blocks() if b.slot and b.status == "pending"):
+        kind, subject = block.slot["type"], block.slot["subject"]
+        no_source, no_model, called = STANDING[kind]
+        doc = by_fund.get(subject)
+        source = deck if kind == "market" else doc.rel if doc else None
+        if not source:
+            standing(block, no_source, "unavailable")
+            if kind != "market":  # a missing deck is already reported by discovery
+                issues.append(Issue("warning", "document_missing", f"No {called} was found for {subject}; the report says so "
+                                    "and gives no narrative detail for it.", section_of[block.id]))
+        elif not llm.primary():
+            standing(block, no_model, "unavailable", source=source)
+        elif kind == "fund_commentary":
+            evidence, method = _passages(doc, f"{subject} {FUND_QUERY}", llm)
+            roles = next(f.roles for f in facts.funds if f.name == subject)
+            jobs.append(Job(block, f"Manager commentary, {subject}", _fund_task(subject, roles),
+                            evidence + _prior_passages(prior, subject), method, source))
+        elif kind == "strategy":
+            evidence, method = _passages(doc, f"{subject} {STRATEGY_QUERY}", llm)
+            jobs.append(Job(block, f"Strategy description, {subject}", _strategy_task(subject), evidence, method, source))
+        else:
+            points, chart_issues = read_charts(slides, deck, llm, template["rules"]["chart_cross_check_tolerance"])
+            issues += chart_issues
+            lines = [Evidence("", f"Slide {s.number} “{s.title}”: {line.lstrip('• ').strip()}", Source(deck, slide=s.number), "deck")
+                     for s in slides for line in s.text.splitlines() if line.strip() and line.strip() != s.title]
+            jobs.append(Job(block, "Market Update", _market_task(facts), lines + points,
+                            "all deck text and agreed chart readings", source))
+
+    # 2. Write them side by side: each paragraph is an independent write-check-judge loop.
+    def compose(job: Job):
+        try:
+            return _compose(llm, job.purpose, job.task, job.block.slot["subject"], job.evidence)
+        except Exception as exc:  # one paragraph failing must not cost the reviewer the whole draft
+            return [], [f"stopped by an internal error: {type(exc).__name__}: {exc}"]
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        results = list(pool.map(compose, jobs))
+
+    # 3. Apply the results in report order, so claim ids do not depend on which call returned first.
+    for job, (sentences, trail) in zip(jobs, results):
+        block, section = job.block, section_of[job.block.id]
+        record.append({"block": block.id, "paragraph": job.purpose, "passages": len(job.evidence), "selection": job.method,
                        "accepted": len(sentences), "trail": trail})
         if not sentences:
-            standing(block, withheld_key, "withheld", **kw)
-            issues.append(Issue("warning", "narrative_withheld", f"{purpose}: no drafted sentence passed verification, so "
-                                "the paragraph is withheld.", section_of[block.id]))
-            return
-        by_id, parts, charts = {e.id: e for e in evidence}, [], []
+            standing(block, "narrative_withheld", "withheld", source=job.source)
+            issues.append(Issue("warning", "narrative_withheld", f"{job.purpose}: no drafted sentence passed verification, so "
+                                "the paragraph is withheld.", section))
+            continue
+        by_id, parts, charts = {e.id: e for e in job.evidence}, [], []
         for s in sentences:
             cited = [by_id[i] for i in s["evidence"]]
             kind = "chart" if any(e.kind == "chart" for e in cited) else cited[0].kind
             cid = f"c{len(draft.claims) + 1}"
-            draft.claims.append(Claim(cid, section_of[block.id], kind, "supported by: " + " ¦ ".join(e.text for e in cited),
-                                      None, list(dict.fromkeys(e.source for e in cited)), verified=True, display=s["text"]))
-            parts.append(("\n\n" if s["starts_paragraph"] and parts else " " if parts else "") + f"{{{{{cid}|{s['text']}}}}}")
+            draft.claims.append(Claim(cid, section, kind, "supported by: " + " ¦ ".join(e.text for e in cited), None,
+                                      list(dict.fromkeys(e.source for e in cited)), verified=True, display=s["text"]))
+            parts.append(("\n\n" if s["starts_paragraph"] and parts else " " if parts else "") + mark(cid, s["text"]))
             charts += [e for e in cited if e.kind == "chart"]
         block.text, block.status = "".join(parts), "ok"
         for src in dict.fromkeys(e.source for e in charts):
             used = "; ".join(e.text.split(" — ", 1)[-1] for e in charts if e.source == src)
             issues.append(Issue("warning", "chart_value", f"Confirm against slide {src.slide} of the deck ({src.note}): {used}.",
-                                section_of[block.id], needs_ack=True, sources=[src]))
-
-    chart_points: list[Evidence] = []
-
-    def write(block) -> None:
-        kind, subject = block.slot["type"], block.slot["subject"]
-        doc = by_fund.get(subject)
-        if kind in ("fund_commentary", "strategy"):
-            if doc is None:
-                standing(block, "no_manager_report" if kind == "fund_commentary" else "no_strategy_document", "unavailable")
-                issues.append(Issue("warning", "document_missing", f"No {'manager report' if kind == 'fund_commentary' else 'strategy document'} "
-                                    f"was found for {subject}; the report says so and gives no narrative detail for it.",
-                                    section_of[block.id]))
-            elif not has_model:
-                standing(block, "no_model_commentary" if kind == "fund_commentary" else "no_model_strategy", "unavailable", source=doc.rel)
-            elif kind == "fund_commentary":
-                fund = next(f for f in facts.funds if f.name == subject)
-                evidence, method = _passages(doc, "manager_report", f"{subject} assets that drove performance valuation "
-                                             "appreciation leasing occupancy sale income", llm)
-                task = (f"Subject: {subject}. It is featured this Quarter as the Portfolio's {' and '.join(fund.roles)}. "
-                        "Its returns, market value and dollar contribution are already printed from the client's accounting "
-                        "data, so do not restate fund-level returns, net asset value or dollar totals. Write two to four "
-                        "sentences on what drove the Fund's result at the asset level: the named assets, valuation changes, "
-                        "leasing and sales the manager reports. Call it \"the Fund\". Passages marked [prior quarter report] "
-                        "describe last quarter and may be used only for an explicit comparison with last quarter.")
-                fill(block, f"Manager commentary, {subject}", task, evidence + _prior_passages(prior, subject), method,
-                     "narrative_withheld", source=doc.rel)
-            else:
-                evidence, method = _passages(doc, "manager_report", f"{subject} fund strategy target markets property type pipeline", llm)
-                task = (f"Subject: {subject}, a commitment approved this Quarter that had not closed or funded by Quarter-end. "
-                        "The commitment amount and approval date are already printed, so do not restate them. Write two or "
-                        "three sentences describing the fund's strategy, the property types and markets it targets, and its "
-                        "stage. Call it \"the Fund\".")
-                fill(block, f"Strategy description, {subject}", task, evidence, method, "narrative_withheld", source=doc.rel)
-        elif kind == "market":
-            if not deck:
-                standing(block, "no_deck", "unavailable")
-            elif not has_model:
-                standing(block, "no_model_market", "unavailable", source=deck)
-            else:
-                if not chart_points:
-                    found, chart_issues = read_charts(slides, deck, llm, template["rules"]["chart_cross_check_tolerance"])
-                    chart_points.extend(found)
-                    issues.extend(chart_issues)
-                lines = [Evidence("", f"Slide {s.number} “{s.title}”: {line.lstrip('• ').strip()}", Source(deck, slide=s.number), "deck")
-                         for s in slides[1:] for line in s.text.splitlines()[1:] if line.strip()]
-                sectors = [k for k, v in sorted(facts.property_mix, key=lambda kv: -(kv[1].value or 0)) if v.value][:3]
-                task = ("Write the Market Update: a concise condensation of the adviser's house-view deck for this client, in "
-                        "two paragraphs of three or four sentences each. Give most weight to what matters for a portfolio whose "
-                        f"largest property-type exposures are {', '.join(sectors) or 'diversified'}. Reflect the quantitative "
-                        "signals in the chart exhibits, not only the prose. The deck's market index returns are a different "
-                        "series from the client's benchmark: report them as market figures and do not compare them with the "
-                        "client's portfolio or benchmark. Capitalization rates and values move inversely.")
-                fill(block, "Market Update", task, lines + chart_points, "all deck text and agreed chart readings",
-                     "narrative_withheld", source=deck)
-
-    if not has_model:
-        issues.append(Issue("warning", "no_model", "No Anthropic API key is set, so the manager commentary, strategy descriptions "
-                            "and market commentary were not written. Every figure, selection and compliance result is complete."))
-    for block in draft.blocks():
-        if block.slot and block.status == "pending":
-            try:
-                write(block)
-            except Exception as exc:  # one paragraph failing must not cost the reviewer the whole draft
-                standing(block, "narrative_withheld", "withheld", source="an internal error")
-                issues.append(Issue("warning", "narrative_error", f"A paragraph could not be written ({type(exc).__name__}: {exc}); "
-                                    "it is withheld.", section_of[block.id]))
+                                section, needs_ack=True, sources=[src]))
     return issues, record

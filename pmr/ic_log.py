@@ -130,8 +130,8 @@ def activity(decisions: list[Decision], client_names: list[str], quarter: Quarte
              holdings: Resolver, prior_text: str) -> Activity:
     """Apply the four filters of SPEC §1.7 and track each approval through later withdrawals and lapses."""
     act = Activity()
-    clients = {norm(n) for n in client_names if n}
-    mine = [d for d in decisions if norm(d.client) in clients and norm(d.category) == c.IC_COMMITMENT
+    clients = {canonical(n)[0] for n in client_names if n}  # same rules as funds: "C.P.E.R.S." is CPERS
+    mine = [d for d in decisions if canonical(d.client or "")[0] in clients and norm(d.category) == c.IC_COMMITMENT
             and d.when <= quarter.end]
     by_fund: dict[str, list[Decision]] = {}
     for d in sorted(mine, key=lambda d: (d.when, d.order)):

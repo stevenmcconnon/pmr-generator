@@ -60,6 +60,7 @@ class Draft:
     firm: dict
     sections: list[Section] = field(default_factory=list)
     claims: list[Claim] = field(default_factory=list)
+    missing: list[tuple[str, str]] = field(default_factory=list)  # figures printed as "n/a"
 
     def blocks(self):
         return (b for s in self.sections for b in s.blocks)
@@ -75,6 +76,11 @@ class Draft:
         return cls(**d)
 
 
+def mark(claim_id: str, shown: str) -> str:
+    """How a claimed figure or sentence is embedded in block text; MARKER reads it back."""
+    return f"{{{{{claim_id}|{shown}}}}}"
+
+
 def plain_text(text: str) -> str:
     """Block text as a reader sees it: markers and bold tags removed."""
     return re.sub(r"</?b>", "", MARKER.sub(r"\2", text))
@@ -85,21 +91,24 @@ class Ledger:
 
     def __init__(self) -> None:
         self.claims: list[Claim] = []
+        self.missing: list[tuple[str, str]] = []  # (section, what) for every figure that had no value to print
         self.section = ""
         self._blocks = 0
 
     def cite(self, num: Num, display: str, what: str, kind: str | None = None) -> str:
         if num.value is None and display in (fmt.MISSING, ""):
+            if display == fmt.MISSING:  # the reader would see "n/a": that must never pass unnoticed
+                self.missing.append((self.section, what))
             return display
         cid = f"c{len(self.claims) + 1}"
         self.claims.append(Claim(cid, self.section, kind or num.kind, what, num.value, list(num.sources),
                                  num.formula, display=display))
-        return f"{{{{{cid}|{display}}}}}"
+        return mark(cid, display)
 
     def quote(self, fig: Fig, what: str, kind: str = "prior_report") -> str:
         cid = f"c{len(self.claims) + 1}"
         self.claims.append(Claim(cid, self.section, kind, what, None, [fig.source], verified=True, display=str(fig.value)))
-        return f"{{{{{cid}|{fig.value}}}}}"
+        return mark(cid, str(fig.value))
 
     def block(self, kind: str, text: str = "", **kw) -> Block:
         self._blocks += 1
@@ -131,7 +140,7 @@ def build(facts: Facts, inp: Inputs, flash: Flash, prior: Prior | None, template
                              for m in (prior.managers if prior else [])],
         "twr": lambda: _twr(L, P, facts),
         "performance": lambda: _performance(L, P, facts, template["rules"]["featured_per_category"]),
-        "activity": lambda: _activity(L, P, facts, code, template),
+        "activity": lambda: _activity(L, P, facts, code),
         "market": lambda: _market(L, P, facts, inp, template),
         "allocation": lambda: _allocation(L, P, facts),
         "diversification": lambda: _diversification(L, facts, template),
@@ -145,13 +154,13 @@ def build(facts: Facts, inp: Inputs, flash: Flash, prior: Prior | None, template
             for i, s in enumerate(facts.sleeves):
                 title = sleeve_title(s.name, template)
                 L.section = title
-                draft.sections.append(Section(f"sleeve_{i}", title, 1, True, _sleeve(L, P, s, title, inp, template)))
+                draft.sections.append(Section(f"sleeve_{i}", title, 1, True, _sleeve(L, P, s, title)))
             continue
         L.section = spec["title"]
         blocks = builders[spec["key"]]()
         if blocks:
             draft.sections.append(Section(spec["key"], spec["title"], spec.get("level", 1), spec.get("page", False), blocks))
-    draft.claims = L.claims
+    draft.claims, draft.missing = L.claims, L.missing
     return draft
 
 
@@ -316,7 +325,7 @@ def _fund_line(L: Ledger, f: FundFacts) -> str:
             f"value was {mv} at Quarter-end and it carried {ltv}.")
 
 
-def _sleeve(L: Ledger, P, s, title: str, inp: Inputs, template: dict) -> list[Block]:
+def _sleeve(L: Ledger, P, s, title: str) -> list[Block]:
     out = [P(f"The {title} represented approximately "
              f"{L.cite(s.mv_pct, fmt.pct(s.mv_pct.value, 1), f'{s.name} share of NAV')} of the Portfolio's market value "
              f"at Quarter-end and generated a {L.cite(s.net_qtr, fmt.pct(s.net_qtr.value), f'{s.name} quarter net return')} "
@@ -328,7 +337,7 @@ def _sleeve(L: Ledger, P, s, title: str, inp: Inputs, template: dict) -> list[Bl
     return out
 
 
-def _activity(L: Ledger, P, facts: Facts, code: str, template: dict) -> list[Block]:
+def _activity(L: Ledger, P, facts: Facts, code: str) -> list[Block]:
     act = facts.activity
     if act is None:
         return []
@@ -353,7 +362,7 @@ def _activity(L: Ledger, P, facts: Facts, code: str, template: dict) -> list[Blo
             when = Num(None, [x.approved.sources["Meeting Date"]])
             month = f"{MONTHS[x.approved.when.month - 1]} {x.approved.when.year}"
             out.append(L.block("lead", f"{x.fund} — {L.cite(amount, fmt.usd_m(x.amount), f'{x.fund} commitment', 'ic_log')}, "
-                                       f"approved {L.cite(Num(None, when.sources), month, f'{x.fund} approval date {x.approved.when.isoformat()}', 'ic_log')}"))
+                                       f"approved {L.cite(when, month, f'{x.fund} approval date {x.approved.when.isoformat()}', 'ic_log')}"))
             out.append(P("", origin="ai", status="pending", slot={"type": "strategy", "subject": x.fund}))
     for r in act.reversals:
         amount = Num(r.amount, [r.approved.sources["Recommendation"]])
@@ -362,7 +371,7 @@ def _activity(L: Ledger, P, facts: Facts, code: str, template: dict) -> list[Blo
         verb = "was withdrawn" if norm(r.reversed.action) == "withdrawn" else norm(r.reversed.action)
         reason = f"; {r.reason}" if r.reason else ""
         out.append(P(f"The {L.cite(amount, fmt.usd_m(r.amount), f'{r.fund} commitment', 'ic_log')} commitment to {r.fund} "
-                     f"approved in {month} {L.cite(Num(None, action.sources), verb, f'{r.fund} reversal {r.reversed.when.isoformat()}', 'ic_log')} "
+                     f"approved in {month} {L.cite(action, verb, f'{r.fund} reversal {r.reversed.when.isoformat()}', 'ic_log')} "
                      f"during the Quarter{reason}."))
     return out
 

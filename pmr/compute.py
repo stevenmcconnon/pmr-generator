@@ -11,7 +11,7 @@ from pathlib import Path
 import openpyxl
 
 from . import contracts as c
-from .contracts import Fig, Issue, Quarter, Row, Source, norm
+from .contracts import Issue, Quarter, Row, Source, norm
 from .flash import Flash, Fund
 from .ic_log import Activity
 from .prior_report import Prior
@@ -108,9 +108,6 @@ class Facts:
     checks: list[Check] = field(default_factory=list)
     issues: list[Issue] = field(default_factory=list)
 
-    def featured(self) -> list[FundFacts]:
-        return [f for f in self.funds if f.roles]
-
 
 def _fund_facts(f: Fund) -> FundFacts:
     income, fees, app = (of(f.cash, k) for k in ("Gross Income", "Manager Fees", "Appreciation"))
@@ -205,7 +202,12 @@ def _compliance(flash: Flash, prior: Prior | None, sleeves: list[SleeveFacts], b
             oks = []
             for i, s in enumerate(sleeves):
                 word = norm(s.name).split()[0]
-                limit = by_word.get(word, g.limits[i] if i < len(g.limits) and not by_word else None)
+                limit = by_word.get(word)
+                if limit is None and not by_word and i < len(g.limits):
+                    limit = g.limits[i]  # the prior report does not name the sleeves: assume its order, and say so
+                    issues.append(Issue("warning", "ltv_limit_assumed", f"The prior report does not say which leverage limit "
+                                        f"applies to which sleeve; {g.limits[i]:g}% was applied to {s.name} by position. "
+                                        "Confirm.", "Compliance", needs_ack=True, sources=[g.source]))
                 if limit is None or s.ltv.value is None:
                     issues.append(Issue("blocker", "ltv_limit_unmapped", f"No leverage limit could be matched to the "
                                         f"{s.name} sleeve from the prior report.", "Compliance", sources=[g.source]))
@@ -321,12 +323,6 @@ def compute(flash: Flash, prior: Prior | None, activity: Activity | None, alloca
     for chk in checks:
         if not chk.ok:
             issues.append(Issue("blocker", "footing", f"Footing check failed — {chk.name}: {chk.detail}."))
-    required = {"nav": "portfolio market value", "qtr_net": "quarterly net return", "yr_net": "one-year net return",
-                "committed_or_approved": "total committed or approved"}
-    for key, label in required.items():
-        if nums[key].value is None:
-            issues.append(Issue("blocker", f"missing_{key}", f"The {label} could not be read from the flash."))
-
     return Facts(quarter, funds, sleeves, pos, neg, held, len([f for f in funds if (f.contribution.value or 0) < 0]),
                  nums, twr,
                  [(k, of(prop_row, k)) for k in (prop_row.cells if prop_row else {})],

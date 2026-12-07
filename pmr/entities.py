@@ -57,7 +57,7 @@ class Match:
     where: str  # where the label was seen, e.g. "manager_reports/x.pdf footer"
     key: str
     entity: str | None
-    status: str  # exact | rule | override | ambiguous | none
+    status: str  # exact | rule | ambiguous | none
     reason: str
 
 
@@ -66,7 +66,6 @@ class Resolver:
     """Maps labels onto a fixed list of canonical names (the flash's fund names, for example)."""
 
     entities: list[str]
-    overrides: dict[str, str] = field(default_factory=dict)  # reviewer-confirmed: canonical key -> entity
     trace: list[Match] = field(default_factory=list)
 
     def __post_init__(self) -> None:
@@ -77,9 +76,7 @@ class Resolver:
     def resolve(self, label: str, where: str, record: bool = True) -> Match:
         key, rules = canonical(label)
         hits = self._by_key.get(key, [])
-        if key in self.overrides:
-            m = Match(label, where, key, self.overrides[key], "override", "confirmed by a reviewer")
-        elif len(hits) == 1:
+        if len(hits) == 1:
             exact = label.strip() == hits[0]
             both = rules + [f"{r} (in '{hits[0]}')" for r in canonical(hits[0])[1]]
             m = Match(label, where, key, hits[0], "exact" if exact else "rule",

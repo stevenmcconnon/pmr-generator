@@ -133,3 +133,11 @@ def test_full_run_with_models_grounds_and_gates_the_narrative(monkeypatch, input
     for issue in [i for i in review["issues"] if i["needs_ack"]]:
         review = pipeline.act(out, {"action": "ack", "issue": issue["id"], "by": "R"})
     assert review["can_finalize"]
+
+
+def test_a_renamed_column_blocks_instead_of_printing_na(package, tmp_path):
+    _relabel(package / "flash_4Q25.xlsx", {"NET IRR": "IRR (net of fees)"})
+    review = pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
+    missing = [i for i in review["issues"] if i["code"] == "figure_missing"]
+    assert missing and all(i["level"] == "blocker" for i in missing) and not review["can_finalize"]
+    assert review["status"] == "draft"  # the reviewer still gets a draft showing exactly what is missing
