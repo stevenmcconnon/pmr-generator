@@ -456,6 +456,13 @@ def test_a_deck_exported_to_pdf_has_its_vector_charts_read_from_the_rendered_pag
     assert review["blockers"] == 0 and _decisions(out)["market_outlook_4Q25.pdf"] == "used as deck"
     chart = [c for c in _manifest(out)["claims"] if c["kind"] == "chart"]
     assert chart and all(c["sources"][0]["slide"] == 2 for c in chart)  # page 2 holds the drawing; page 1 is text only
+    # The writer placed no reading. Code chose the latest point of the series for the prose, so it is stated anyway,
+    # with the value printed by code from the same claim as the table row.
+    draft = json.loads((out / "draft.json").read_text(encoding="utf-8"))
+    prose = next(s for s in draft["sections"] if s["key"] == "market")["blocks"][0]["text"]
+    latest = next(c for c in chart if c["text"].endswith("25Q4"))
+    assert prose.endswith("The deck's exhibits also show Office, 25Q4, at ~{{%s|7.7%%}}." % latest["id"])
+    assert len([c for c in chart if "{{%s|" % c["id"] in prose]) == 1  # the earlier point stays in the table only
     from pmr.review_app import create_app
     image = create_app(package, out.parent).test_client().get(f"/chart-image?run=CPERS_4Q25&claim={chart[0]['id']}")
     assert image.status_code == 200 and image.data.startswith(b"\x89PNG")

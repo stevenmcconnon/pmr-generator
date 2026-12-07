@@ -39,6 +39,9 @@ WORKERS = 6  # model calls in flight at once
 PASSAGES = 14  # passages of one document shown to the writer
 IMAGE_TYPES = ("image/png", "image/jpeg", "image/gif", "image/webp")
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+# Labels of a time axis ("25Q4", "4Q21", "2025"), as against categories ("Office", "1-Yr").
+PERIOD = re.compile(r"(?:[1-4]Q\d{2,4}|\d{2,4}Q[1-4]|(?:19|20)\d{2})")
+FIGURE_REF = re.compile(r"\[\[(e\d+)\]\]")  # where market prose places a chart reading; code prints the value
 MARKET_FIGURE = re.compile(r"\d|[%$€£]|\b(?:per cent|percent|percentage points?|basis points?|bps|dollars?|million|billion)\b", re.I)
 # Capitalised words a sentence may use without finding them in the evidence.
 COMMON = {"the", "fund", "quarter", "portfolio", "manager", "us", "it", "its", "a", "an", "in", "at", "on", "no", "this",
@@ -74,6 +77,9 @@ class Evidence:
     source: Source
     kind: str  # manager_report | deck | chart | prior_report
     point: ChartPoint | None = None
+    cid: str = ""  # for a chart reading printed in the market table: its claim, and the figure exactly as printed
+    shown: str = ""
+    headline: bool = False  # code chose this reading for the market prose
 
 
 def _obj(**props) -> dict:
@@ -145,6 +151,17 @@ def _shown(value: float, unit: str) -> str:
     return f"{value:,.10g}" + (unit if unit.startswith("%") else f" {unit}".rstrip())  # "65% cumulative"
 
 
+def _unit(text: str) -> str:
+    """The unit's symbol alone. A model words the same axis differently from one reading to the next
+    ("%" and "% cumulative", "$" and "$ / month"), and that wording would otherwise change the printed figure."""
+    text = text.strip()
+    if text.startswith("%") or "percent" in text.lower():
+        return "%"
+    if text.startswith("$") and not re.search(r"(?i)\b(?:k|m|mm|bn|thousand|million|billion|trillion)\b", text):
+        return "$"
+    return text
+
+
 def _display(value: float, unit: str, decimal: bool) -> str:
     """As printed in the market table: where an exhibit shows tenths, a whole percentage is "1.0%", not "1%"."""
     return f"{value:,.1f}{unit}" if decimal and unit.startswith("%") and float(value).is_integer() else _shown(value, unit)
@@ -175,7 +192,7 @@ def read_charts(slides: list[Slide], deck: str, llm: LLM, tolerance: float) -> t
         series_key = lambda s: "" if lone else canonical(s["name"])[0]  # noqa: E731
         check = {(series_key(s), canonical(p["label"])[0]): p
                  for s in (other["series"] if both else []) for p in s["points"]}
-        lo, hi, unit, dropped = reading["axis_min"], reading["axis_max"], reading["unit"], 0
+        lo, hi, unit, dropped = reading["axis_min"], reading["axis_max"], _unit(reading["unit"]), 0
         for s in reading["series"]:
             # Pick before filtering. An unconfirmed endpoint cannot silently become an interior point.
             points = s["points"]
@@ -245,12 +262,18 @@ def replay_charts(snapshot: dict, deck: str, deck_hash: str, slides: list[Slide]
     return points
 
 
-def _add_market_figures(draft: Draft, section: Section, readings: list[Evidence]) -> list[Issue]:
+def _add_market_figures(draft: Draft, section: Section, readings: list[Evidence], heading: str) -> list[Issue]:
     rows, issues = [["Market exhibit", "Selected readings"]], []
     for src in dict.fromkeys(e.source for e in readings):
         group = [e for e in readings if e.source == src and e.point is not None]
         if not group:
             continue
+        # The figures the prose states are chosen here, by rule, so two runs state the same ones: along a time axis
+        # the latest reading of each series; across categories every selected reading of the first series.
+        over_time = all(PERIOD.fullmatch(e.point.label.strip()) for e in group)
+        last = {e.point.series: e for e in group}
+        for e in group:
+            e.headline = last[e.point.series] is e if over_time else e.point.series == group[0].point.series
         cells, reviewed = {}, {}  # per series, so its name is printed once
         decimal = any(not float(e.point.value).is_integer() for e in group)
         for e in group:
@@ -260,6 +283,7 @@ def _add_market_figures(draft: Draft, section: Section, readings: list[Evidence]
             draft.claims.append(Claim(cid, section.title, "chart", f"{point.title}: {point.series}, {point.label}",
                                       point.value, [src], display=display))
             approx = "approx. " if point.estimated else ""
+            e.cid, e.shown = cid, ("~" if point.estimated else "") + display
             cells.setdefault(point.series, []).append(f"{point.label} {approx}{mark(cid, display)}")
             reviewed.setdefault(point.series, []).append(f"{point.label} {approx}{display}")
         rows.append([group[0].point.title, "; ".join(f"{s}: " + ", ".join(v) for s, v in cells.items())])
@@ -267,9 +291,9 @@ def _add_market_figures(draft: Draft, section: Section, readings: list[Evidence]
         issues.append(Issue("warning", "chart_value", f"Confirm against slide {src.slide} of the deck ({src.note}): "
                             + "; ".join(reviewed) + ".", section.title, needs_ack=True, sources=[src]))
     if len(rows) > 1:
-        section.page = True
-        section.blocks.insert(1, Block("table", rows=rows, origin="chart",
-                                       data={"widths": [0.32, 0.68], "align": "ll", "small": True}, id="market-figures"))
+        # After the prose and its note, as the audit list of every reading; kept whole so it never straddles a page.
+        section.blocks.append(Block("table", rows=rows, origin="chart", id="market-figures",
+                                    data={"widths": [0.32, 0.68], "align": "ll", "small": True, "keep": True, "heading": heading}))
     return issues
 
 
@@ -294,8 +318,14 @@ def code_problem(sentence: dict, evidence: dict[str, Evidence], names: str, qual
     cited = [evidence[i] for i in sentence["evidence"] if i in evidence]
     if not cited or len(cited) != len(sentence["evidence"]):
         return "it cites no evidence, or an id that does not exist"
-    if qualitative and MARKET_FIGURE.search(sentence["text"]):
-        return "figures are not allowed in this paragraph; write a qualitative summary without figures"
+    if qualitative:
+        # Market prose never types a figure. It places a chart reading by id, and code prints the confirmed value,
+        # so the figures in the prose are always figures of the market table.
+        if bad := [i for i in FIGURE_REF.findall(sentence["text"]) if i not in evidence or not evidence[i].headline]:
+            return f"{', '.join(bad)} is not a required chart reading; only those can be placed as [[id]]"
+        if MARKET_FIGURE.search(FIGURE_REF.sub("", sentence["text"])):
+            return "it types a figure; place a chart reading as [[id]] or describe the point in words without figures"
+        sentence = sentence | {"text": FIGURE_REF.sub("", sentence["text"])}
     support = " ".join(e.text for e in cited)
     missing = _numbers(sentence["text"]) - _numbers(support)
     if missing:
@@ -328,11 +358,14 @@ def _loop(llm: LLM, purpose: str, qualitative: bool):
 
     def check(state: Loop) -> Loop:
         by_id = {e.id: e for e in state["evidence"]}
+        for s in state["sentences"]:  # a placed reading is cited evidence, whether or not the writer listed it
+            s["evidence"] = list(dict.fromkeys(s["evidence"] + FIGURE_REF.findall(s["text"])))
+        printed = lambda text: FIGURE_REF.sub(lambda m: by_id[m[1]].shown, text)  # noqa: E731
         problems = {i: why for i, s in enumerate(state["sentences"])
                     if (why := code_problem(s, by_id, state["names"], qualitative))}
         passing = [i for i in range(len(state["sentences"])) if i not in problems]
         if passing:
-            body = "\n\n".join(f"Sentence {i}: {state['sentences'][i]['text']}\nCited passages:\n" + "\n".join(
+            body = "\n\n".join(f"Sentence {i}: {printed(state['sentences'][i]['text'])}\nCited passages:\n" + "\n".join(
                 f"- [{by_id[e].kind.replace('_', ' ')}] {by_id[e].text}" for e in state["sentences"][i]["evidence"]) for i in passing)
             answer = llm.ask(f"{purpose}: judge", JUDGE, [body], VERDICTS, judge_with)
             verdicts = {v["index"]: v for v in (answer or {}).get("verdicts", [])}
@@ -340,6 +373,12 @@ def _loop(llm: LLM, purpose: str, qualitative: bool):
                 v = verdicts.get(i)
                 if not v or not v["supported"]:
                     problems[i] = "the judge found it unsupported: " + (v["reason"] if v else "no verdict returned")
+        if qualitative:  # every reading code chose must be placed, once
+            placed = [i for n, s in enumerate(state["sentences"]) if n not in problems for i in FIGURE_REF.findall(s["text"])]
+            issues = [f"[[{e.id}]] is placed {placed.count(e.id)} times" for e in state["evidence"]
+                      if e.headline and placed.count(e.id) != 1]
+            if issues:
+                problems[len(state["sentences"])] = "each required chart reading must be placed exactly once: " + "; ".join(issues)
         trail = state.get("trail", []) + [f"draft {state['revision'] + 1}: {len(state['sentences'])} sentence(s), "
                                           f"{len(problems)} rejected" + "".join(f"; [{i}] {w}" for i, w in sorted(problems.items()))]
         return {"problems": problems, "trail": trail}
@@ -407,9 +446,13 @@ def _market_task(facts: Facts) -> str:
     return ("Write the Market Update: a concise condensation of the adviser's house-view deck for this client, in two "
             "paragraphs of three or four sentences each. Give most weight to what matters for a portfolio whose largest "
             f"property-type exposures are {', '.join(sectors) or 'diversified'}. Summarize the direction and context of "
-            "the deck's market signals. The report prints the selected figures in a separate table. Write qualitative "
-            "commentary without digits, dates, amounts, or spelled-out numerical measures. Do not compare market "
-            "indices with the client's portfolio or benchmark. Capitalization rates and values move inversely.")
+            "the deck's market signals, and state the key figures from the chart readings inline, as an adviser's letter "
+            "does. Never type a digit, date, amount or spelled-out number yourself. Where a chart figure belongs, write "
+            "that reading's evidence id in double square brackets, for example \"returned [[e41]] over the trailing "
+            "year\"; the report prints the confirmed value there with its unit, and marks an estimate with ~, so add "
+            "neither a unit nor \"approximately\". The chart readings in the evidence are the required readings: place "
+            "every one of them, each exactly once, and place nothing else this way. Do not compare market indices with the "
+            "client's portfolio or benchmark. Capitalization rates and values move inversely.")
 
 
 def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], deck: str | None, prior: Prior | None,
@@ -420,7 +463,7 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
     section_of = {b.id: s.title for s in draft.sections for b in s.blocks}
     if points:
         section = next(s for s in draft.sections if s.key == "market")
-        issues += _add_market_figures(draft, section, points)
+        issues += _add_market_figures(draft, section, points, text["market_readings_title"])
 
     def standing(block, key: str, status: str, **kw) -> None:
         block.text, block.status, block.origin = text[key].format(**kw), status, "template"
@@ -454,7 +497,7 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
         else:
             lines = [Evidence("", f"Slide {s.number} “{s.title}”: {line.lstrip('• ').strip()}", Source(deck, slide=s.number), "deck")
                      for s in slides for line in s.text.splitlines() if line.strip() and line.strip() != s.title]
-            jobs.append(Job(block, "Market Update", _market_task(facts), lines + points,
+            jobs.append(Job(block, "Market Update", _market_task(facts), lines + [e for e in points if e.headline],
                             "all deck text and agreed chart readings", source, True))
 
     # 2. Write them side by side: each paragraph is an independent write-check-judge loop.
@@ -482,8 +525,19 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
             cited = [by_id[i] for i in s["evidence"]]
             kind = "deck" if job.purpose == "Market Update" else cited[0].kind
             cid = f"c{len(draft.claims) + 1}"
+            pieces = FIGURE_REF.split(s["text"])  # prose, reading id, prose, ...: each reading keeps its own chart claim
             draft.claims.append(Claim(cid, section, kind, "supported by: " + " ¦ ".join(e.text for e in cited), None,
-                                      list(dict.fromkeys(e.source for e in cited)), verified=True, display=s["text"]))
-            parts.append(("\n\n" if s["starts_paragraph"] and parts else " " if parts else "") + mark(cid, s["text"]))
+                                      list(dict.fromkeys(e.source for e in cited)), verified=True,
+                                      display="".join(by_id[p].shown if i % 2 else p for i, p in enumerate(pieces))))
+            placed = "".join("~" * by_id[p].point.estimated + mark(by_id[p].cid, by_id[p].shown.lstrip("~")) if i % 2
+                             else mark(cid, p) if p else "" for i, p in enumerate(pieces))
+            parts.append(("\n\n" if s["starts_paragraph"] and parts else " " if parts else "") + placed)
+        # A required reading the accepted sentences did not place is stated plainly, so the prose always carries the
+        # same figures whatever the model wrote.
+        used = {i for s in sentences for i in FIGURE_REF.findall(s["text"])}
+        if left := [e for e in job.evidence if e.headline and e.id not in used]:
+            parts.append(" The deck's exhibits also show " + "; ".join(
+                f"{e.point.series}, {e.point.label}, at " + "~" * e.point.estimated + mark(e.cid, e.shown.lstrip("~"))
+                for e in left) + ".")
         block.text, block.status = "".join(parts), "ok"
     return issues, record

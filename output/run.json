@@ -55,11 +55,11 @@
   {
    "block": "b40",
    "paragraph": "Market Update",
-   "passages": 71,
+   "passages": 52,
    "selection": "all deck text and agreed chart readings",
    "accepted": 8,
    "trail": [
-    "draft 1: 8 sentence(s), 1 rejected; [3] the name(s) Advisors do not appear in the cited passages",
+    "draft 1: 8 sentence(s), 3 rejected; [0] the name(s) Advisors do not appear in the cited passages; [2] it types a figure; place a chart reading as [[id]] or describe the point in words without figures; [8] each required chart reading must be placed exactly once: [[e38]] is placed 0 times; [[e39]] is placed 0 times",
     "draft 2: 8 sentence(s), 0 rejected"
    ]
   }
@@ -84,16 +84,16 @@
   "log": [
    {
     "purpose": "read chart, slide 4",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "13afcf598418",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "d19ae0ee77fb",
     "cached": true
    },
    {
     "purpose": "read chart, slide 4",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "d19ae0ee77fb",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "13afcf598418",
     "cached": true
    },
    {
@@ -132,13 +132,6 @@
     "cached": true
    },
    {
-    "purpose": "read chart, slide 8",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "8c2f19e9f909",
-    "cached": true
-   },
-   {
     "purpose": "read chart, slide 7",
     "provider": "openai",
     "model": "gpt-5.5",
@@ -153,17 +146,24 @@
     "cached": true
    },
    {
-    "purpose": "read chart, slide 8",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "2ed57b7c3551",
-    "cached": true
-   },
-   {
     "purpose": "read chart, slide 9",
     "provider": "openai",
     "model": "gpt-5.5",
     "request": "bea3e9ecc02f",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 8",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "8c2f19e9f909",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 8",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "2ed57b7c3551",
     "cached": true
    },
    {
@@ -209,24 +209,17 @@
     "cached": true
    },
    {
-    "purpose": "Strategy description, Ridgeline Value Fund IV: write",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "7b67d2bba32c",
-    "cached": true
-   },
-   {
-    "purpose": "Market Update: write",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "ef7ebd1f42b8",
-    "cached": true
-   },
-   {
     "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
     "provider": "openai",
     "model": "gpt-5.5",
     "request": "525313ea1c88",
+    "cached": true
+   },
+   {
+    "purpose": "Strategy description, Ridgeline Value Fund IV: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "7b67d2bba32c",
     "cached": true
    },
    {
@@ -244,6 +237,13 @@
     "cached": true
    },
    {
+    "purpose": "Market Update: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "715d8cc169ce",
+    "cached": true
+   },
+   {
     "purpose": "Strategy description, Northgate Logistics Partners: judge",
     "provider": "openai",
     "model": "gpt-5.5",
@@ -254,7 +254,7 @@
     "purpose": "Market Update: judge",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "ff6cc1eed332",
+    "request": "2bf2a1a65e7b",
     "cached": true
    },
    {
@@ -268,19 +268,19 @@
     "purpose": "Market Update: write",
     "provider": "anthropic",
     "model": "claude-opus-5-5",
-    "request": "650bc5887b68",
+    "request": "8fcc8ff22f79",
     "cached": true
    },
    {
     "purpose": "Market Update: judge",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "0410f4445d8b",
+    "request": "50854e87ff9e",
     "cached": true
    }
   ]
  },
- "seconds": 1.1,
+ "seconds": 1.2,
  "inputs_sha256": {
   "allocation_history.xlsx": "55c36017ab81730d48785e4344b0e2d5cdf933c06c3e2bd83f40b794e5f6cc3d",
   "flash_3Q25.xlsx": "5558132c748c382f8afcbe1764356588fc2069a00f1e30404fbfb153ce0663f4",

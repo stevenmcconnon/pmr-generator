@@ -92,11 +92,15 @@ def test_a_lone_series_named_differently_by_each_reader_still_agrees(tmp_path):
     assert any("1-Year: 2.7%" in e.text for e in evidence) and not issues
 
 
-def test_market_prose_cannot_repeat_or_introduce_figures():
-    ev = {"e1": E("e1", "Office cap rates were 7.7%.", Source("deck.pptx", slide=3), "deck")}
-    for s in ("Office cap rates were 7.7%.", "Office cap rates were around eight percent."):
-        assert "figures are not allowed" in narrative.code_problem(_sentence(s), ev, "Market", qualitative=True)
-    assert narrative.code_problem(_sentence("Office cap rates were elevated."), ev, "Market", qualitative=True) is None
+def test_market_prose_places_chart_readings_by_id_and_never_types_a_figure():
+    reading = E("e2", "Slide 3 exhibit — Office, 25Q4: 7.7%", Source("deck.pptx", slide=3), "chart", cid="c9", shown="~7.7%", headline=True)
+    ev = {"e1": E("e1", "Office cap rates were 7.7%.", Source("deck.pptx", slide=3), "deck"), "e2": reading}
+    check = lambda text, ids=("e1", "e2"): narrative.code_problem(  # noqa: E731
+        {"text": text, "evidence": list(ids), "starts_paragraph": False}, ev, "Market", qualitative=True)
+    for typed in ("Office cap rates were 7.7%.", "Office cap rates were around eight percent."):
+        assert "types a figure" in check(typed)
+    assert "not a required chart reading" in check("Office cap rates were [[e1]].")  # deck text is not a confirmed reading
+    assert check("Office cap rates were [[e2]].") is None and check("Office cap rates were elevated.") is None
 
 
 def test_chart_selection_never_substitutes_an_interior_point_for_a_missing_endpoint(tmp_path):

@@ -20,8 +20,8 @@ from reportlab.lib.pagesizes import letter
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, HRFlowable, PageBreak, PageTemplate,
-                                Paragraph, Spacer, Table, TableStyle)
+from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, HRFlowable, KeepTogether, PageBreak,
+                                PageTemplate, Paragraph, Spacer, Table, TableStyle)
 
 from .report import MARKER, Block, Draft
 
@@ -238,7 +238,9 @@ def _flowables(draft: Draft, template: dict) -> list:
         for b in s.blocks:
             out.append(_Anchor(b.id))
             if b.kind == "table":
-                out += [_table(b, st), Spacer(1, 8)]
+                table = _table(b, st)
+                heading = [Paragraph(_markup(b.data["heading"]), sty["h2"])] if b.data.get("heading") else []
+                out += [KeepTogether(heading + [table]) if b.data.get("keep") else table, Spacer(1, 8)]
             elif b.kind == "chart":
                 out += [_chart(b, st), Spacer(1, 6)]
             else:

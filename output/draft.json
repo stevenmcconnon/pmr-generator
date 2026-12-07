@@ -623,11 +623,11 @@
    "key": "market",
    "title": "Market Update",
    "level": 1,
-   "page": true,
+   "page": false,
    "blocks": [
     {
      "kind": "p",
-     "text": "{{c617|The adviser's house view described core real-estate values as stabilizing and recovering following a significant repricing, with U.S. private real estate fund returns moving back into positive territory over the trailing year.}} {{c618|Cap rates largely stabilized as Treasury yields settled, while the spread over Treasuries re-widened, restoring the real-estate risk premium.}} {{c619|Transaction activity was described as rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow, although the deck noted that a resurgence in rate volatility could stall that recovery.}} {{c620|The adviser maintains leverage discipline, prefers moderate loan-to-value, and favors patient deployment into the recovery as pricing stabilizes.}}\n\n{{c621|Industrial and logistics is the adviser's top overweight, with tight fundamentals, vacancy well below its long-run average, new supply moderating after a record delivery wave, and rent growth normalizing.}} {{c622|Multifamily is favored, as a widening own-versus-rent affordability gap supports durable rental demand and record new deliveries are peaking and set to taper, although slower-than-expected supply absorption in select multifamily submarkets is a monitored risk.}} {{c623|Residential and industrial lead forecast income growth, while office and retail lag across the horizon.}} {{c624|Office remains underweight, with transaction cap rates repriced sharply higher and refinancing at higher rates most acute in that sector, while retail is approached selectively, with grocery-anchored and necessity-based formats favored.}}",
+     "text": "{{c617|The Vectera Advisors house view holds that global macro conditions are stabilizing and that core real-estate values are recovering following a significant repricing.}} {{c618|U.S. private real estate fund returns moved back into positive territory, with a net fund total return of }}{{c563|1.0%}}{{c618| in the latest quarter and }}{{c564|3.3%}}{{c618| over one year, while the three-year figure of }}{{c565|-2.4%}}{{c618| still carries the drawdown and the five-year figure stood at }}{{c566|3.3%}}{{c618|.}} {{c619|Cap rates held broadly stable as Treasury yields settled, with the NPI value-weighted cap rate at }}~{{c568|4.6%}}{{c619| against a Treasury yield of }}~{{c570|4.2%}}{{c619| for the Quarter, and the spread re-widened versus its trough, restoring the real-estate risk premium.}} {{c620|Transaction activity is rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow, and the house view maintains leverage discipline with a preference for moderate loan-to-value as financing normalizes.}}\n\n{{c621|Residential and industrial lead forecast income growth, with forecast NOI growth of }}~{{c571|2.2%}}{{c621| for Residential and }}~{{c572|1.7%}}{{c621| for Industrial, while Office at }}~{{c573|0.6%}}{{c621| and Retail at }}~{{c574|0.2%}}{{c621| lag.}} {{c622|Industrial and logistics is the top overweight, with NPI-Industrial returning }}{{c583|4.4%}}{{c622| over one year, }}{{c584|1.6%}}{{c622| over three years and }}{{c585|10.2%}}{{c622| over five years, vacancy well below its long-run average and new supply moderating after a record delivery wave.}} {{c623|Multifamily is favored, as a monthly cost to own of }}{{c590|$3,400}}{{c623| against a cost to rent of }}{{c592|$2,500}}{{c623| reflects a widening affordability gap that supports durable rental demand, and record new deliveries are peaking and set to taper, although slower-than-expected supply absorption in select submarkets remains a monitored risk.}} {{c624|Office remains underweight, with transaction cap rates of }}~{{c596|7.7%}}{{c624| well above appraisal cap rates of }}~{{c594|5.6%}}{{c624|, while retail is approached selectively, favoring grocery-anchored and necessity-based formats, as population growth of }}~{{c597|65%}}{{c624| in Austin compared with }}~{{c598|0%}}{{c624| in LA illustrates how minimal new supply against population growth has tightened availability, especially in the Sun Belt.}}",
      "rows": null,
      "data": {},
      "origin": "ai",
@@ -637,6 +637,16 @@
      },
      "status": "ok",
      "id": "b40"
+    },
+    {
+     "kind": "note",
+     "text": "Market figures above are drawn from the house-view deck's exhibits and describe broad market indices. They are not the CPERS Custom Benchmark, which is a distinct client-specific series and is the basis for the return-objective test; the two are related but not interchangeable.",
+     "rows": null,
+     "data": {},
+     "origin": "template",
+     "slot": null,
+     "status": "ok",
+     "id": "b41"
     },
     {
      "kind": "table",
@@ -664,7 +674,7 @@
       ],
       [
        "U.S. Residential — Monthly Cost to Own vs. Rent",
-       "Cost to Own: 4Q21 {{c589|$2,350 / month}}, 4Q25 {{c590|$3,400 / month}}; Cost to Rent: 4Q21 {{c591|$2,150 / month}}, 4Q25 {{c592|$2,500 / month}}"
+       "Cost to Own: 4Q21 {{c589|$2,350}}, 4Q25 {{c590|$3,400}}; Cost to Rent: 4Q21 {{c591|$2,150}}, 4Q25 {{c592|$2,500}}"
       ],
       [
        "U.S. Office — Appraisal vs. Transaction Cap Rate",
@@ -672,7 +682,7 @@
       ],
       [
        "Retail: Population vs. Inventory Growth, 2007–2025 (%)",
-       "Population Growth: Austin approx. {{c597|65% cumulative}}, LA approx. {{c598|0% cumulative}}; Retail Inventory Growth: Austin approx. {{c599|30% cumulative}}, LA approx. {{c600|3% cumulative}}"
+       "Population Growth: Austin approx. {{c597|65%}}, LA approx. {{c598|0%}}; Retail Inventory Growth: Austin approx. {{c599|30%}}, LA approx. {{c600|3%}}"
       ]
      ],
      "data": {
@@ -681,22 +691,14 @@
        0.68
       ],
       "align": "ll",
-      "small": true
+      "small": true,
+      "keep": true,
+      "heading": "Market Exhibit Readings"
      },
      "origin": "chart",
      "slot": null,
      "status": "ok",
      "id": "market-figures"
-    },
-    {
-     "kind": "note",
-     "text": "Market figures above are drawn from the house-view deck's exhibits and describe broad market indices. They are not the CPERS Custom Benchmark, which is a distinct client-specific series and is the basis for the return-objective test; the two are related but not interchangeable.",
-     "rows": null,
-     "data": {},
-     "origin": "template",
-     "slot": null,
-     "status": "ok",
-     "id": "b41"
     }
    ]
   },
@@ -14752,7 +14754,7 @@
    ],
    "formula": null,
    "verified": null,
-   "display": "$2,350 / month",
+   "display": "$2,350",
    "page": 8
   },
   {
@@ -14773,7 +14775,7 @@
    ],
    "formula": null,
    "verified": null,
-   "display": "$3,400 / month",
+   "display": "$3,400",
    "page": 8
   },
   {
@@ -14794,7 +14796,7 @@
    ],
    "formula": null,
    "verified": null,
-   "display": "$2,150 / month",
+   "display": "$2,150",
    "page": 8
   },
   {
@@ -14815,7 +14817,7 @@
    ],
    "formula": null,
    "verified": null,
-   "display": "$2,500 / month",
+   "display": "$2,500",
    "page": 8
   },
   {
@@ -14920,7 +14922,7 @@
    ],
    "formula": null,
    "verified": null,
-   "display": "65% cumulative",
+   "display": "65%",
    "page": 8
   },
   {
@@ -14941,7 +14943,7 @@
    ],
    "formula": null,
    "verified": null,
-   "display": "0% cumulative",
+   "display": "0%",
    "page": 8
   },
   {
@@ -14962,7 +14964,7 @@
    ],
    "formula": null,
    "verified": null,
-   "display": "30% cumulative",
+   "display": "30%",
    "page": 8
   },
   {
@@ -14983,7 +14985,7 @@
    ],
    "formula": null,
    "verified": null,
-   "display": "3% cumulative",
+   "display": "3%",
    "page": 8
   },
   {
@@ -15326,7 +15328,7 @@
    "id": "c617",
    "section": "Market Update",
    "kind": "deck",
-   "text": "supported by: Slide 2 “Key Themes”: Core real-estate values are stabilizing after the 2023–2024 repricing; U.S. private funds have turned positive over the past year (see exhibits). ¦ Slide 3 “Macro & Capital Markets”: Global macro is stabilizing; core values are recovering following the significant 2023–2024 repricing. ¦ Slide 3 “Macro & Capital Markets”: U.S. private real estate fund returns have moved back into positive territory over the trailing year (exhibit).",
+   "text": "supported by: Slide 1 “Market Outlook — Fourth Quarter 2025\nVectera Advisors — House View”: Vectera Advisors — House View ¦ Slide 3 “Macro & Capital Markets”: Global macro is stabilizing; core values are recovering following the significant 2023–2024 repricing.",
    "value": null,
    "sources": [
     {
@@ -15334,7 +15336,7 @@
      "sheet": null,
      "cell": null,
      "page": null,
-     "slide": 2,
+     "slide": 1,
      "note": null
     },
     {
@@ -15348,14 +15350,51 @@
    ],
    "formula": null,
    "verified": true,
-   "display": "The adviser's house view described core real-estate values as stabilizing and recovering following a significant repricing, with U.S. private real estate fund returns moving back into positive territory over the trailing year.",
-   "page": 8
+   "display": "The Vectera Advisors house view holds that global macro conditions are stabilizing and that core real-estate values are recovering following a significant repricing.",
+   "page": 7
   },
   {
    "id": "c618",
    "section": "Market Update",
    "kind": "deck",
-   "text": "supported by: Slide 3 “Macro & Capital Markets”: Cap rates have largely stabilized while the spread over Treasuries has widened, restoring the real-estate risk premium (exhibit). ¦ Slide 5 “Capital Markets — Cap Rates and Rates”: Cap rates have held broadly stable as Treasury yields settled; the spread has re-widened versus the 2024 trough.",
+   "text": "supported by: Slide 3 “Macro & Capital Markets”: U.S. private real estate fund returns have moved back into positive territory over the trailing year (exhibit). ¦ Slide 4 “Return Backdrop — U.S. Private Real Estate”: Trailing 3-year returns still carry the drawdown, but the latest quarter and one-year figures have turned positive. ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), Latest Qtr: 1% ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 1-Yr: 3.3% ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 3-Yr: -2.4% ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 5-Yr: 3.3%",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 3,
+     "note": null
+    },
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 4,
+     "note": null
+    },
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 4,
+     "note": "exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "U.S. private real estate fund returns moved back into positive territory, with a net fund total return of 1.0% in the latest quarter and 3.3% over one year, while the three-year figure of -2.4% still carries the drawdown and the five-year figure stood at 3.3%.",
+   "page": 7
+  },
+  {
+   "id": "c619",
+   "section": "Market Update",
+   "kind": "deck",
+   "text": "supported by: Slide 3 “Macro & Capital Markets”: Cap rates have largely stabilized while the spread over Treasuries has widened, restoring the real-estate risk premium (exhibit). ¦ Slide 5 “Capital Markets — Cap Rates and Rates”: Cap rates have held broadly stable as Treasury yields settled; the spread has re-widened versus the 2024 trough. ¦ Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — NPI Val-Wtd Cap Rate, 25Q4: 4.6% (estimated from the axis) ¦ Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — 10-Yr Treasury Yield, 25Q4: 4.2% (estimated from the axis)",
    "value": null,
    "sources": [
     {
@@ -15373,18 +15412,26 @@
      "page": null,
      "slide": 5,
      "note": null
+    },
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 5,
+     "note": "exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance"
     }
    ],
    "formula": null,
    "verified": true,
-   "display": "Cap rates largely stabilized as Treasury yields settled, while the spread over Treasuries re-widened, restoring the real-estate risk premium.",
-   "page": 8
+   "display": "Cap rates held broadly stable as Treasury yields settled, with the NPI value-weighted cap rate at ~4.6% against a Treasury yield of ~4.2% for the Quarter, and the spread re-widened versus its trough, restoring the real-estate risk premium.",
+   "page": 7
   },
   {
-   "id": "c619",
+   "id": "c620",
    "section": "Market Update",
    "kind": "deck",
-   "text": "supported by: Slide 3 “Macro & Capital Markets”: Transaction activity is rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow. ¦ Slide 12 “Risks We Are Monitoring”: A resurgence in rate volatility could re-widen bid-ask spreads and stall the transaction recovery.",
+   "text": "supported by: Slide 3 “Macro & Capital Markets”: Transaction activity is rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow. ¦ Slide 3 “Macro & Capital Markets”: We maintain leverage discipline and prefer moderate loan-to-value as financing normalizes.",
    "value": null,
    "sources": [
     {
@@ -15394,26 +15441,76 @@
      "page": null,
      "slide": 3,
      "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Transaction activity is rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow, and the house view maintains leverage discipline with a preference for moderate loan-to-value as financing normalizes.",
+   "page": 7
+  },
+  {
+   "id": "c621",
+   "section": "Market Update",
+   "kind": "deck",
+   "text": "supported by: Slide 6 “Sector Outlook — Forecast NOI Growth”: Residential and industrial lead forecast income growth; office and retail lag across the horizon. ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Residential: 2.2% (estimated from the axis) ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Industrial: 1.7% (estimated from the axis) ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Office: 0.6% (estimated from the axis) ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Retail: 0.2% (estimated from the axis)",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": null
     },
     {
      "file": "market_outlook_4Q25.pptx",
      "sheet": null,
      "cell": null,
      "page": null,
-     "slide": 12,
-     "note": null
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
     }
    ],
    "formula": null,
    "verified": true,
-   "display": "Transaction activity was described as rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow, although the deck noted that a resurgence in rate volatility could stall that recovery.",
-   "page": 8
+   "display": "Residential and industrial lead forecast income growth, with forecast NOI growth of ~2.2% for Residential and ~1.7% for Industrial, while Office at ~0.6% and Retail at ~0.2% lag.",
+   "page": 7
   },
   {
-   "id": "c620",
+   "id": "c622",
    "section": "Market Update",
    "kind": "deck",
-   "text": "supported by: Slide 2 “Key Themes”: Leverage discipline and patient deployment into the recovery. ¦ Slide 3 “Macro & Capital Markets”: We maintain leverage discipline and prefer moderate loan-to-value as financing normalizes. ¦ Slide 13 “Positioning Summary”: Maintain leverage discipline; prefer moderate loan-to-value. ¦ Slide 13 “Positioning Summary”: Deploy patiently into the recovery as pricing stabilizes.",
+   "text": "supported by: Slide 7 “Industrial & Logistics — Overweight”: Our top overweight: fundamentals remain tight and rent growth is normalizing from double-digit peaks. ¦ Slide 7 “Industrial & Logistics — Overweight”: Vacancy sits well below its long-run average; new supply is moderating after a record delivery wave. ¦ Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 1-Yr: 4.4% ¦ Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 3-Yr: 1.6% ¦ Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 5-Yr: 10.2%",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 7,
+     "note": null
+    },
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 7,
+     "note": "exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Industrial and logistics is the top overweight, with NPI-Industrial returning 4.4% over one year, 1.6% over three years and 10.2% over five years, vacancy well below its long-run average and new supply moderating after a record delivery wave.",
+   "page": 7
+  },
+  {
+   "id": "c623",
+   "section": "Market Update",
+   "kind": "deck",
+   "text": "supported by: Slide 2 “Key Themes”: We favor industrial / logistics and multifamily, remain underweight office, and are selective in retail. ¦ Slide 8 “Residential / Multifamily — Favored”: A widening own-versus-rent affordability gap supports durable rental demand (exhibit). ¦ Slide 8 “Residential / Multifamily — Favored”: Record new deliveries are peaking and set to taper, easing rent pressure. ¦ Slide 12 “Risks We Are Monitoring”: Slower-than-expected supply absorption in select multifamily submarkets. ¦ Slide 8 exhibit “U.S. Residential — Monthly Cost to Own vs. Rent” — Cost to Own, 4Q25: $3,400 ¦ Slide 8 exhibit “U.S. Residential — Monthly Cost to Own vs. Rent” — Cost to Rent, 4Q25: $2,500",
    "value": null,
    "sources": [
     {
@@ -15429,56 +15526,6 @@
      "sheet": null,
      "cell": null,
      "page": null,
-     "slide": 3,
-     "note": null
-    },
-    {
-     "file": "market_outlook_4Q25.pptx",
-     "sheet": null,
-     "cell": null,
-     "page": null,
-     "slide": 13,
-     "note": null
-    }
-   ],
-   "formula": null,
-   "verified": true,
-   "display": "The adviser maintains leverage discipline, prefers moderate loan-to-value, and favors patient deployment into the recovery as pricing stabilizes.",
-   "page": 8
-  },
-  {
-   "id": "c621",
-   "section": "Market Update",
-   "kind": "deck",
-   "text": "supported by: Slide 7 “Industrial & Logistics — Overweight”: Our top overweight: fundamentals remain tight and rent growth is normalizing from double-digit peaks. ¦ Slide 7 “Industrial & Logistics — Overweight”: Vacancy sits well below its long-run average; new supply is moderating after a record delivery wave.",
-   "value": null,
-   "sources": [
-    {
-     "file": "market_outlook_4Q25.pptx",
-     "sheet": null,
-     "cell": null,
-     "page": null,
-     "slide": 7,
-     "note": null
-    }
-   ],
-   "formula": null,
-   "verified": true,
-   "display": "Industrial and logistics is the adviser's top overweight, with tight fundamentals, vacancy well below its long-run average, new supply moderating after a record delivery wave, and rent growth normalizing.",
-   "page": 8
-  },
-  {
-   "id": "c622",
-   "section": "Market Update",
-   "kind": "deck",
-   "text": "supported by: Slide 8 “Residential / Multifamily — Favored”: A widening own-versus-rent affordability gap supports durable rental demand (exhibit). ¦ Slide 8 “Residential / Multifamily — Favored”: Record new deliveries are peaking and set to taper, easing rent pressure. ¦ Slide 12 “Risks We Are Monitoring”: Slower-than-expected supply absorption in select multifamily submarkets.",
-   "value": null,
-   "sources": [
-    {
-     "file": "market_outlook_4Q25.pptx",
-     "sheet": null,
-     "cell": null,
-     "page": null,
      "slide": 8,
      "note": null
     },
@@ -15489,18 +15536,26 @@
      "page": null,
      "slide": 12,
      "note": null
+    },
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 8,
+     "note": "exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance"
     }
    ],
    "formula": null,
    "verified": true,
-   "display": "Multifamily is favored, as a widening own-versus-rent affordability gap supports durable rental demand and record new deliveries are peaking and set to taper, although slower-than-expected supply absorption in select multifamily submarkets is a monitored risk.",
-   "page": 8
+   "display": "Multifamily is favored, as a monthly cost to own of $3,400 against a cost to rent of $2,500 reflects a widening affordability gap that supports durable rental demand, and record new deliveries are peaking and set to taper, although slower-than-expected supply absorption in select submarkets remains a monitored risk.",
+   "page": 7
   },
   {
-   "id": "c623",
+   "id": "c624",
    "section": "Market Update",
    "kind": "deck",
-   "text": "supported by: Slide 6 “Sector Outlook — Forecast NOI Growth”: Residential and industrial lead forecast income growth; office and retail lag across the horizon.",
+   "text": "supported by: Slide 2 “Key Themes”: We favor industrial / logistics and multifamily, remain underweight office, and are selective in retail. ¦ Slide 9 “Office — Underweight”: Transaction cap rates have repriced sharply higher — well above appraisal marks (exhibit). ¦ Slide 9 exhibit “U.S. Office — Appraisal vs. Transaction Cap Rate” — Appraisal Cap Rate, 25Q4: 5.6% (estimated from the axis) ¦ Slide 9 exhibit “U.S. Office — Appraisal vs. Transaction Cap Rate” — Transaction Cap Rate, 25Q4: 7.7% (estimated from the axis) ¦ Slide 10 “Retail — Selective”: Years of minimal new supply against steady population growth have tightened availability, especially in the Sun Belt (exhibit). ¦ Slide 10 “Retail — Selective”: Grocery-anchored and necessity-based formats are favored for resilient cash flows. ¦ Slide 10 exhibit “Retail: Population vs. Inventory Growth, 2007–2025 (%)” — Population Growth, Austin: 65% (estimated from the axis) ¦ Slide 10 exhibit “Retail: Population vs. Inventory Growth, 2007–2025 (%)” — Population Growth, LA: 0% (estimated from the axis)",
    "value": null,
    "sources": [
     {
@@ -15508,22 +15563,9 @@
      "sheet": null,
      "cell": null,
      "page": null,
-     "slide": 6,
+     "slide": 2,
      "note": null
-    }
-   ],
-   "formula": null,
-   "verified": true,
-   "display": "Residential and industrial lead forecast income growth, while office and retail lag across the horizon.",
-   "page": 8
-  },
-  {
-   "id": "c624",
-   "section": "Market Update",
-   "kind": "deck",
-   "text": "supported by: Slide 9 “Office — Underweight”: Transaction cap rates have repriced sharply higher — well above appraisal marks (exhibit). ¦ Slide 12 “Risks We Are Monitoring”: Refinancing of 2020–2021 vintage debt at higher rates remains a sector-wide overhang, most acute in office. ¦ Slide 13 “Positioning Summary”: Tilt toward industrial / logistics and multifamily; underweight office; be selective in retail. ¦ Slide 10 “Retail — Selective”: Grocery-anchored and necessity-based formats are favored for resilient cash flows.",
-   "value": null,
-   "sources": [
+    },
     {
      "file": "market_outlook_4Q25.pptx",
      "sheet": null,
@@ -15537,16 +15579,8 @@
      "sheet": null,
      "cell": null,
      "page": null,
-     "slide": 12,
-     "note": null
-    },
-    {
-     "file": "market_outlook_4Q25.pptx",
-     "sheet": null,
-     "cell": null,
-     "page": null,
-     "slide": 13,
-     "note": null
+     "slide": 9,
+     "note": "exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance"
     },
     {
      "file": "market_outlook_4Q25.pptx",
@@ -15555,12 +15589,20 @@
      "page": null,
      "slide": 10,
      "note": null
+    },
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 10,
+     "note": "exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance"
     }
    ],
    "formula": null,
    "verified": true,
-   "display": "Office remains underweight, with transaction cap rates repriced sharply higher and refinancing at higher rates most acute in that sector, while retail is approached selectively, with grocery-anchored and necessity-based formats favored.",
-   "page": 8
+   "display": "Office remains underweight, with transaction cap rates of ~7.7% well above appraisal cap rates of ~5.6%, while retail is approached selectively, favoring grocery-anchored and necessity-based formats, as population growth of ~65% in Austin compared with ~0% in LA illustrates how minimal new supply against population growth has tightened availability, especially in the Sun Belt.",
+   "page": 7
   }
  ],
  "missing": []

@@ -85,10 +85,10 @@
    "ack": null
   },
   {
-   "id": "if8805f9e",
+   "id": "ibbf9fa1d",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 8 of the deck (exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance): Cost to Own: 4Q21 $2,350 / month, 4Q25 $3,400 / month; Cost to Rent: 4Q21 $2,150 / month, 4Q25 $2,500 / month.",
+   "message": "Confirm against slide 8 of the deck (exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance): Cost to Own: 4Q21 $2,350, 4Q25 $3,400; Cost to Rent: 4Q21 $2,150, 4Q25 $2,500.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [
@@ -123,10 +123,10 @@
    "ack": null
   },
   {
-   "id": "if5f8a892",
+   "id": "i4e9e3aef",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 10 of the deck (exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance): Population Growth: Austin approx. 65% cumulative, LA approx. 0% cumulative; Retail Inventory Growth: Austin approx. 30% cumulative, LA approx. 3% cumulative.",
+   "message": "Confirm against slide 10 of the deck (exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance): Population Growth: Austin approx. 65%, LA approx. 0%; Retail Inventory Growth: Austin approx. 30%, LA approx. 3%.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [

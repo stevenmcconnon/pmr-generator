@@ -352,7 +352,7 @@
     "series": "Cost to Own",
     "label": "4Q21",
     "value": 2350,
-    "unit": "$ / month",
+    "unit": "$",
     "estimated": false,
     "exhibit": 1,
     "readers": 2
@@ -365,7 +365,7 @@
     "series": "Cost to Own",
     "label": "4Q25",
     "value": 3400,
-    "unit": "$ / month",
+    "unit": "$",
     "estimated": false,
     "exhibit": 1,
     "readers": 2
@@ -378,7 +378,7 @@
     "series": "Cost to Rent",
     "label": "4Q21",
     "value": 2150,
-    "unit": "$ / month",
+    "unit": "$",
     "estimated": false,
     "exhibit": 1,
     "readers": 2
@@ -391,7 +391,7 @@
     "series": "Cost to Rent",
     "label": "4Q25",
     "value": 2500,
-    "unit": "$ / month",
+    "unit": "$",
     "estimated": false,
     "exhibit": 1,
     "readers": 2
@@ -456,7 +456,7 @@
     "series": "Population Growth",
     "label": "Austin",
     "value": 65.0,
-    "unit": "% cumulative",
+    "unit": "%",
     "estimated": true,
     "exhibit": 1,
     "readers": 2
@@ -469,7 +469,7 @@
     "series": "Population Growth",
     "label": "LA",
     "value": 0.0,
-    "unit": "% cumulative",
+    "unit": "%",
     "estimated": true,
     "exhibit": 1,
     "readers": 2
@@ -482,7 +482,7 @@
     "series": "Retail Inventory Growth",
     "label": "Austin",
     "value": 30.0,
-    "unit": "% cumulative",
+    "unit": "%",
     "estimated": true,
     "exhibit": 1,
     "readers": 2
@@ -495,7 +495,7 @@
     "series": "Retail Inventory Growth",
     "label": "LA",
     "value": 3.0,
-    "unit": "% cumulative",
+    "unit": "%",
     "estimated": true,
     "exhibit": 1,
     "readers": 2

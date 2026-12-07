@@ -314,6 +314,15 @@ def chart_image(state: State, claim: Claim) -> tuple[bytes, str]:
     return blob, media_type
 
 
+def _drop_claims(draft: Draft, block) -> None:
+    """Remove the claims of a paragraph that is being replaced, keeping any that another block also prints
+    (a chart reading placed in the market prose is also a row of the market table)."""
+    kept = {cid for b in draft.blocks() if b is not block
+            for cell in [b.text] + [x for row in (b.rows or []) for x in row] for cid, _ in MARKER.findall(cell)}
+    gone = {cid for cid, _ in MARKER.findall(block.text)} - kept
+    draft.claims = [c for c in draft.claims if c.id not in gone]
+
+
 def _correct_chart(state: State, draft: Draft, action: dict, by: str) -> dict:
     claim = next((c for c in draft.claims if c.id == action.get("claim") and c.kind == "chart"), None)
     if claim is None or not isinstance(claim.value, (int, float)):
@@ -351,9 +360,8 @@ def _correct_chart(state: State, draft: Draft, action: dict, by: str) -> dict:
     dependent = {c.id for c in draft.claims if c.kind == "deck" and source in c.sources}
     for block in draft.blocks():
         if block.slot and block.slot.get("type") == "market" and dependent & {cid for cid, _ in MARKER.findall(block.text)}:
-            removed = {cid for cid, _ in MARKER.findall(block.text)}
-            draft.claims = [c for c in draft.claims if c.id not in removed]
-            block.text = "Market commentary was withheld after a chart correction. The reviewed readings are shown below."
+            _drop_claims(draft, block)
+            block.text = "Market commentary was withheld after a chart correction. The reviewed readings are listed in the table that follows."
             block.status, block.origin = "withheld", "template"
 
     issues, acks = [], state.get("acks", {}).copy()
@@ -398,8 +406,7 @@ def _review(state: State) -> Command:
         if block is None or not block.slot:
             # Paragraphs built from the flash are not editable here: correct the source file and run again.
             return refuse("only narrative paragraphs can be changed")
-        gone = {cid for cid, _ in MARKER.findall(block.text)}
-        draft.claims = [c for c in draft.claims if c.id not in gone]
+        _drop_claims(draft, block)
         if kind == "reject":
             block.text, block.status, block.origin = report.load_template()["text"]["narrative_rejected"], "rejected", "template"
         else:

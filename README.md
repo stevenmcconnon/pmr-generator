@@ -34,8 +34,9 @@ Client-specific report values and file selections are resolved at runtime.
 | one of the two | The narrative as well, written and checked by that provider's model. Charts are read by one model. Without the OpenAI key, passage search is keyword-only. |
 | both | Claude writes; charts are read by both models and only agreed values are used; the OpenAI model judges what Claude wrote; passage search adds embeddings. |
 
-The Market Update prints chart figures in a separate table. Code selects short series and the
-endpoints of longer series, and the commentary describes the outlook in words.
+The Market Update states chart figures inline, as the prior report does. Code chooses which readings
+are stated and prints their values; the model only places them. Every reading is also listed in a
+Market Exhibit Readings table.
 
 No docling is used, so nothing is downloaded on first run. A scanned manager report (no text layer) is
 reported and skipped.
