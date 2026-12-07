@@ -36,9 +36,9 @@ flash rebuilt from a public pension board packet.
 Two no-key runs in separate folders produce byte-identical PDFs and manifests. Figures, roles,
 compliance, and structure are deterministic. Model answers are cached by request, so a re-run
 repeats its wording. With an empty cache the wording can differ, and a chart value estimated from an
-axis can move by a tenth; that is why chart values need confirmation. In a pair of fresh two-provider
-runs, all 545 portfolio figures and all 38 market figures matched. A fresh two-provider run makes 28
-model calls, takes about 40 seconds, and costs under $0.50.
+axis can move by a tenth; that is why chart values need confirmation. A fresh clone with an
+empty cache, run with both providers, reproduced all 545 portfolio figures and all 38 market figures
+of the submitted report. That run made 28 model calls, took about a minute, and cost under $0.50.
 
 ## Human review
 
