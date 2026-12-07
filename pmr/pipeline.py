@@ -237,6 +237,11 @@ def _narrate(state: State) -> State:
     if deck:  # after the export above: replay evidence holds model readings only
         points = narrative.chart_data(run.slides, deck) + points
     issues, paragraphs = narrative.narrate(draft, run.facts, run.docs, run.slides, deck, run.prior, llm, run.template, points)
+    if failed := [c for c in llm.calls if "error" in c]:  # a key that cannot reach its model must not look like thin evidence
+        first = failed[0]
+        issues.append(Issue("warning", "model_calls_failed", f"{len(failed)} of {len(llm.calls)} model calls failed, so "
+                            f"narrative or chart readings may be missing. First failure ({first['provider']}, "
+                            f"{first['model']}, {first['purpose']}): {first['error']}"))
     files = sorted(f.rel for f in run.inp.inventory)
     hashes = {rel: hashlib.sha256(run.inp.path(rel).read_bytes()).hexdigest() for rel in files}
     if deck:

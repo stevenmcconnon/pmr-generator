@@ -2,99 +2,95 @@
 
 ## Deterministic code and model judgment
 
-An analyst should be able to reproduce the portfolio results from the source files. Python owns file
+The line is "would two careful analysts get the same answer?" If yes, it is code. Python owns file
 selection, contribution rankings, IC approval and reversal logic, reconciliation, compliance, and
-exhibits from structured data. It builds numerical statements from typed values that carry their
-source cells and any formula. For example, the $456.8M committed-or-approved figure comes from the
-flash commitment total plus two open IC approvals. Approvals already reflected in funded holdings
-are excluded from that addition.
+every exhibit built from structured data. Each figure is a typed value carrying its source cells and
+formula. For example, the $456.8M committed-or-approved figure is the flash commitment total plus two
+open IC approvals, excluding approvals already funded.
 
-Models summarize manager reports, commitment strategy documents, and the house-view deck. The
-writer cites numbered passages per sentence. Code checks numeric tokens and likely proper names
-against those passages. A model then judges whether the evidence supports each sentence. When both
-providers are configured, Claude writes and OpenAI judges. Unsupported wording is retried up to
-twice and can be withheld. This is a filter for unsupported prose, and the reviewer still owns the
-judgment. Without keys, the portfolio report still runs and identifies which narrative is unavailable.
+Models summarize manager reports, commitment strategy documents, and the house-view deck. The writer
+cites numbered passages per sentence. Code checks every number and likely proper name against those
+passages, then a model judges whether the passages support the sentence. With both keys, Claude
+writes and OpenAI judges, so the check is independent. Unsupported wording is retried twice, then
+withheld. Without keys, the portfolio report still runs and says which narrative is unavailable.
 
-Market chart readings are model estimates or transcriptions from images. With both readers
-configured, code requires corroboration before keeping a value. It selects every point in a short
-series or the endpoints in a longer series and prints them in a source-linked table. The market
-writer summarizes context in words. The table marks estimates and routes each exhibit's values
-to a reviewer for confirmation against the deck.
+Chart values exist only in pixels. Both models read each chart and code keeps a value only when they
+agree. Code selects every point of a short series or the endpoints of a longer one and prints them in
+a source-linked table; the market commentary is words only. Each exhibit waits for a named reviewer.
 
 ## Verification and repeatability
 
-The pipeline checks cash roll-forwards, fund-to-sleeve sums, sleeve-to-portfolio sums, cross-sheet
-market values, and whether diversification weights sum to 100%. A blank cash movement can represent
-zero if it still reconciles, as can a blank income, fee, or appreciation cell. Balances require
-explicit numbers. A separate
-pass re-reads direct workbook claims, checks numerical formatting, and compares PDF text within
-the rendered bounds of table figures and prose blocks. Cross-document comparisons flag disagreements
-between the flash and supporting documents for review.
+The pipeline checks cash roll-forwards, fund-to-sleeve and sleeve-to-portfolio sums, cross-sheet
+market values, and that diversification weights sum to 100%. A separate pass re-reads every workbook
+claim from its cell, parses each printed figure back, and reads the PDF text inside the rectangle
+where that figure was drawn. Cross-document checks flag disagreement between the flash and supporting
+documents; they never change a figure.
 
-Golden tests assert the 4Q25 rankings, dollar contributions, commitment activity, and compliance
-against worked answers. Tests cover five generated clients with separate expected answers, including
-shifted workbook layouts, a zero-NAV holding, and approvals that cross reporting periods.
-Other tests exercise missing evidence and an input that changes after review.
-The suite also reads its own output as next quarter's prior report. A separate real-data smoke test
-used a reconstructed flash with 32 funds from a public pension board packet.
+Regressions: golden tests pin the 4Q25 rankings, dollar contributions, commitment activity, and
+compliance to worked answers. Five generated clients with separately computed answer keys cover three
+sleeves, a breach, shifted layouts, a zero-NAV holding, and approvals across years. Other tests damage
+the inputs: a missing prior report, a renamed column, 200 extra files, an input changed after review.
+The suite also reads its own PDF back as next quarter's prior report. A smoke test ran a 32-fund
+flash rebuilt from a public pension board packet.
 
-Two no-key runs in separate output folders produce identical PDFs and manifests. The portfolio
-figures, roles, compliance, and structure are deterministic. The model cache reuses exact request
-results locally. An initial pair of fresh two-provider CPERS runs matched all 545 structured
-numeric claims but differed on which market figures appeared. The table now fixes the selection
-rule and removes numerical claims from model-written market commentary. A fresh image reading
-can still vary, especially where the value must be estimated from the chart axis. In a second
-pair of fresh two-provider CPERS runs, all 38 selected market figures and 545 portfolio figures
-matched in both value and order. The run exports chart readings with the source deck's SHA-256.
-Replay rebuilds those readings against the same deck without model calls for chart extraction.
-It requires fresh confirmation and does not freeze the narrative.
-
-A fresh two-provider CPERS run makes 28 model calls, takes about 40 seconds, and costs under $0.50.
-A run without keys takes a few seconds.
+Two no-key runs in separate folders produce byte-identical PDFs and manifests. Figures, roles,
+compliance, and structure are deterministic. Model answers are cached by request, so a re-run
+repeats its wording. With an empty cache the wording can differ, and a chart value estimated from an
+axis can move by a tenth; that is why chart values need confirmation. In a pair of fresh two-provider
+runs, all 545 portfolio figures and all 38 market figures matched. A fresh two-provider run makes 28
+model calls, takes about 40 seconds, and costs under $0.50.
 
 ## Human review
 
-The report stops at a LangGraph review checkpoint in SQLite. A reviewer can inspect claims and
-their locators, view the source chart, correct and reconfirm a reading, and edit or remove narrative.
-The audit history keeps the original chart value, replacement, reviewer, and reason. Portfolio figures are corrected
-in the source and regenerated. The reviewer supplies a name for each action, which is recorded
-with a timestamp. The optional assistant can look up evidence and propose wording for the reviewer.
+The run stops at a LangGraph checkpoint in SQLite, so review can resume later or from another
+process. On the review page a reviewer opens any figure to see its source, views a chart beside its
+reading, corrects a reading with a reason, and edits or removes narrative. Portfolio figures cannot
+be edited; the source is corrected and the report regenerated. Every action records a name and time.
 
-A failed reconciliation, missing required data, or changed source file blocks finalization. A
-missing manager report permits a draft with the gap disclosed. Chart readings and other flagged
-judgment calls require named confirmation. Approval rechecks the selected input hashes and verifies
-the candidate PDF before publishing it under the final filename.
+A blocker means a required figure cannot be trusted: a failed reconciliation, missing required data,
+a changed source file. A warning is safe to draft and is stated in the report, such as a missing
+manager report. Chart readings and other judgment calls need a named confirmation. Finalization
+re-hashes the inputs used and verifies the candidate PDF before publishing it.
 
 ## Running the next quarter
 
-Give the program the client code and quarter. Discovery uses workbook headers and document
-text, with filename fallbacks for some identifiers. The workbook supplies the client and
-benchmark. The prior report supplies policy and compliance limits. Tables are read by labels
-within the supported layout, so changing the number of funds or shifting rows within the tables
-does not require a code change. A renamed required field can block the report rather than silently
-fill in a value.
+Give it the client and quarter. Discovery classifies files by content: workbook headers, document
+text, and the client named inside. The workbook supplies the client and benchmark; the prior report
+supplies limits, policy range, and standing text. Tables are read by label, so a different fund
+count, a third sleeve, or shifted rows need no code change. A renamed required header blocks instead
+of printing a guess.
 
-`template.toml` controls section order, style, and standing copy. A new exhibit type or an
-unsupported compliance layout requires code. The format and scope were chosen around the supplied
-PMR. Where the prior report puts portfolio performance beside the house-view return series, this
-report keeps the two series distinct as directed by the spec.
+`template.toml` controls section order, style, and standing copy. A new exhibit type or a new
+compliance guideline requires code.
 
-## Architecture and limits
+## In brief
 
-The structured draft drives the PDF, manifest, and review page. The manifest records claim
-locators, formulas where applicable, recheck status, and output pages. Fund matching uses explicit
-normalization rules. For example, “Fund 3” matches “Fund III,” while a near-match stays unresolved.
-Conflicting manager reports and competing market decks are withheld and surfaced for review.
-Allocation histories must match both closing NAV and target, and conflicting histories are withheld.
-Meridian still appears as the largest detractor, with a notice that no manager commentary was
-available.
-
-Three inputs outside the sample's shape are handled with a named confirmation, not a failure. Guideline
-limits written as sentences are read where the prior report has no compliance table. A scanned manager
-report is transcribed by a model and used for wording only, because a transcribed figure is ungrounded.
-A deck exported to PDF has its pages rendered so charts drawn as vectors are read like images, and a
-native PowerPoint chart is read by code from its stored data. Scans are not read without a key. A limit
-stated as a formula is flagged and not applied, so that check blocks.
-A next improvement would be a deterministic extraction method for
-common chart layouts so re-created market figures are less dependent on model readings.
+- **Architecture.** A pipeline of typed stages. The draft is data, so the PDF, manifest, and review
+  page are three views of one object.
+- **Tool choices.** PyMuPDF, not docling: the PDFs have text layers, PyMuPDF gives the positions the
+  output check needs, and a cold run downloads nothing. LangGraph for the two places with real
+  control flow: the review pause and the bounded write-check-judge loop. ReportLab because it can
+  write byte-identical PDFs.
+- **Traceability.** `manifest.json` holds one entry per printed figure and model-written sentence:
+  file, cell, page or slide, formula, recheck status, and output page.
+- **Entity resolution.** Explicit rules in `entities.py`. "Fund 3" matches "Fund III"; a near-match
+  stays unresolved and is flagged. The trace is in the manifest.
+- **Missing evidence.** Meridian is the largest detractor and has no manager report. It appears with
+  its figures and a notice, and no invented commentary.
+- **Where the sample and the SPEC disagree, the SPEC won.** The sample's Market Update compares the
+  Portfolio's quarter with the deck's market return; §1.10 says not to mix the series, so this report
+  keeps them apart. The sample rounds fund dollars to thousands; this report prints exact dollars.
+- **Judgment calls.** Market figures sit in a table, not in the prose as the sample has them: a
+  fixed selection rule repeats, model-chosen figures did not. A blank cash movement counts as zero
+  only when the row still reconciles. Competing decks, manager reports, or allocation histories are
+  withheld and flagged, never chosen silently.
+- **Beyond the sample.** Four small readers handle inputs the sample does not contain, each ending in
+  a named confirmation: limits written as sentences, a scanned manager report (transcribed by a model,
+  wording only, since a transcribed figure is ungrounded), a deck exported to PDF, and native
+  PowerPoint charts. Chart readings can also be replayed against the identical deck.
+- **Deliberately left out.** An OCR library: the sample needs none, and docling's first-run download
+  is a risk on a live call. A model-proposed mapping for a renamed header: a blocker is safer. Word
+  output. A vector database: one document's passages fit in memory. Limits stated as a formula are
+  flagged, not applied.
+- **With more time.** Deterministic extraction for common chart layouts, and a visual diff of each
+  PDF against the prior quarter.

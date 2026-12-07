@@ -6,6 +6,7 @@
     python -m pmr CPERS 4Q25 --ack all --by "A. Reviewer"
     python -m pmr CPERS 4Q25 --finalize --by "A. Reviewer"
     python -m pmr                                 open the review page in a browser
+    python -m pmr --check                         confirm each API key can reach its configured model
 """
 
 from __future__ import annotations
@@ -44,6 +45,30 @@ def show(review: dict, out: Path) -> None:
     print(f"Run folder: {out}")
 
 
+def check() -> int:
+    """One small live call per configured model, so a key or model problem shows before a run, not inside one."""
+    import time
+    from .llm import KEYS, LLM
+    from .report import load_template
+    llm = LLM(Path(".pmr_cache"), load_template()["models"])
+    print(f"Python {sys.version.split()[0]} on {sys.platform}")
+    question = f"Reply that you are reachable. ({time.time()})"  # unique, so the answer cannot come from the cache
+    schema = {"type": "object", "properties": {"ok": {"type": "boolean"}}, "required": ["ok"], "additionalProperties": False}
+    bad = 0
+    for provider, key in KEYS.items():
+        if not llm.has(provider):
+            print(f"  {provider:10} {llm.models[provider]:28} {key} is not set: this provider will not be used")
+            continue
+        answers = [llm.ask("check", "Answer in JSON.", [question], schema, provider, effort="low")]
+        if provider == "openai":
+            answers.append(llm.embed([question]))
+        errors = [c["error"] for c in llm.calls if c["provider"] == provider and "error" in c]
+        bad += bool(errors)
+        print(f"  {provider:10} {llm.models[provider]:28} " + ("FAILED: " + errors[0] if errors else "reachable"))
+    print("With no key set, the report is produced without narrative or chart readings." if not llm.primary() else "")
+    return 1 if bad else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to a legacy code page
     load_env()
@@ -53,6 +78,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--inputs", type=Path, default=Path("inputs"), help="folder holding the input files (default: inputs)")
     p.add_argument("--out", type=Path, default=Path("runs"), help="folder for run output (default: runs)")
     p.add_argument("--chart-replay", type=Path, help="reuse a run's chart-evidence.json for the identical market deck")
+    p.add_argument("--check", action="store_true", help="confirm each API key can reach its configured model, then exit")
     p.add_argument("--preflight", action="store_true", help="only list the files found and how each would be used")
     p.add_argument("--status", action="store_true", help="show the review state of the existing run")
     p.add_argument("--ack", metavar="ISSUE", help="confirm one issue by id, or 'all' for every item awaiting confirmation")
@@ -63,6 +89,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.chart_replay and (not a.client or a.status or a.ack or a.finalize or a.preflight):
         p.error("--chart-replay requires a new command-line generation")
 
+    if a.check:
+        return check()
     if not a.client:
         from .review_app import serve
         return serve(a.inputs, a.out, a.port)

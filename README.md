@@ -15,6 +15,7 @@ The [engineering write-up](docs/WRITEUP.md) covers the design and verification.
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 
+.venv\Scripts\python.exe -m pmr --check      # optional: confirm each API key can reach its model
 .venv\Scripts\python.exe -m pmr CPERS 4Q25   # generate the draft and print review issues
 .venv\Scripts\python.exe -m pmr              # open the local review page
 ```
