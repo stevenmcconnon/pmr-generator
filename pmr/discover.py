@@ -6,6 +6,7 @@ The result includes an inventory saying what each file is and why it was used or
 
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -15,7 +16,7 @@ import pymupdf
 from pptx import Presentation
 
 from . import flash, ic_log, prior_report
-from .contracts import Issue, Quarter, norm
+from .contracts import Issue, Quarter, Source, norm
 
 
 @dataclass
@@ -80,7 +81,8 @@ def _classify(path: Path, rel: str) -> FileInfo:
             return FileInfo(rel, "flash_pdf", None, quarter, text=text)
     elif ext == ".pptx":
         text = "\n".join(sh.text_frame.text for s in Presentation(path).slides for sh in s.shapes if sh.has_text_frame)
-        return FileInfo(rel, "deck", None, Quarter.in_text(text) or _quarter_in_name(rel))
+        if re.search(r"\b(?:outlook|house view|market (?:update|review|commentary))\b", norm(text + " " + Path(rel).stem)):
+            return FileInfo(rel, "deck", None, Quarter.in_text(text) or _quarter_in_name(rel))
     return FileInfo(rel, "unknown", decision="ignored: not a recognised input")
 
 
@@ -224,7 +226,18 @@ def discover(root: Path, client: str, quarter: Quarter) -> Inputs:
         inp.issues.append(Issue("blocker", "ic_log_missing", "No Investment Committee log was found; commitments "
                                 "approved but not closed cannot be counted.", "Recent Investment Activity"))
     decks = pick("deck", lambda f: f.quarter == quarter, why_not)
-    inp.deck = decks[0].rel if decks else None
+    if decks:
+        hashes = {hashlib.sha256(inp.path(f.rel).read_bytes()).digest() for f in decks}
+        if len(hashes) == 1:
+            inp.deck = decks[0].rel
+            for f in decks[1:]:
+                f.decision = f"ignored: identical to {inp.deck}"
+        else:
+            for f in decks:
+                f.decision = "ignored: competing market outlooks for the same quarter"
+            inp.issues.append(Issue("warning", "deck_ambiguous", f"Multiple different market outlooks match {quarter.label}: "
+                                    + ", ".join(f.rel for f in decks) + ". Keep the intended outlook and generate again.",
+                                    "Market Update", needs_ack=True, sources=[Source(f.rel) for f in decks]))
     if not decks:
         inp.issues.append(Issue("warning", "deck_missing", f"No market outlook deck was found for {quarter.label}; "
                                 "the Market Update has no house-view content.", "Market Update"))

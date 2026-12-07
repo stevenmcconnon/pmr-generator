@@ -15,7 +15,7 @@
    "kind": "allocation",
    "client": null,
    "quarter": null,
-   "decision": "used as allocation"
+   "decision": "used as allocation: closing NAV and target match the flash"
   },
   {
    "file": "flash_3Q25.xlsx",

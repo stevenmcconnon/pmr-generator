@@ -355,7 +355,7 @@
     },
     {
      "kind": "p",
-     "text": "{{c563|According to the manager, three assets shaped the Fund's result during the Quarter.}} {{c564|One Financial Plaza, a Chicago office asset, was written down on lower submarket comparables and a near-term lease expiry.}} {{c565|Bayfront Apartments in San Diego was held roughly flat, as concessions offset rent growth.}} {{c566|Prairie Logistics in Kansas City contributed positively, partially offsetting the office drag.}}",
+     "text": "{{c601|According to the manager, three assets shaped the Fund's result during the Quarter.}} {{c602|One Financial Plaza, a Chicago office asset, was written down on lower submarket comparables and a near-term lease expiry.}} {{c603|Bayfront Apartments in San Diego was held roughly flat, as concessions offset rent growth.}} {{c604|Prairie Logistics in Kansas City contributed positively, partially offsetting the office drag.}}",
      "rows": null,
      "data": {},
      "origin": "ai",
@@ -428,7 +428,7 @@
     },
     {
      "kind": "p",
-     "text": "{{c567|According to the manager, three assets drove the Fund's result during the Quarter.}} {{c568|Gateway Logistics Center (Dallas) was marked up following the completion of lease-up to 97% occupancy at rents ahead of underwriting.}} {{c569|Harbor 40 Distribution (Savannah) appreciated modestly on a new 10-year lease to an investment-grade tenant, while Cedar Ridge Infill (Inland Empire) was held flat pending a planned expansion.}}",
+     "text": "{{c605|According to the manager, three assets drove the Fund's result during the Quarter.}} {{c606|Gateway Logistics Center (Dallas) was marked up following the completion of lease-up to 97% occupancy at rents ahead of underwriting.}} {{c607|Harbor 40 Distribution (Savannah) appreciated modestly on a new 10-year lease to an investment-grade tenant, while Cedar Ridge Infill (Inland Empire) was held flat pending a planned expansion.}}",
      "rows": null,
      "data": {},
      "origin": "ai",
@@ -489,7 +489,7 @@
     },
     {
      "kind": "p",
-     "text": "{{c570|The Fund's result for the Quarter was driven predominantly by appreciation as repositioning projects completed lease-up.}} {{c571|The manager reports that two assets drove the result.}} {{c572|Eastgate Industrial (Phoenix) reached stabilized occupancy and was marked up materially, while Northline Logistics (Nashville) appreciated on completion of a build-to-suit.}}",
+     "text": "{{c608|The Fund's result for the Quarter was driven predominantly by appreciation as repositioning projects completed lease-up.}} {{c609|The manager reports that two assets drove the result.}} {{c610|Eastgate Industrial (Phoenix) reached stabilized occupancy and was marked up materially, while Northline Logistics (Nashville) appreciated on completion of a build-to-suit.}}",
      "rows": null,
      "data": {},
      "origin": "ai",
@@ -563,7 +563,7 @@
     },
     {
      "kind": "p",
-     "text": "{{c573|The Fund is a closed-end value-add industrial fund targeting the acquisition and repositioning of infill logistics and outdoor-storage assets in high-growth Sun Belt and Mountain-West markets.}} {{c574|Its strategy focuses on lease-up, mark-to-market of below-market rents, and selective development completion.}} {{c575|The Fund is newly formed and in its initial deployment period, and no capital had been drawn as of Quarter-end.}}",
+     "text": "{{c611|The Fund is a closed-end value-add industrial fund targeting the acquisition and repositioning of infill logistics and outdoor-storage assets in high-growth Sun Belt and Mountain-West markets.}} {{c612|Its strategy focuses on lease-up, mark-to-market of below-market rents, and selective development completion.}} {{c613|The Fund is newly formed and in its initial deployment period, and no capital had been drawn as of Quarter-end.}}",
      "rows": null,
      "data": {},
      "origin": "ai",
@@ -586,7 +586,7 @@
     },
     {
      "kind": "p",
-     "text": "{{c576|The Fund is the fourth vintage in Ridgeline Capital's diversified value-add series and targets the acquisition and repositioning of multifamily and mixed-use assets in supply-constrained coastal and Mountain-West metros.}} {{c577|Its strategy emphasizes operational improvement, unit renovation, and mark-to-market of below-market rents, with selective ground-up completion.}} {{c578|The Fund is in its initial deployment period, and no capital had been drawn as of the end of the Quarter.}}",
+     "text": "{{c614|The Fund is the fourth vintage in Ridgeline Capital's diversified value-add series and targets the acquisition and repositioning of multifamily and mixed-use assets in supply-constrained coastal and Mountain-West metros.}} {{c615|Its strategy emphasizes operational improvement, unit renovation, and mark-to-market of below-market rents, with selective ground-up completion.}} {{c616|The Fund is in its initial deployment period, and no capital had been drawn as of the end of the Quarter.}}",
      "rows": null,
      "data": {},
      "origin": "ai",
@@ -623,11 +623,11 @@
    "key": "market",
    "title": "Market Update",
    "level": 1,
-   "page": false,
+   "page": true,
    "blocks": [
     {
      "kind": "p",
-     "text": "{{c579|Vectera Advisors' house view for the fourth quarter of 2025 holds that core real-estate values are stabilizing after the 2023–2024 repricing and that transaction activity is rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow.}} {{c580|In the deck's market series, U.S. private real estate fund net total returns were 1% for the latest quarter and 3.3% over one year, while the three-year return of -2.4% still carries the drawdown.}} {{c581|The NPI value-weighted cap rate held broadly stable, at approximately 4.7% in 24Q1 and approximately 4.6% in 25Q4, while the 10-year Treasury yield was approximately 4.2% at both points, and the deck notes that the spread has re-widened versus the 2024 trough.}} {{c582|The deck identifies a resurgence in rate volatility, which could re-widen bid-ask spreads and stall the transaction recovery, as a risk it is monitoring.}}\n\n{{c583|Industrial and logistics is the deck's top overweight, with vacancy well below its long-run average and new supply moderating after a record delivery wave, and NPI-Industrial returned 4.4% over one year and 10.2% annualized over five years.}} {{c584|Residential and industrial lead forecast NOI growth, at approximately 2.2% and approximately 1.7% respectively for 2025, with industrial at approximately 1.8% per year for 2028–30, while office and retail lag across the horizon.}} {{c585|For multifamily, the monthly cost to own was $3,400 against a monthly cost to rent of $2,500 in 4Q25, a gap the deck says supports durable rental demand, and record new deliveries are peaking and set to taper, although slower-than-expected supply absorption in select submarkets is a monitored risk.}} {{c586|Office remains underweight, with transaction cap rates at approximately 7.7% in 25Q4 compared with appraisal cap rates of approximately 5.6%, while retail is selective, favoring grocery-anchored and necessity-based formats.}}",
+     "text": "{{c617|The adviser's house view described core real-estate values as stabilizing and recovering following a significant repricing, with U.S. private real estate fund returns moving back into positive territory over the trailing year.}} {{c618|Cap rates largely stabilized as Treasury yields settled, while the spread over Treasuries re-widened, restoring the real-estate risk premium.}} {{c619|Transaction activity was described as rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow, although the deck noted that a resurgence in rate volatility could stall that recovery.}} {{c620|The adviser maintains leverage discipline, prefers moderate loan-to-value, and favors patient deployment into the recovery as pricing stabilizes.}}\n\n{{c621|Industrial and logistics is the adviser's top overweight, with tight fundamentals, vacancy well below its long-run average, new supply moderating after a record delivery wave, and rent growth normalizing.}} {{c622|Multifamily is favored, as a widening own-versus-rent affordability gap supports durable rental demand and record new deliveries are peaking and set to taper, although slower-than-expected supply absorption in select multifamily submarkets is a monitored risk.}} {{c623|Residential and industrial lead forecast income growth, while office and retail lag across the horizon.}} {{c624|Office remains underweight, with transaction cap rates repriced sharply higher and refinancing at higher rates most acute in that sector, while retail is approached selectively, with grocery-anchored and necessity-based formats favored.}}",
      "rows": null,
      "data": {},
      "origin": "ai",
@@ -637,6 +637,56 @@
      },
      "status": "ok",
      "id": "b40"
+    },
+    {
+     "kind": "table",
+     "text": "",
+     "rows": [
+      [
+       "Market exhibit",
+       "Selected readings"
+      ],
+      [
+       "U.S. Private Real Estate — Fund Total Return (net)",
+       "Fund Total Return (net), Latest Qtr: {{c563|1.0%}}; Fund Total Return (net), 1-Yr: {{c564|3.3%}}; Fund Total Return (net), 3-Yr: {{c565|-2.4%}}; Fund Total Return (net), 5-Yr: {{c566|3.3%}}"
+      ],
+      [
+       "NPI Cap Rate vs. 10-Year Treasury",
+       "NPI Val-Wtd Cap Rate, 24Q1: approx. {{c567|4.7%}}; NPI Val-Wtd Cap Rate, 25Q4: approx. {{c568|4.6%}}; 10-Yr Treasury Yield, 24Q1: approx. {{c569|4.2%}}; 10-Yr Treasury Yield, 25Q4: approx. {{c570|4.2%}}"
+      ],
+      [
+       "Forecast NOI Growth by Sector (% per year)",
+       "2025, Residential: approx. {{c571|2.2%}}; 2025, Industrial: approx. {{c572|1.7%}}; 2025, Office: approx. {{c573|0.6%}}; 2025, Retail: approx. {{c574|0.2%}}; 2026–27 (p.a.), Residential: approx. {{c575|1.4%}}; 2026–27 (p.a.), Industrial: approx. {{c576|1.3%}}; 2026–27 (p.a.), Office: approx. {{c577|0.4%}}; 2026–27 (p.a.), Retail: approx. {{c578|0.2%}}; 2028–30 (p.a.), Residential: approx. {{c579|1.3%}}; 2028–30 (p.a.), Industrial: approx. {{c580|1.8%}}; 2028–30 (p.a.), Office: approx. {{c581|0.4%}}; 2028–30 (p.a.), Retail: approx. {{c582|0.1%}}"
+      ],
+      [
+       "U.S. Industrial — Total Return (net, % annualized)",
+       "NPI-Industrial, 1-Yr: {{c583|4.4%}}; NPI-Industrial, 3-Yr: {{c584|1.6%}}; NPI-Industrial, 5-Yr: {{c585|10.2%}}; Industrial: Specialized, 1-Yr: {{c586|5.5%}}; Industrial: Specialized, 3-Yr: {{c587|4.0%}}; Industrial: Specialized, 5-Yr: {{c588|11.8%}}"
+      ],
+      [
+       "U.S. Residential — Monthly Cost to Own vs. Rent",
+       "Cost to Own, 4Q21: {{c589|$2,350 / month}}; Cost to Own, 4Q25: {{c590|$3,400 / month}}; Cost to Rent, 4Q21: {{c591|$2,150 / month}}; Cost to Rent, 4Q25: {{c592|$2,500 / month}}"
+      ],
+      [
+       "U.S. Office — Appraisal vs. Transaction Cap Rate",
+       "Appraisal Cap Rate, 22Q1: approx. {{c593|4.1%}}; Appraisal Cap Rate, 25Q4: approx. {{c594|5.6%}}; Transaction Cap Rate, 22Q1: approx. {{c595|4.7%}}; Transaction Cap Rate, 25Q4: approx. {{c596|7.7%}}"
+      ],
+      [
+       "Retail: Population vs. Inventory Growth, 2007–2025 (%)",
+       "Population Growth, Austin: approx. {{c597|65% cumulative}}; Population Growth, LA: approx. {{c598|0% cumulative}}; Retail Inventory Growth, Austin: approx. {{c599|30% cumulative}}; Retail Inventory Growth, LA: approx. {{c600|3% cumulative}}"
+      ]
+     ],
+     "data": {
+      "widths": [
+       0.32,
+       0.68
+      ],
+      "align": "ll",
+      "small": true
+     },
+     "origin": "chart",
+     "slot": null,
+     "status": "ok",
+     "id": "market-figures"
     },
     {
      "kind": "note",
@@ -918,7 +968,7 @@
    "blocks": [
     {
      "kind": "p",
-     "text": "The exhibits below are the Fourth Quarter 2025 quarterly flash from which every figure in this report is derived.",
+     "text": "The exhibits below reproduce the Fourth Quarter 2025 quarterly flash, the source for the portfolio's reported financial figures.",
      "rows": null,
      "data": {},
      "origin": "template",
@@ -5106,7 +5156,7 @@
    "formula": "cell value × 1,000,000 (the column header states $MM)",
    "verified": null,
    "display": "$372M",
-   "page": 8
+   "page": 9
   },
   {
    "id": "c133",
@@ -5127,7 +5177,7 @@
    "formula": "cell value × 1,000,000 (the column header states $MM)",
    "verified": null,
    "display": "$436M",
-   "page": 8
+   "page": 9
   },
   {
    "id": "c134",
@@ -5148,7 +5198,7 @@
    "formula": "cell value × 1,000,000 (the column header states $MM)",
    "verified": null,
    "display": "$480M",
-   "page": 8
+   "page": 9
   },
   {
    "id": "c135",
@@ -5169,7 +5219,7 @@
    "formula": "cell value × 1,000,000 (the column header states $MM)",
    "verified": null,
    "display": "$496M",
-   "page": 8
+   "page": 9
   },
   {
    "id": "c136",
@@ -5190,7 +5240,7 @@
    "formula": null,
    "verified": true,
    "display": "$436.1M",
-   "page": 8
+   "page": 9
   },
   {
    "id": "c137",
@@ -5211,7 +5261,7 @@
    "formula": null,
    "verified": true,
    "display": "$495.6M",
-   "page": 8
+   "page": 9
   },
   {
    "id": "c138",
@@ -5568,7 +5618,7 @@
    "formula": null,
    "verified": true,
    "display": "23.5%",
-   "page": 9
+   "page": 10
   },
   {
    "id": "c155",
@@ -5589,7 +5639,7 @@
    "formula": null,
    "verified": true,
    "display": "7.9%",
-   "page": 9
+   "page": 10
   },
   {
    "id": "c156",
@@ -5610,7 +5660,7 @@
    "formula": null,
    "verified": true,
    "display": "36.2%",
-   "page": 9
+   "page": 10
   },
   {
    "id": "c157",
@@ -5631,7 +5681,7 @@
    "formula": null,
    "verified": true,
    "display": "8.2%",
-   "page": 9
+   "page": 10
   },
   {
    "id": "c158",
@@ -5652,7 +5702,7 @@
    "formula": null,
    "verified": true,
    "display": "1.2%",
-   "page": 9
+   "page": 10
   },
   {
    "id": "c159",
@@ -5673,7 +5723,7 @@
    "formula": null,
    "verified": true,
    "display": "23.1%",
-   "page": 9
+   "page": 10
   },
   {
    "id": "c160",
@@ -5904,7 +5954,7 @@
    "formula": null,
    "verified": true,
    "display": "12.1%",
-   "page": 9
+   "page": 10
   },
   {
    "id": "c171",
@@ -5925,7 +5975,7 @@
    "formula": null,
    "verified": true,
    "display": "9.6%",
-   "page": 9
+   "page": 10
   },
   {
    "id": "c172",
@@ -5946,7 +5996,7 @@
    "formula": null,
    "verified": true,
    "display": "36.2%",
-   "page": 10
+   "page": 11
   },
   {
    "id": "c173",
@@ -5967,7 +6017,7 @@
    "formula": null,
    "verified": true,
    "display": "<=40% per sector",
-   "page": 10
+   "page": 11
   },
   {
    "id": "c174",
@@ -5988,7 +6038,7 @@
    "formula": null,
    "verified": true,
    "display": "9.6%",
-   "page": 10
+   "page": 11
   },
   {
    "id": "c175",
@@ -6009,7 +6059,7 @@
    "formula": null,
    "verified": true,
    "display": "<=35% Ex-US",
-   "page": 10
+   "page": 11
   },
   {
    "id": "c176",
@@ -6030,7 +6080,7 @@
    "formula": null,
    "verified": true,
    "display": "34.0%",
-   "page": 10
+   "page": 11
   },
   {
    "id": "c177",
@@ -6051,7 +6101,7 @@
    "formula": null,
    "verified": true,
    "display": "37.7%",
-   "page": 10
+   "page": 11
   },
   {
    "id": "c178",
@@ -6072,7 +6122,7 @@
    "formula": null,
    "verified": true,
    "display": "<=50% / 75%",
-   "page": 10
+   "page": 11
   },
   {
    "id": "c179",
@@ -6093,7 +6143,7 @@
    "formula": null,
    "verified": true,
    "display": "5.46%",
-   "page": 10
+   "page": 11
   },
   {
    "id": "c180",
@@ -6114,7 +6164,7 @@
    "formula": null,
    "verified": true,
    "display": "2.66%",
-   "page": 10
+   "page": 11
   },
   {
    "id": "c181",
@@ -6135,7 +6185,7 @@
    "formula": null,
    "verified": true,
    "display": "Exceed benchmark",
-   "page": 10
+   "page": 11
   },
   {
    "id": "c182",
@@ -6156,7 +6206,7 @@
    "formula": null,
    "verified": true,
    "display": "This Performance Measurement Report has been prepared by Vectera Advisors solely for Cascadia Public Employees' Retirement System and is intended for the exclusive and confidential use of CPERS and its authorized representatives. Performance results are presented net of investment management fees, incentive allocations and fund-level expenses unless otherwise indicated, and reflect the reinvestment of income. Returns for periods of one year or less are not annualized. Time-weighted returns (TWR) are calculated using a Modified Dietz methodology; since-inception internal rates of return (IRR) and equity multiples are money-weighted and reflect the timing and magnitude of capital flows. Market values are based on the most recent valuations reported by underlying fund managers and may reflect appraised rather than transaction values. Past performance is not indicative of future results. All figures in this report are synthetic and were created solely for an evaluation exercise.",
-   "page": 10
+   "page": 11
   },
   {
    "id": "c183",
@@ -6177,7 +6227,7 @@
    "formula": null,
    "verified": true,
    "display": "$4,955,864,422",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c184",
@@ -6198,7 +6248,7 @@
    "formula": null,
    "verified": true,
    "display": "$495,586,442",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c185",
@@ -6219,7 +6269,7 @@
    "formula": null,
    "verified": true,
    "display": "$436,116,069",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c186",
@@ -6240,7 +6290,7 @@
    "formula": null,
    "verified": true,
    "display": "$7,585,950",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c187",
@@ -6261,7 +6311,7 @@
    "formula": null,
    "verified": true,
    "display": "$51,884,423",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c188",
@@ -6282,7 +6332,7 @@
    "formula": null,
    "verified": true,
    "display": "1.52%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c189",
@@ -6303,7 +6353,7 @@
    "formula": null,
    "verified": true,
    "display": "1.28%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c190",
@@ -6324,7 +6374,7 @@
    "formula": null,
    "verified": true,
    "display": "6.75%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c191",
@@ -6345,7 +6395,7 @@
    "formula": null,
    "verified": true,
    "display": "5.46%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c192",
@@ -6366,7 +6416,7 @@
    "formula": null,
    "verified": true,
    "display": "0.54%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c193",
@@ -6387,7 +6437,7 @@
    "formula": null,
    "verified": true,
    "display": "-0.47%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c194",
@@ -6408,7 +6458,7 @@
    "formula": null,
    "verified": true,
    "display": "7.28%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c195",
@@ -6429,7 +6479,7 @@
    "formula": null,
    "verified": true,
    "display": "2010",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c196",
@@ -6450,7 +6500,7 @@
    "formula": null,
    "verified": true,
    "display": "$40,000,000",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c197",
@@ -6471,7 +6521,7 @@
    "formula": null,
    "verified": true,
    "display": "$67,672,939",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c198",
@@ -6492,7 +6542,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c199",
@@ -6513,7 +6563,7 @@
    "formula": null,
    "verified": true,
    "display": "$100,701,907",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c200",
@@ -6534,7 +6584,7 @@
    "formula": null,
    "verified": true,
    "display": "$54,424,849",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c201",
@@ -6555,7 +6605,7 @@
    "formula": null,
    "verified": true,
    "display": "12.48%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c202",
@@ -6576,7 +6626,7 @@
    "formula": null,
    "verified": true,
    "display": "2011",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c203",
@@ -6597,7 +6647,7 @@
    "formula": null,
    "verified": true,
    "display": "$40,000,000",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c204",
@@ -6618,7 +6668,7 @@
    "formula": null,
    "verified": true,
    "display": "$41,594,404",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c205",
@@ -6639,7 +6689,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c206",
@@ -6660,7 +6710,7 @@
    "formula": null,
    "verified": true,
    "display": "$48,163,654",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c207",
@@ -6681,7 +6731,7 @@
    "formula": null,
    "verified": true,
    "display": "$41,870,447",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c208",
@@ -6702,7 +6752,7 @@
    "formula": null,
    "verified": true,
    "display": "9.60%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c209",
@@ -6723,7 +6773,7 @@
    "formula": null,
    "verified": true,
    "display": "2013",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c210",
@@ -6744,7 +6794,7 @@
    "formula": null,
    "verified": true,
    "display": "$30,273,946",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c211",
@@ -6765,7 +6815,7 @@
    "formula": null,
    "verified": true,
    "display": "$41,960,593",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c212",
@@ -6786,7 +6836,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c213",
@@ -6807,7 +6857,7 @@
    "formula": null,
    "verified": true,
    "display": "$31,486,643",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c214",
@@ -6828,7 +6878,7 @@
    "formula": null,
    "verified": true,
    "display": "$48,575,998",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c215",
@@ -6849,7 +6899,7 @@
    "formula": null,
    "verified": true,
    "display": "11.14%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c216",
@@ -6870,7 +6920,7 @@
    "formula": null,
    "verified": true,
    "display": "2016",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c217",
@@ -6891,7 +6941,7 @@
    "formula": null,
    "verified": true,
    "display": "$15,910,000",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c218",
@@ -6912,7 +6962,7 @@
    "formula": null,
    "verified": true,
    "display": "$20,912,167",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c219",
@@ -6933,7 +6983,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c220",
@@ -6954,7 +7004,7 @@
    "formula": null,
    "verified": true,
    "display": "$8,885,455",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c221",
@@ -6975,7 +7025,7 @@
    "formula": null,
    "verified": true,
    "display": "$30,830,684",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c222",
@@ -6996,7 +7046,7 @@
    "formula": null,
    "verified": true,
    "display": "7.07%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c223",
@@ -7017,7 +7067,7 @@
    "formula": null,
    "verified": true,
    "display": "2016",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c224",
@@ -7038,7 +7088,7 @@
    "formula": null,
    "verified": true,
    "display": "$60,000,000",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c225",
@@ -7059,7 +7109,7 @@
    "formula": null,
    "verified": true,
    "display": "$69,338,036",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c226",
@@ -7080,7 +7130,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c227",
@@ -7101,7 +7151,7 @@
    "formula": null,
    "verified": true,
    "display": "$41,575,168",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c228",
@@ -7122,7 +7172,7 @@
    "formula": null,
    "verified": true,
    "display": "$50,199,121",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c229",
@@ -7143,7 +7193,7 @@
    "formula": null,
    "verified": true,
    "display": "11.51%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c230",
@@ -7164,7 +7214,7 @@
    "formula": null,
    "verified": true,
    "display": "2017",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c231",
@@ -7185,7 +7235,7 @@
    "formula": null,
    "verified": true,
    "display": "$45,630,580",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c232",
@@ -7206,7 +7256,7 @@
    "formula": null,
    "verified": true,
    "display": "$49,039,514",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c233",
@@ -7227,7 +7277,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c234",
@@ -7248,7 +7298,7 @@
    "formula": null,
    "verified": true,
    "display": "$19,198,960",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c235",
@@ -7269,7 +7319,7 @@
    "formula": null,
    "verified": true,
    "display": "$49,729,238",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c236",
@@ -7290,7 +7340,7 @@
    "formula": null,
    "verified": true,
    "display": "11.40%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c237",
@@ -7311,7 +7361,7 @@
    "formula": null,
    "verified": true,
    "display": "2020",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c238",
@@ -7332,7 +7382,7 @@
    "formula": null,
    "verified": true,
    "display": "$40,000,000",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c239",
@@ -7353,7 +7403,7 @@
    "formula": null,
    "verified": true,
    "display": "$41,100,937",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c240",
@@ -7374,7 +7424,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c241",
@@ -7395,7 +7445,7 @@
    "formula": null,
    "verified": true,
    "display": "$4,066,721",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c242",
@@ -7416,7 +7466,7 @@
    "formula": null,
    "verified": true,
    "display": "$51,915,756",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c243",
@@ -7437,7 +7487,7 @@
    "formula": null,
    "verified": true,
    "display": "11.90%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c244",
@@ -7458,7 +7508,7 @@
    "formula": null,
    "verified": true,
    "display": "2022",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c245",
@@ -7479,7 +7529,7 @@
    "formula": null,
    "verified": true,
    "display": "$40,000,000",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c246",
@@ -7500,7 +7550,7 @@
    "formula": null,
    "verified": true,
    "display": "$41,206,412",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c247",
@@ -7521,7 +7571,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c248",
@@ -7542,7 +7592,7 @@
    "formula": null,
    "verified": true,
    "display": "$4,082,339",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c249",
@@ -7563,7 +7613,7 @@
    "formula": null,
    "verified": true,
    "display": "$43,274,370",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c250",
@@ -7584,7 +7634,7 @@
    "formula": null,
    "verified": true,
    "display": "9.92%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c251",
@@ -7605,7 +7655,7 @@
    "formula": null,
    "verified": true,
    "display": "2011",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c252",
@@ -7626,7 +7676,7 @@
    "formula": null,
    "verified": true,
    "display": "$20,000,000",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c253",
@@ -7647,7 +7697,7 @@
    "formula": null,
    "verified": true,
    "display": "$20,524,591",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c254",
@@ -7668,7 +7718,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c255",
@@ -7689,7 +7739,7 @@
    "formula": null,
    "verified": true,
    "display": "$38,908,496",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c256",
@@ -7710,7 +7760,7 @@
    "formula": null,
    "verified": true,
    "display": "$112,620",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c257",
@@ -7731,7 +7781,7 @@
    "formula": null,
    "verified": true,
    "display": "0.03%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c258",
@@ -7752,7 +7802,7 @@
    "formula": null,
    "verified": true,
    "display": "2015",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c259",
@@ -7773,7 +7823,7 @@
    "formula": null,
    "verified": true,
    "display": "$20,000,000",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c260",
@@ -7794,7 +7844,7 @@
    "formula": null,
    "verified": true,
    "display": "$19,627,826",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c261",
@@ -7815,7 +7865,7 @@
    "formula": null,
    "verified": true,
    "display": "$2,700,807",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c262",
@@ -7836,7 +7886,7 @@
    "formula": null,
    "verified": true,
    "display": "$17,725,939",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c263",
@@ -7857,7 +7907,7 @@
    "formula": null,
    "verified": true,
    "display": "$11,103,969",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c264",
@@ -7878,7 +7928,7 @@
    "formula": null,
    "verified": true,
    "display": "2.55%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c265",
@@ -7899,7 +7949,7 @@
    "formula": null,
    "verified": true,
    "display": "2020",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c266",
@@ -7920,7 +7970,7 @@
    "formula": null,
    "verified": true,
    "display": "$20,000,000",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c267",
@@ -7941,7 +7991,7 @@
    "formula": null,
    "verified": true,
    "display": "$41,481,787",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c268",
@@ -7962,7 +8012,7 @@
    "formula": null,
    "verified": true,
    "display": "$2,147,890",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c269",
@@ -7983,7 +8033,7 @@
    "formula": null,
    "verified": true,
    "display": "$27,958,273",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c270",
@@ -8004,7 +8054,7 @@
    "formula": null,
    "verified": true,
    "display": "$30,237,150",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c271",
@@ -8025,7 +8075,7 @@
    "formula": null,
    "verified": true,
    "display": "6.93%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c272",
@@ -8046,7 +8096,7 @@
    "formula": null,
    "verified": true,
    "display": "2022",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c273",
@@ -8067,7 +8117,7 @@
    "formula": null,
    "verified": true,
    "display": "$20,000,000",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c274",
@@ -8088,7 +8138,7 @@
    "formula": null,
    "verified": true,
    "display": "$20,996,183",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c275",
@@ -8109,7 +8159,7 @@
    "formula": null,
    "verified": true,
    "display": "$2,737,253",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c276",
@@ -8130,7 +8180,7 @@
    "formula": null,
    "verified": true,
    "display": "$3,783,861",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c277",
@@ -8151,7 +8201,7 @@
    "formula": null,
    "verified": true,
    "display": "$23,841,867",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c278",
@@ -8172,7 +8222,7 @@
    "formula": null,
    "verified": true,
    "display": "5.47%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c279",
@@ -8193,7 +8243,7 @@
    "formula": null,
    "verified": true,
    "display": "$311,814,526",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c280",
@@ -8214,7 +8264,7 @@
    "formula": null,
    "verified": true,
    "display": "$372,825,003",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c281",
@@ -8235,7 +8285,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c282",
@@ -8256,7 +8306,7 @@
    "formula": null,
    "verified": true,
    "display": "$258,160,847",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c283",
@@ -8277,7 +8327,7 @@
    "formula": null,
    "verified": true,
    "display": "$370,820,464",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c284",
@@ -8298,7 +8348,7 @@
    "formula": null,
    "verified": true,
    "display": "85.03%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c285",
@@ -8319,7 +8369,7 @@
    "formula": null,
    "verified": true,
    "display": "$80,000,000",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c286",
@@ -8340,7 +8390,7 @@
    "formula": null,
    "verified": true,
    "display": "$102,630,387",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c287",
@@ -8361,7 +8411,7 @@
    "formula": null,
    "verified": true,
    "display": "$7,585,950",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c288",
@@ -8382,7 +8432,7 @@
    "formula": null,
    "verified": true,
    "display": "$88,376,569",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c289",
@@ -8403,7 +8453,7 @@
    "formula": null,
    "verified": true,
    "display": "$65,295,606",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c290",
@@ -8424,7 +8474,7 @@
    "formula": null,
    "verified": true,
    "display": "14.97%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c291",
@@ -8445,7 +8495,7 @@
    "formula": null,
    "verified": true,
    "display": "$391,814,526",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c292",
@@ -8466,7 +8516,7 @@
    "formula": null,
    "verified": true,
    "display": "$475,455,390",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c293",
@@ -8487,7 +8537,7 @@
    "formula": null,
    "verified": true,
    "display": "$7,585,950",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c294",
@@ -8508,7 +8558,7 @@
    "formula": null,
    "verified": true,
    "display": "$346,537,416",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c295",
@@ -8529,7 +8579,7 @@
    "formula": null,
    "verified": true,
    "display": "$436,116,069",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c296",
@@ -8550,7 +8600,7 @@
    "formula": null,
    "verified": true,
    "display": "100.00%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c297",
@@ -8571,7 +8621,7 @@
    "formula": null,
    "verified": true,
    "display": "$55,152,948",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c298",
@@ -8592,7 +8642,7 @@
    "formula": null,
    "verified": true,
    "display": "$540,923",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c299",
@@ -8613,7 +8663,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c300",
@@ -8634,7 +8684,7 @@
    "formula": null,
    "verified": true,
    "display": "534,035",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c301",
@@ -8655,7 +8705,7 @@
    "formula": null,
    "verified": true,
    "display": "163,257",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c302",
@@ -8676,7 +8726,7 @@
    "formula": null,
    "verified": true,
    "display": "(557,954)",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c303",
@@ -8697,7 +8747,7 @@
    "formula": null,
    "verified": true,
    "display": "$54,424,849",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c304",
@@ -8718,7 +8768,7 @@
    "formula": null,
    "verified": true,
    "display": "28.2%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c305",
@@ -8739,7 +8789,7 @@
    "formula": null,
    "verified": true,
    "display": "$44,534,756",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c306",
@@ -8760,7 +8810,7 @@
    "formula": null,
    "verified": true,
    "display": "$93,090",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c307",
@@ -8781,7 +8831,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c308",
@@ -8802,7 +8852,7 @@
    "formula": null,
    "verified": true,
    "display": "$3,223,810",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c309",
@@ -8823,7 +8873,7 @@
    "formula": null,
    "verified": true,
    "display": "412,492",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c310",
@@ -8844,7 +8894,7 @@
    "formula": null,
    "verified": true,
    "display": "93,090",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c311",
@@ -8865,7 +8915,7 @@
    "formula": null,
    "verified": true,
    "display": "147,009",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c312",
@@ -8886,7 +8936,7 @@
    "formula": null,
    "verified": true,
    "display": "$41,870,447",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c313",
@@ -8907,7 +8957,7 @@
    "formula": null,
    "verified": true,
    "display": "28.0%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c314",
@@ -8928,7 +8978,7 @@
    "formula": null,
    "verified": true,
    "display": "$48,428,074",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c315",
@@ -8949,7 +8999,7 @@
    "formula": null,
    "verified": true,
    "display": "$442,319",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c316",
@@ -8970,7 +9020,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c317",
@@ -8991,7 +9041,7 @@
    "formula": null,
    "verified": true,
    "display": "538,280",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c318",
@@ -9012,7 +9062,7 @@
    "formula": null,
    "verified": true,
    "display": "95,961",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c319",
@@ -9033,7 +9083,7 @@
    "formula": null,
    "verified": true,
    "display": "147,925",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c320",
@@ -9054,7 +9104,7 @@
    "formula": null,
    "verified": true,
    "display": "$48,575,998",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c321",
@@ -9075,7 +9125,7 @@
    "formula": null,
    "verified": true,
    "display": "22.2%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c322",
@@ -9096,7 +9146,7 @@
    "formula": null,
    "verified": true,
    "display": "$30,680,965",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c323",
@@ -9117,7 +9167,7 @@
    "formula": null,
    "verified": true,
    "display": "$170,363",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c324",
@@ -9138,7 +9188,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c325",
@@ -9159,7 +9209,7 @@
    "formula": null,
    "verified": true,
    "display": "108,458",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c326",
@@ -9180,7 +9230,7 @@
    "formula": null,
    "verified": true,
    "display": "66,232",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c327",
@@ -9201,7 +9251,7 @@
    "formula": null,
    "verified": true,
    "display": "277,855",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c328",
@@ -9222,7 +9272,7 @@
    "formula": null,
    "verified": true,
    "display": "$30,830,684",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c329",
@@ -9243,7 +9293,7 @@
    "formula": null,
    "verified": true,
    "display": "50.0%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c330",
@@ -9264,7 +9314,7 @@
    "formula": null,
    "verified": true,
    "display": "$50,124,792",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c331",
@@ -9285,7 +9335,7 @@
    "formula": null,
    "verified": true,
    "display": "$299,359",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c332",
@@ -9306,7 +9356,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c333",
@@ -9327,7 +9377,7 @@
    "formula": null,
    "verified": true,
    "display": "188,925",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c334",
@@ -9348,7 +9398,7 @@
    "formula": null,
    "verified": true,
    "display": "121,949",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c335",
@@ -9369,7 +9419,7 @@
    "formula": null,
    "verified": true,
    "display": "306,712",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c336",
@@ -9390,7 +9440,7 @@
    "formula": null,
    "verified": true,
    "display": "$50,199,121",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c337",
@@ -9411,7 +9461,7 @@
    "formula": null,
    "verified": true,
    "display": "49.3%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c338",
@@ -9432,7 +9482,7 @@
    "formula": null,
    "verified": true,
    "display": "$49,518,338",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c339",
@@ -9453,7 +9503,7 @@
    "formula": null,
    "verified": true,
    "display": "$602,493",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c340",
@@ -9474,7 +9524,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c341",
@@ -9495,7 +9545,7 @@
    "formula": null,
    "verified": true,
    "display": "701,291",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c342",
@@ -9516,7 +9566,7 @@
    "formula": null,
    "verified": true,
    "display": "76,247",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c343",
@@ -9537,7 +9587,7 @@
    "formula": null,
    "verified": true,
    "display": "188,349",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c344",
@@ -9558,7 +9608,7 @@
    "formula": null,
    "verified": true,
    "display": "$49,729,238",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c345",
@@ -9579,7 +9629,7 @@
    "formula": null,
    "verified": true,
    "display": "25.3%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c346",
@@ -9600,7 +9650,7 @@
    "formula": null,
    "verified": true,
    "display": "$50,893,041",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c347",
@@ -9621,7 +9671,7 @@
    "formula": null,
    "verified": true,
    "display": "$344,320",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c348",
@@ -9642,7 +9692,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c349",
@@ -9663,7 +9713,7 @@
    "formula": null,
    "verified": true,
    "display": "346,623",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c350",
@@ -9684,7 +9734,7 @@
    "formula": null,
    "verified": true,
    "display": "61,356",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c351",
@@ -9705,7 +9755,7 @@
    "formula": null,
    "verified": true,
    "display": "1,081,768",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c352",
@@ -9726,7 +9776,7 @@
    "formula": null,
    "verified": true,
    "display": "$51,915,756",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c353",
@@ -9747,7 +9797,7 @@
    "formula": null,
    "verified": true,
    "display": "31.2%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c354",
@@ -9768,7 +9818,7 @@
    "formula": null,
    "verified": true,
    "display": "$43,089,031",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c355",
@@ -9789,7 +9839,7 @@
    "formula": null,
    "verified": true,
    "display": "$64,634",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c356",
@@ -9810,7 +9860,7 @@
    "formula": null,
    "verified": true,
    "display": "$442,309",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c357",
@@ -9831,7 +9881,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c358",
@@ -9852,7 +9902,7 @@
    "formula": null,
    "verified": true,
    "display": "463,956",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c359",
@@ -9873,7 +9923,7 @@
    "formula": null,
    "verified": true,
    "display": "64,634",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c360",
@@ -9894,7 +9944,7 @@
    "formula": null,
    "verified": true,
    "display": "163,692",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c361",
@@ -9915,7 +9965,7 @@
    "formula": null,
    "verified": true,
    "display": "$43,274,370",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c362",
@@ -9936,7 +9986,7 @@
    "formula": null,
    "verified": true,
    "display": "44.5%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c363",
@@ -9957,7 +10007,7 @@
    "formula": null,
    "verified": true,
    "display": "$110,082",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c364",
@@ -9978,7 +10028,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c365",
@@ -9999,7 +10049,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c366",
@@ -10020,7 +10070,7 @@
    "formula": null,
    "verified": true,
    "display": "(5,770)",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c367",
@@ -10041,7 +10091,7 @@
    "formula": null,
    "verified": true,
    "display": "634",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c368",
@@ -10062,7 +10112,7 @@
    "formula": null,
    "verified": true,
    "display": "8,942",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c369",
@@ -10083,7 +10133,7 @@
    "formula": null,
    "verified": true,
    "display": "$112,620",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c370",
@@ -10104,7 +10154,7 @@
    "formula": null,
    "verified": true,
    "display": "0.0%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c371",
@@ -10125,7 +10175,7 @@
    "formula": null,
    "verified": true,
    "display": "$10,163,914",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c372",
@@ -10146,7 +10196,7 @@
    "formula": null,
    "verified": true,
    "display": "$96,234",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c373",
@@ -10167,7 +10217,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c374",
@@ -10188,7 +10238,7 @@
    "formula": null,
    "verified": true,
    "display": "125,530",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c375",
@@ -10209,7 +10259,7 @@
    "formula": null,
    "verified": true,
    "display": "32,150",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c376",
@@ -10230,7 +10280,7 @@
    "formula": null,
    "verified": true,
    "display": "942,909",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c377",
@@ -10251,7 +10301,7 @@
    "formula": null,
    "verified": true,
    "display": "$11,103,969",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c378",
@@ -10272,7 +10322,7 @@
    "formula": null,
    "verified": true,
    "display": "0.0%",
-   "page": 11
+   "page": 12
   },
   {
    "id": "c379",
@@ -10293,7 +10343,7 @@
    "formula": null,
    "verified": true,
    "display": "$30,706,443",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c380",
@@ -10314,7 +10364,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 13
   },
   {
    "id": "c381",
@@ -10335,7 +10385,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 13
   },
   {
    "id": "c382",
@@ -10356,7 +10406,7 @@
    "formula": null,
    "verified": true,
    "display": "(31,854)",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c383",
@@ -10377,7 +10427,7 @@
    "formula": null,
    "verified": true,
    "display": "(31,290)",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c384",
@@ -10398,7 +10448,7 @@
    "formula": null,
    "verified": true,
    "display": "(468,730)",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c385",
@@ -10419,7 +10469,7 @@
    "formula": null,
    "verified": true,
    "display": "$30,237,150",
-   "page": 11
+   "page": 13
   },
   {
    "id": "c386",
@@ -10440,7 +10490,7 @@
    "formula": null,
    "verified": true,
    "display": "42.2%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c387",
@@ -10461,7 +10511,7 @@
    "formula": null,
    "verified": true,
    "display": "$23,456,973",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c388",
@@ -10482,7 +10532,7 @@
    "formula": null,
    "verified": true,
    "display": "$348,746",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c389",
@@ -10503,7 +10553,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 13
   },
   {
    "id": "c390",
@@ -10524,7 +10574,7 @@
    "formula": null,
    "verified": true,
    "display": "(41,647)",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c391",
@@ -10545,7 +10595,7 @@
    "formula": null,
    "verified": true,
    "display": "306,936",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c392",
@@ -10566,7 +10616,7 @@
    "formula": null,
    "verified": true,
    "display": "1,082,224",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c393",
@@ -10587,7 +10637,7 @@
    "formula": null,
    "verified": true,
    "display": "$23,841,867",
-   "page": 11
+   "page": 13
   },
   {
    "id": "c394",
@@ -10608,7 +10658,7 @@
    "formula": null,
    "verified": true,
    "display": "49.7%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c395",
@@ -10629,7 +10679,7 @@
    "formula": null,
    "verified": true,
    "display": "$372,421,945",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c396",
@@ -10650,7 +10700,7 @@
    "formula": null,
    "verified": true,
    "display": "$157,723",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c397",
@@ -10671,7 +10721,7 @@
    "formula": null,
    "verified": true,
    "display": "$2,842,086",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c398",
@@ -10692,7 +10742,7 @@
    "formula": null,
    "verified": true,
    "display": "$3,223,810",
-   "page": 11
+   "page": 13
   },
   {
    "id": "c399",
@@ -10713,7 +10763,7 @@
    "formula": null,
    "verified": true,
    "display": "3,294,061",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c400",
@@ -10734,7 +10784,7 @@
    "formula": null,
    "verified": true,
    "display": "742,725",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c401",
@@ -10755,7 +10805,7 @@
    "formula": null,
    "verified": true,
    "display": "1,755,356",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c402",
@@ -10776,7 +10826,7 @@
    "formula": null,
    "verified": true,
    "display": "$370,820,464",
-   "page": 11
+   "page": 13
   },
   {
    "id": "c403",
@@ -10797,7 +10847,7 @@
    "formula": null,
    "verified": true,
    "display": "34.0%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c404",
@@ -10818,7 +10868,7 @@
    "formula": null,
    "verified": true,
    "display": "$64,437,412",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c405",
@@ -10839,7 +10889,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 13
   },
   {
    "id": "c406",
@@ -10860,7 +10910,7 @@
    "formula": null,
    "verified": true,
    "display": "$444,980",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c407",
@@ -10881,7 +10931,7 @@
    "formula": null,
    "verified": true,
    "display": "$0",
-   "page": 11
+   "page": 13
   },
   {
    "id": "c408",
@@ -10902,7 +10952,7 @@
    "formula": null,
    "verified": true,
    "display": "46,258",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c409",
@@ -10923,7 +10973,7 @@
    "formula": null,
    "verified": true,
    "display": "308,430",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c410",
@@ -10944,7 +10994,7 @@
    "formula": null,
    "verified": true,
    "display": "1,565,345",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c411",
@@ -10965,7 +11015,7 @@
    "formula": null,
    "verified": true,
    "display": "$65,295,606",
-   "page": 11
+   "page": 13
   },
   {
    "id": "c412",
@@ -10986,7 +11036,7 @@
    "formula": null,
    "verified": true,
    "display": "37.7%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c413",
@@ -11007,7 +11057,7 @@
    "formula": null,
    "verified": true,
    "display": "$436,859,357",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c414",
@@ -11028,7 +11078,7 @@
    "formula": null,
    "verified": true,
    "display": "$157,723",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c415",
@@ -11049,7 +11099,7 @@
    "formula": null,
    "verified": true,
    "display": "$3,287,067",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c416",
@@ -11070,7 +11120,7 @@
    "formula": null,
    "verified": true,
    "display": "$3,223,810",
-   "page": 11
+   "page": 13
   },
   {
    "id": "c417",
@@ -11091,7 +11141,7 @@
    "formula": null,
    "verified": true,
    "display": "3,340,319",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c418",
@@ -11112,7 +11162,7 @@
    "formula": null,
    "verified": true,
    "display": "1,051,156",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c419",
@@ -11133,7 +11183,7 @@
    "formula": null,
    "verified": true,
    "display": "3,320,702",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c420",
@@ -11154,7 +11204,7 @@
    "formula": null,
    "verified": true,
    "display": "$436,116,069",
-   "page": 11
+   "page": 13
   },
   {
    "id": "c421",
@@ -11175,7 +11225,7 @@
    "formula": null,
    "verified": true,
    "display": "34.5%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c422",
@@ -11196,7 +11246,7 @@
    "formula": null,
    "verified": true,
    "display": "0.97%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c423",
@@ -11217,7 +11267,7 @@
    "formula": null,
    "verified": true,
    "display": "-1.01%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c424",
@@ -11238,7 +11288,7 @@
    "formula": null,
    "verified": true,
    "display": "-0.04%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c425",
@@ -11259,7 +11309,7 @@
    "formula": null,
    "verified": true,
    "display": "-0.34%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c426",
@@ -11280,7 +11330,7 @@
    "formula": null,
    "verified": true,
    "display": "2.46%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c427",
@@ -11301,7 +11351,7 @@
    "formula": null,
    "verified": true,
    "display": "9.87%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c428",
@@ -11322,7 +11372,7 @@
    "formula": null,
    "verified": true,
    "display": "2.29x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c429",
@@ -11343,7 +11393,7 @@
    "formula": null,
    "verified": true,
    "display": "$54,424,849",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c430",
@@ -11364,7 +11414,7 @@
    "formula": null,
    "verified": true,
    "display": "0.99%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c431",
@@ -11385,7 +11435,7 @@
    "formula": null,
    "verified": true,
    "display": "0.35%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c432",
@@ -11406,7 +11456,7 @@
    "formula": null,
    "verified": true,
    "display": "1.34%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c433",
@@ -11427,7 +11477,7 @@
    "formula": null,
    "verified": true,
    "display": "1.12%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c434",
@@ -11448,7 +11498,7 @@
    "formula": null,
    "verified": true,
    "display": "3.94%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c435",
@@ -11469,7 +11519,7 @@
    "formula": null,
    "verified": true,
    "display": "7.00%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c436",
@@ -11490,7 +11540,7 @@
    "formula": null,
    "verified": true,
    "display": "2.16x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c437",
@@ -11511,7 +11561,7 @@
    "formula": null,
    "verified": true,
    "display": "$41,870,447",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c438",
@@ -11532,7 +11582,7 @@
    "formula": null,
    "verified": true,
    "display": "1.11%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c439",
@@ -11553,7 +11603,7 @@
    "formula": null,
    "verified": true,
    "display": "0.31%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c440",
@@ -11574,7 +11624,7 @@
    "formula": null,
    "verified": true,
    "display": "1.42%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c441",
@@ -11595,7 +11645,7 @@
    "formula": null,
    "verified": true,
    "display": "1.22%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c442",
@@ -11616,7 +11666,7 @@
    "formula": null,
    "verified": true,
    "display": "6.15%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c443",
@@ -11637,7 +11687,7 @@
    "formula": null,
    "verified": true,
    "display": "7.46%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c444",
@@ -11658,7 +11708,7 @@
    "formula": null,
    "verified": true,
    "display": "1.91x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c445",
@@ -11679,7 +11729,7 @@
    "formula": null,
    "verified": true,
    "display": "$48,575,998",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c446",
@@ -11700,7 +11750,7 @@
    "formula": null,
    "verified": true,
    "display": "0.35%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c447",
@@ -11721,7 +11771,7 @@
    "formula": null,
    "verified": true,
    "display": "0.91%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c448",
@@ -11742,7 +11792,7 @@
    "formula": null,
    "verified": true,
    "display": "1.26%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c449",
@@ -11763,7 +11813,7 @@
    "formula": null,
    "verified": true,
    "display": "1.04%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c450",
@@ -11784,7 +11834,7 @@
    "formula": null,
    "verified": true,
    "display": "3.86%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c451",
@@ -11805,7 +11855,7 @@
    "formula": null,
    "verified": true,
    "display": "8.99%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c452",
@@ -11826,7 +11876,7 @@
    "formula": null,
    "verified": true,
    "display": "1.90x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c453",
@@ -11847,7 +11897,7 @@
    "formula": null,
    "verified": true,
    "display": "$30,830,684",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c454",
@@ -11868,7 +11918,7 @@
    "formula": null,
    "verified": true,
    "display": "0.38%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c455",
@@ -11889,7 +11939,7 @@
    "formula": null,
    "verified": true,
    "display": "0.62%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c456",
@@ -11910,7 +11960,7 @@
    "formula": null,
    "verified": true,
    "display": "0.99%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c457",
@@ -11931,7 +11981,7 @@
    "formula": null,
    "verified": true,
    "display": "0.75%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c458",
@@ -11952,7 +12002,7 @@
    "formula": null,
    "verified": true,
    "display": "2.40%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c459",
@@ -11973,7 +12023,7 @@
    "formula": null,
    "verified": true,
    "display": "4.56%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c460",
@@ -11994,7 +12044,7 @@
    "formula": null,
    "verified": true,
    "display": "1.32x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c461",
@@ -12015,7 +12065,7 @@
    "formula": null,
    "verified": true,
    "display": "$50,199,121",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c462",
@@ -12036,7 +12086,7 @@
    "formula": null,
    "verified": true,
    "display": "1.43%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c463",
@@ -12057,7 +12107,7 @@
    "formula": null,
    "verified": true,
    "display": "0.38%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c464",
@@ -12078,7 +12128,7 @@
    "formula": null,
    "verified": true,
    "display": "1.82%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c465",
@@ -12099,7 +12149,7 @@
    "formula": null,
    "verified": true,
    "display": "1.66%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c466",
@@ -12120,7 +12170,7 @@
    "formula": null,
    "verified": true,
    "display": "6.61%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c467",
@@ -12141,7 +12191,7 @@
    "formula": null,
    "verified": true,
    "display": "6.63%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c468",
@@ -12162,7 +12212,7 @@
    "formula": null,
    "verified": true,
    "display": "1.41x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c469",
@@ -12183,7 +12233,7 @@
    "formula": null,
    "verified": true,
    "display": "$49,729,238",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c470",
@@ -12204,7 +12254,7 @@
    "formula": null,
    "verified": true,
    "display": "0.68%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c471",
@@ -12225,7 +12275,7 @@
    "formula": null,
    "verified": true,
    "display": "2.13%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c472",
@@ -12246,7 +12296,7 @@
    "formula": null,
    "verified": true,
    "display": "2.81%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c473",
@@ -12267,7 +12317,7 @@
    "formula": null,
    "verified": true,
    "display": "2.69%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c474",
@@ -12288,7 +12338,7 @@
    "formula": null,
    "verified": true,
    "display": "7.06%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c475",
@@ -12309,7 +12359,7 @@
    "formula": null,
    "verified": true,
    "display": "10.06%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c476",
@@ -12330,7 +12380,7 @@
    "formula": null,
    "verified": true,
    "display": "1.36x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c477",
@@ -12351,7 +12401,7 @@
    "formula": null,
    "verified": true,
    "display": "$51,915,756",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c478",
@@ -12372,7 +12422,7 @@
    "formula": null,
    "verified": true,
    "display": "1.08%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c479",
@@ -12393,7 +12443,7 @@
    "formula": null,
    "verified": true,
    "display": "0.38%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c480",
@@ -12414,7 +12464,7 @@
    "formula": null,
    "verified": true,
    "display": "1.46%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c481",
@@ -12435,7 +12485,7 @@
    "formula": null,
    "verified": true,
    "display": "1.31%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c482",
@@ -12456,7 +12506,7 @@
    "formula": null,
    "verified": true,
    "display": "5.92%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c483",
@@ -12477,7 +12527,7 @@
    "formula": null,
    "verified": true,
    "display": "4.77%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c484",
@@ -12498,7 +12548,7 @@
    "formula": null,
    "verified": true,
    "display": "1.15x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c485",
@@ -12519,7 +12569,7 @@
    "formula": null,
    "verified": true,
    "display": "$43,274,370",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c486",
@@ -12540,7 +12590,7 @@
    "formula": null,
    "verified": true,
    "display": "20.04%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c487",
@@ -12561,7 +12611,7 @@
    "formula": null,
    "verified": true,
    "display": "1.90x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c488",
@@ -12582,7 +12632,7 @@
    "formula": null,
    "verified": true,
    "display": "$112,620",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c489",
@@ -12603,7 +12653,7 @@
    "formula": null,
    "verified": true,
    "display": "1.24%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c490",
@@ -12624,7 +12674,7 @@
    "formula": null,
    "verified": true,
    "display": "9.30%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c491",
@@ -12645,7 +12695,7 @@
    "formula": null,
    "verified": true,
    "display": "10.53%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c492",
@@ -12666,7 +12716,7 @@
    "formula": null,
    "verified": true,
    "display": "10.22%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c493",
@@ -12687,7 +12737,7 @@
    "formula": null,
    "verified": true,
    "display": "15.70%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c494",
@@ -12708,7 +12758,7 @@
    "formula": null,
    "verified": true,
    "display": "9.87%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c495",
@@ -12729,7 +12779,7 @@
    "formula": null,
    "verified": true,
    "display": "1.47x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c496",
@@ -12750,7 +12800,7 @@
    "formula": null,
    "verified": true,
    "display": "$11,103,969",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c497",
@@ -12771,7 +12821,7 @@
    "formula": null,
    "verified": true,
    "display": "-0.10%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c498",
@@ -12792,7 +12842,7 @@
    "formula": null,
    "verified": true,
    "display": "-1.53%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c499",
@@ -12813,7 +12863,7 @@
    "formula": null,
    "verified": true,
    "display": "-1.63%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c500",
@@ -12834,7 +12884,7 @@
    "formula": null,
    "verified": true,
    "display": "-1.53%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c501",
@@ -12855,7 +12905,7 @@
    "formula": null,
    "verified": true,
    "display": "0.77%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c502",
@@ -12876,7 +12926,7 @@
    "formula": null,
    "verified": true,
    "display": "17.97%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c503",
@@ -12897,7 +12947,7 @@
    "formula": null,
    "verified": true,
    "display": "1.40x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c504",
@@ -12918,7 +12968,7 @@
    "formula": null,
    "verified": true,
    "display": "$30,237,150",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c505",
@@ -12939,7 +12989,7 @@
    "formula": null,
    "verified": true,
    "display": "-0.18%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c506",
@@ -12960,7 +13010,7 @@
    "formula": null,
    "verified": true,
    "display": "4.62%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c507",
@@ -12981,7 +13031,7 @@
    "formula": null,
    "verified": true,
    "display": "4.44%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c508",
@@ -13002,7 +13052,7 @@
    "formula": null,
    "verified": true,
    "display": "3.13%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c509",
@@ -13023,7 +13073,7 @@
    "formula": null,
    "verified": true,
    "display": "8.49%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c510",
@@ -13044,7 +13094,7 @@
    "formula": null,
    "verified": true,
    "display": "10.75%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c511",
@@ -13065,7 +13115,7 @@
    "formula": null,
    "verified": true,
    "display": "1.32x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c512",
@@ -13086,7 +13136,7 @@
    "formula": null,
    "verified": true,
    "display": "$23,841,867",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c513",
@@ -13107,7 +13157,7 @@
    "formula": null,
    "verified": true,
    "display": "0.88%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c514",
@@ -13128,7 +13178,7 @@
    "formula": null,
    "verified": true,
    "display": "0.47%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c515",
@@ -13149,7 +13199,7 @@
    "formula": null,
    "verified": true,
    "display": "1.36%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c516",
@@ -13170,7 +13220,7 @@
    "formula": null,
    "verified": true,
    "display": "1.16%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c517",
@@ -13191,7 +13241,7 @@
    "formula": null,
    "verified": true,
    "display": "6.21%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c518",
@@ -13212,7 +13262,7 @@
    "formula": null,
    "verified": true,
    "display": "12.76%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c519",
@@ -13233,7 +13283,7 @@
    "formula": null,
    "verified": true,
    "display": "1.58x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c520",
@@ -13254,7 +13304,7 @@
    "formula": null,
    "verified": true,
    "display": "$370,820,464",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c521",
@@ -13275,7 +13325,7 @@
    "formula": null,
    "verified": true,
    "display": "0.07%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c522",
@@ -13296,7 +13346,7 @@
    "formula": null,
    "verified": true,
    "display": "2.43%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c523",
@@ -13317,7 +13367,7 @@
    "formula": null,
    "verified": true,
    "display": "2.50%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c524",
@@ -13338,7 +13388,7 @@
    "formula": null,
    "verified": true,
    "display": "2.02%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c525",
@@ -13359,7 +13409,7 @@
    "formula": null,
    "verified": true,
    "display": "6.72%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c526",
@@ -13380,7 +13430,7 @@
    "formula": null,
    "verified": true,
    "display": "9.98%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c527",
@@ -13401,7 +13451,7 @@
    "formula": null,
    "verified": true,
    "display": "1.36x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c528",
@@ -13422,7 +13472,7 @@
    "formula": null,
    "verified": true,
    "display": "$65,295,606",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c529",
@@ -13443,7 +13493,7 @@
    "formula": null,
    "verified": true,
    "display": "0.76%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c530",
@@ -13464,7 +13514,7 @@
    "formula": null,
    "verified": true,
    "display": "0.76%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c531",
@@ -13485,7 +13535,7 @@
    "formula": null,
    "verified": true,
    "display": "1.52%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c532",
@@ -13506,7 +13556,7 @@
    "formula": null,
    "verified": true,
    "display": "1.28%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c533",
@@ -13527,7 +13577,7 @@
    "formula": null,
    "verified": true,
    "display": "5.46%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c534",
@@ -13548,7 +13598,7 @@
    "formula": null,
    "verified": true,
    "display": "9.33%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c535",
@@ -13569,7 +13619,7 @@
    "formula": null,
    "verified": true,
    "display": "1.45x",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c536",
@@ -13590,7 +13640,7 @@
    "formula": null,
    "verified": true,
    "display": "$436,116,069",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c537",
@@ -13611,7 +13661,7 @@
    "formula": null,
    "verified": true,
    "display": "0.70%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c538",
@@ -13632,7 +13682,7 @@
    "formula": null,
    "verified": true,
    "display": "2.66%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c539",
@@ -13653,7 +13703,7 @@
    "formula": null,
    "verified": true,
    "display": "23.46%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c540",
@@ -13674,7 +13724,7 @@
    "formula": null,
    "verified": true,
    "display": "7.87%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c541",
@@ -13695,7 +13745,7 @@
    "formula": null,
    "verified": true,
    "display": "36.20%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c542",
@@ -13716,7 +13766,7 @@
    "formula": null,
    "verified": true,
    "display": "8.19%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c543",
@@ -13737,7 +13787,7 @@
    "formula": null,
    "verified": true,
    "display": "1.21%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c544",
@@ -13758,7 +13808,7 @@
    "formula": null,
    "verified": true,
    "display": "23.07%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c545",
@@ -13779,7 +13829,7 @@
    "formula": null,
    "verified": true,
    "display": "10.22%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c546",
@@ -13800,7 +13850,7 @@
    "formula": null,
    "verified": true,
    "display": "13.08%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c547",
@@ -13821,7 +13871,7 @@
    "formula": null,
    "verified": true,
    "display": "7.13%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c548",
@@ -13842,7 +13892,7 @@
    "formula": null,
    "verified": true,
    "display": "2.80%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c549",
@@ -13863,7 +13913,7 @@
    "formula": null,
    "verified": true,
    "display": "17.22%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c550",
@@ -13884,7 +13934,7 @@
    "formula": null,
    "verified": true,
    "display": "8.28%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c551",
@@ -13905,7 +13955,7 @@
    "formula": null,
    "verified": true,
    "display": "7.98%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c552",
@@ -13926,7 +13976,7 @@
    "formula": null,
    "verified": true,
    "display": "17.64%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c553",
@@ -13947,7 +13997,7 @@
    "formula": null,
    "verified": true,
    "display": "3.58%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c554",
@@ -13968,7 +14018,7 @@
    "formula": null,
    "verified": true,
    "display": "12.07%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c555",
@@ -13989,7 +14039,7 @@
    "formula": null,
    "verified": true,
    "display": "2.66%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c556",
@@ -14010,7 +14060,7 @@
    "formula": null,
    "verified": true,
    "display": "-3.02%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c557",
@@ -14031,7 +14081,7 @@
    "formula": null,
    "verified": true,
    "display": "2.51%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c558",
@@ -14052,7 +14102,7 @@
    "formula": null,
    "verified": true,
    "display": "5.46%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c559",
@@ -14073,7 +14123,7 @@
    "formula": null,
    "verified": true,
    "display": "-0.47%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c560",
@@ -14094,7 +14144,7 @@
    "formula": null,
    "verified": true,
    "display": "5.58%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c561",
@@ -14115,7 +14165,7 @@
    "formula": null,
    "verified": true,
    "display": "9.6%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c562",
@@ -14136,10 +14186,808 @@
    "formula": null,
    "verified": true,
    "display": "90.4%",
-   "page": 12
+   "page": 13
   },
   {
    "id": "c563",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Private Real Estate — Fund Total Return (net): Fund Total Return (net), Latest Qtr",
+   "value": 1.0,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 4,
+     "note": "exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "1.0%",
+   "page": 8
+  },
+  {
+   "id": "c564",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Private Real Estate — Fund Total Return (net): Fund Total Return (net), 1-Yr",
+   "value": 3.3,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 4,
+     "note": "exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "3.3%",
+   "page": 8
+  },
+  {
+   "id": "c565",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Private Real Estate — Fund Total Return (net): Fund Total Return (net), 3-Yr",
+   "value": -2.4,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 4,
+     "note": "exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "-2.4%",
+   "page": 8
+  },
+  {
+   "id": "c566",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Private Real Estate — Fund Total Return (net): Fund Total Return (net), 5-Yr",
+   "value": 3.3,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 4,
+     "note": "exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "3.3%",
+   "page": 8
+  },
+  {
+   "id": "c567",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "NPI Cap Rate vs. 10-Year Treasury: NPI Val-Wtd Cap Rate, 24Q1",
+   "value": 4.7,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 5,
+     "note": "exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "4.7%",
+   "page": 8
+  },
+  {
+   "id": "c568",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "NPI Cap Rate vs. 10-Year Treasury: NPI Val-Wtd Cap Rate, 25Q4",
+   "value": 4.6,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 5,
+     "note": "exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "4.6%",
+   "page": 8
+  },
+  {
+   "id": "c569",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "NPI Cap Rate vs. 10-Year Treasury: 10-Yr Treasury Yield, 24Q1",
+   "value": 4.2,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 5,
+     "note": "exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "4.2%",
+   "page": 8
+  },
+  {
+   "id": "c570",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "NPI Cap Rate vs. 10-Year Treasury: 10-Yr Treasury Yield, 25Q4",
+   "value": 4.2,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 5,
+     "note": "exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "4.2%",
+   "page": 8
+  },
+  {
+   "id": "c571",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Forecast NOI Growth by Sector (% per year): 2025, Residential",
+   "value": 2.2,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "2.2%",
+   "page": 8
+  },
+  {
+   "id": "c572",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Forecast NOI Growth by Sector (% per year): 2025, Industrial",
+   "value": 1.7,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "1.7%",
+   "page": 8
+  },
+  {
+   "id": "c573",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Forecast NOI Growth by Sector (% per year): 2025, Office",
+   "value": 0.6,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "0.6%",
+   "page": 8
+  },
+  {
+   "id": "c574",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Forecast NOI Growth by Sector (% per year): 2025, Retail",
+   "value": 0.2,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "0.2%",
+   "page": 8
+  },
+  {
+   "id": "c575",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Forecast NOI Growth by Sector (% per year): 2026–27 (p.a.), Residential",
+   "value": 1.4,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "1.4%",
+   "page": 8
+  },
+  {
+   "id": "c576",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Forecast NOI Growth by Sector (% per year): 2026–27 (p.a.), Industrial",
+   "value": 1.3,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "1.3%",
+   "page": 8
+  },
+  {
+   "id": "c577",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Forecast NOI Growth by Sector (% per year): 2026–27 (p.a.), Office",
+   "value": 0.4,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "0.4%",
+   "page": 8
+  },
+  {
+   "id": "c578",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Forecast NOI Growth by Sector (% per year): 2026–27 (p.a.), Retail",
+   "value": 0.2,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "0.2%",
+   "page": 8
+  },
+  {
+   "id": "c579",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Forecast NOI Growth by Sector (% per year): 2028–30 (p.a.), Residential",
+   "value": 1.3,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "1.3%",
+   "page": 8
+  },
+  {
+   "id": "c580",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Forecast NOI Growth by Sector (% per year): 2028–30 (p.a.), Industrial",
+   "value": 1.8,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "1.8%",
+   "page": 8
+  },
+  {
+   "id": "c581",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Forecast NOI Growth by Sector (% per year): 2028–30 (p.a.), Office",
+   "value": 0.4,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "0.4%",
+   "page": 8
+  },
+  {
+   "id": "c582",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Forecast NOI Growth by Sector (% per year): 2028–30 (p.a.), Retail",
+   "value": 0.1,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "0.1%",
+   "page": 8
+  },
+  {
+   "id": "c583",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Industrial — Total Return (net, % annualized): NPI-Industrial, 1-Yr",
+   "value": 4.4,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 7,
+     "note": "exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "4.4%",
+   "page": 8
+  },
+  {
+   "id": "c584",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Industrial — Total Return (net, % annualized): NPI-Industrial, 3-Yr",
+   "value": 1.6,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 7,
+     "note": "exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "1.6%",
+   "page": 8
+  },
+  {
+   "id": "c585",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Industrial — Total Return (net, % annualized): NPI-Industrial, 5-Yr",
+   "value": 10.2,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 7,
+     "note": "exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "10.2%",
+   "page": 8
+  },
+  {
+   "id": "c586",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Industrial — Total Return (net, % annualized): Industrial: Specialized, 1-Yr",
+   "value": 5.5,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 7,
+     "note": "exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "5.5%",
+   "page": 8
+  },
+  {
+   "id": "c587",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Industrial — Total Return (net, % annualized): Industrial: Specialized, 3-Yr",
+   "value": 4.0,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 7,
+     "note": "exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "4.0%",
+   "page": 8
+  },
+  {
+   "id": "c588",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Industrial — Total Return (net, % annualized): Industrial: Specialized, 5-Yr",
+   "value": 11.8,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 7,
+     "note": "exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "11.8%",
+   "page": 8
+  },
+  {
+   "id": "c589",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Residential — Monthly Cost to Own vs. Rent: Cost to Own, 4Q21",
+   "value": 2350,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 8,
+     "note": "exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "$2,350 / month",
+   "page": 8
+  },
+  {
+   "id": "c590",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Residential — Monthly Cost to Own vs. Rent: Cost to Own, 4Q25",
+   "value": 3400,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 8,
+     "note": "exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "$3,400 / month",
+   "page": 8
+  },
+  {
+   "id": "c591",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Residential — Monthly Cost to Own vs. Rent: Cost to Rent, 4Q21",
+   "value": 2150,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 8,
+     "note": "exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "$2,150 / month",
+   "page": 8
+  },
+  {
+   "id": "c592",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Residential — Monthly Cost to Own vs. Rent: Cost to Rent, 4Q25",
+   "value": 2500,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 8,
+     "note": "exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "$2,500 / month",
+   "page": 8
+  },
+  {
+   "id": "c593",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Office — Appraisal vs. Transaction Cap Rate: Appraisal Cap Rate, 22Q1",
+   "value": 4.1,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 9,
+     "note": "exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "4.1%",
+   "page": 8
+  },
+  {
+   "id": "c594",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Office — Appraisal vs. Transaction Cap Rate: Appraisal Cap Rate, 25Q4",
+   "value": 5.6,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 9,
+     "note": "exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "5.6%",
+   "page": 8
+  },
+  {
+   "id": "c595",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Office — Appraisal vs. Transaction Cap Rate: Transaction Cap Rate, 22Q1",
+   "value": 4.7,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 9,
+     "note": "exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "4.7%",
+   "page": 8
+  },
+  {
+   "id": "c596",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "U.S. Office — Appraisal vs. Transaction Cap Rate: Transaction Cap Rate, 25Q4",
+   "value": 7.7,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 9,
+     "note": "exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "7.7%",
+   "page": 8
+  },
+  {
+   "id": "c597",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Retail: Population vs. Inventory Growth, 2007–2025 (%): Population Growth, Austin",
+   "value": 65.0,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 10,
+     "note": "exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "65% cumulative",
+   "page": 8
+  },
+  {
+   "id": "c598",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Retail: Population vs. Inventory Growth, 2007–2025 (%): Population Growth, LA",
+   "value": 0.0,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 10,
+     "note": "exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "0% cumulative",
+   "page": 8
+  },
+  {
+   "id": "c599",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Retail: Population vs. Inventory Growth, 2007–2025 (%): Retail Inventory Growth, Austin",
+   "value": 30.0,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 10,
+     "note": "exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "30% cumulative",
+   "page": 8
+  },
+  {
+   "id": "c600",
+   "section": "Market Update",
+   "kind": "chart",
+   "text": "Retail: Population vs. Inventory Growth, 2007–2025 (%): Retail Inventory Growth, LA",
+   "value": 3.0,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 10,
+     "note": "exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": null,
+   "display": "3% cumulative",
+   "page": 8
+  },
+  {
+   "id": "c601",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Three assets shaped the quarter. One Financial Plaza (Chicago office) was written down on lower submarket comparables and a near-term lease expiry. Bayfront Apartments (San Diego) was held roughly flat as concessions offset rent growth. Prairie Logistics (Kansas City) contributed positively, partially offsetting the office drag. Leverage was conservative at ~28% LTV.",
@@ -14160,7 +15008,7 @@
    "page": 5
   },
   {
-   "id": "c564",
+   "id": "c602",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Three assets shaped the quarter. One Financial Plaza (Chicago office) was written down on lower submarket comparables and a near-term lease expiry. Bayfront Apartments (San Diego) was held roughly flat as concessions offset rent growth. Prairie Logistics (Kansas City) contributed positively, partially offsetting the office drag. Leverage was conservative at ~28% LTV.",
@@ -14181,7 +15029,7 @@
    "page": 5
   },
   {
-   "id": "c565",
+   "id": "c603",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Three assets shaped the quarter. One Financial Plaza (Chicago office) was written down on lower submarket comparables and a near-term lease expiry. Bayfront Apartments (San Diego) was held roughly flat as concessions offset rent growth. Prairie Logistics (Kansas City) contributed positively, partially offsetting the office drag. Leverage was conservative at ~28% LTV.",
@@ -14202,7 +15050,7 @@
    "page": 5
   },
   {
-   "id": "c566",
+   "id": "c604",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Three assets shaped the quarter. One Financial Plaza (Chicago office) was written down on lower submarket comparables and a near-term lease expiry. Bayfront Apartments (San Diego) was held roughly flat as concessions offset rent growth. Prairie Logistics (Kansas City) contributed positively, partially offsetting the office drag. Leverage was conservative at ~28% LTV.",
@@ -14223,7 +15071,7 @@
    "page": 5
   },
   {
-   "id": "c567",
+   "id": "c605",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Three assets drove the quarter. Gateway Logistics Center (Dallas) was marked up following the completion of lease-up to 97% occupancy at rents ahead of underwriting. Harbor 40 Distribution (Savannah) appreciated modestly on a new 10-year lease to an investment-grade tenant. Cedar Ridge Infill (Inland Empire) was held flat pending a planned expansion. Leverage remained conservative at approximately 31% loan-to-value.",
@@ -14244,7 +15092,7 @@
    "page": 5
   },
   {
-   "id": "c568",
+   "id": "c606",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Three assets drove the quarter. Gateway Logistics Center (Dallas) was marked up following the completion of lease-up to 97% occupancy at rents ahead of underwriting. Harbor 40 Distribution (Savannah) appreciated modestly on a new 10-year lease to an investment-grade tenant. Cedar Ridge Infill (Inland Empire) was held flat pending a planned expansion. Leverage remained conservative at approximately 31% loan-to-value.",
@@ -14265,7 +15113,7 @@
    "page": 5
   },
   {
-   "id": "c569",
+   "id": "c607",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Three assets drove the quarter. Gateway Logistics Center (Dallas) was marked up following the completion of lease-up to 97% occupancy at rents ahead of underwriting. Harbor 40 Distribution (Savannah) appreciated modestly on a new 10-year lease to an investment-grade tenant. Cedar Ridge Infill (Inland Empire) was held flat pending a planned expansion. Leverage remained conservative at approximately 31% loan-to-value.",
@@ -14286,7 +15134,7 @@
    "page": 5
   },
   {
-   "id": "c570",
+   "id": "c608",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "manager_report",
    "text": "supported by: The Fund delivered a strong +10.2% net return for the quarter, driven predominantly by $0.94 million of appreciation as repositioning projects completed lease-up. The Fund's net asset value was approximately $11.1 million at quarter-end.",
@@ -14307,7 +15155,7 @@
    "page": 6
   },
   {
-   "id": "c571",
+   "id": "c609",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "manager_report",
    "text": "supported by: Two assets drove the result. Eastgate Industrial (Phoenix) reached stabilized occupancy and was marked up materially. Northline Logistics (Nashville) appreciated on completion of a build-to-suit. The Fund is unlevered at the fund level.",
@@ -14328,7 +15176,7 @@
    "page": 6
   },
   {
-   "id": "c572",
+   "id": "c610",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "manager_report",
    "text": "supported by: Two assets drove the result. Eastgate Industrial (Phoenix) reached stabilized occupancy and was marked up materially. Northline Logistics (Nashville) appreciated on completion of a build-to-suit. The Fund is unlevered at the fund level.",
@@ -14349,7 +15197,7 @@
    "page": 6
   },
   {
-   "id": "c573",
+   "id": "c611",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Northgate Real Estate • Closed-End Value-Add Industrial Fund • Newly Formed ¦ Northgate Logistics Partners is a value-add industrial fund targeting the acquisition and repositioning of infill logistics and outdoor-storage assets in high-growth Sun Belt and Mountain-West markets. The strategy focuses on lease-up, mark-to-market of below-market rents, and selective development completion.",
@@ -14370,7 +15218,7 @@
    "page": 7
   },
   {
-   "id": "c574",
+   "id": "c612",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Northgate Logistics Partners is a value-add industrial fund targeting the acquisition and repositioning of infill logistics and outdoor-storage assets in high-growth Sun Belt and Mountain-West markets. The strategy focuses on lease-up, mark-to-market of below-market rents, and selective development completion.",
@@ -14391,7 +15239,7 @@
    "page": 7
   },
   {
-   "id": "c575",
+   "id": "c613",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Northgate Real Estate • Closed-End Value-Add Industrial Fund • Newly Formed ¦ The Fund is in its initial deployment period. The near-term pipeline under evaluation includes Sunbelt Distribution Portfolio (Phoenix/Las Vegas), an infill last-mile package, and Front Range Outdoor Storage (Denver). No capital had been drawn as of quarter-end. ¦ The Fund holds a first close in the fourth quarter of 2025. No performance is reported for the period as the Fund is newly formed and unfunded.",
@@ -14412,7 +15260,7 @@
    "page": 7
   },
   {
-   "id": "c576",
+   "id": "c614",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Ridgeline Value Fund IV is the fourth vintage in Ridgeline Capital's diversified value-add series, targeting the acquisition and repositioning of multifamily and mixed-use assets in supply-constrained coastal and Mountain-West metros. The strategy emphasizes operational improvement, unit renovation, and mark-to-market of below-market rents, with selective ground-up completion.",
@@ -14433,7 +15281,7 @@
    "page": 7
   },
   {
-   "id": "c577",
+   "id": "c615",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Ridgeline Value Fund IV is the fourth vintage in Ridgeline Capital's diversified value-add series, targeting the acquisition and repositioning of multifamily and mixed-use assets in supply-constrained coastal and Mountain-West metros. The strategy emphasizes operational improvement, unit renovation, and mark-to-market of below-market rents, with selective ground-up completion.",
@@ -14454,7 +15302,7 @@
    "page": 7
   },
   {
-   "id": "c578",
+   "id": "c616",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: The Fund is in its initial deployment period. The near-term pipeline under evaluation includes a garden-apartment portfolio (Portland / Salt Lake City), a mixed-use repositioning in the Pacific Northwest, and a suburban multifamily package (Denver). No capital had been drawn as of quarter-end.",
@@ -14475,20 +15323,12 @@
    "page": 7
   },
   {
-   "id": "c579",
+   "id": "c617",
    "section": "Market Update",
    "kind": "deck",
-   "text": "supported by: Slide 1 “Market Outlook — Fourth Quarter 2025\nVectera Advisors — House View”: Market Outlook — Fourth Quarter 2025 ¦ Slide 1 “Market Outlook — Fourth Quarter 2025\nVectera Advisors — House View”: Vectera Advisors — House View ¦ Slide 2 “Key Themes”: Core real-estate values are stabilizing after the 2023–2024 repricing; U.S. private funds have turned positive over the past year (see exhibits). ¦ Slide 3 “Macro & Capital Markets”: Transaction activity is rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow.",
+   "text": "supported by: Slide 2 “Key Themes”: Core real-estate values are stabilizing after the 2023–2024 repricing; U.S. private funds have turned positive over the past year (see exhibits). ¦ Slide 3 “Macro & Capital Markets”: Global macro is stabilizing; core values are recovering following the significant 2023–2024 repricing. ¦ Slide 3 “Macro & Capital Markets”: U.S. private real estate fund returns have moved back into positive territory over the trailing year (exhibit).",
    "value": null,
    "sources": [
-    {
-     "file": "market_outlook_4Q25.pptx",
-     "sheet": null,
-     "cell": null,
-     "page": null,
-     "slide": 1,
-     "note": null
-    },
     {
      "file": "market_outlook_4Q25.pptx",
      "sheet": null,
@@ -14508,14 +15348,14 @@
    ],
    "formula": null,
    "verified": true,
-   "display": "Vectera Advisors' house view for the fourth quarter of 2025 holds that core real-estate values are stabilizing after the 2023–2024 repricing and that transaction activity is rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow.",
-   "page": 7
+   "display": "The adviser's house view described core real-estate values as stabilizing and recovering following a significant repricing, with U.S. private real estate fund returns moving back into positive territory over the trailing year.",
+   "page": 8
   },
   {
-   "id": "c580",
+   "id": "c618",
    "section": "Market Update",
-   "kind": "chart",
-   "text": "supported by: Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), Latest Qtr: 1% ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 1-Yr: 3.3% ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 3-Yr: -2.4% ¦ Slide 4 “Return Backdrop — U.S. Private Real Estate”: Trailing 3-year returns still carry the drawdown, but the latest quarter and one-year figures have turned positive.",
+   "kind": "deck",
+   "text": "supported by: Slide 3 “Macro & Capital Markets”: Cap rates have largely stabilized while the spread over Treasuries has widened, restoring the real-estate risk premium (exhibit). ¦ Slide 5 “Capital Markets — Cap Rates and Rates”: Cap rates have held broadly stable as Treasury yields settled; the spread has re-widened versus the 2024 trough.",
    "value": null,
    "sources": [
     {
@@ -14523,28 +15363,28 @@
      "sheet": null,
      "cell": null,
      "page": null,
-     "slide": 4,
-     "note": "exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by two models that agreed"
+     "slide": 3,
+     "note": null
     },
     {
      "file": "market_outlook_4Q25.pptx",
      "sheet": null,
      "cell": null,
      "page": null,
-     "slide": 4,
+     "slide": 5,
      "note": null
     }
    ],
    "formula": null,
    "verified": true,
-   "display": "In the deck's market series, U.S. private real estate fund net total returns were 1% for the latest quarter and 3.3% over one year, while the three-year return of -2.4% still carries the drawdown.",
-   "page": 7
+   "display": "Cap rates largely stabilized as Treasury yields settled, while the spread over Treasuries re-widened, restoring the real-estate risk premium.",
+   "page": 8
   },
   {
-   "id": "c581",
+   "id": "c619",
    "section": "Market Update",
-   "kind": "chart",
-   "text": "supported by: Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — NPI Val-Wtd Cap Rate, 24Q1: 4.7% (estimated from the axis) ¦ Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — NPI Val-Wtd Cap Rate, 25Q4: 4.6% (estimated from the axis) ¦ Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — 10-Yr Treasury Yield, 24Q1: 4.2% (estimated from the axis) ¦ Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — 10-Yr Treasury Yield, 25Q4: 4.2% (estimated from the axis) ¦ Slide 5 “Capital Markets — Cap Rates and Rates”: Cap rates have held broadly stable as Treasury yields settled; the spread has re-widened versus the 2024 trough. ¦ Slide 3 “Macro & Capital Markets”: Cap rates have largely stabilized while the spread over Treasuries has widened, restoring the real-estate risk premium (exhibit).",
+   "kind": "deck",
+   "text": "supported by: Slide 3 “Macro & Capital Markets”: Transaction activity is rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow. ¦ Slide 12 “Risks We Are Monitoring”: A resurgence in rate volatility could re-widen bid-ask spreads and stall the transaction recovery.",
    "value": null,
    "sources": [
     {
@@ -14552,15 +15392,36 @@
      "sheet": null,
      "cell": null,
      "page": null,
-     "slide": 5,
-     "note": "exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models that agreed"
+     "slide": 3,
+     "note": null
     },
     {
      "file": "market_outlook_4Q25.pptx",
      "sheet": null,
      "cell": null,
      "page": null,
-     "slide": 5,
+     "slide": 12,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Transaction activity was described as rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow, although the deck noted that a resurgence in rate volatility could stall that recovery.",
+   "page": 8
+  },
+  {
+   "id": "c620",
+   "section": "Market Update",
+   "kind": "deck",
+   "text": "supported by: Slide 2 “Key Themes”: Leverage discipline and patient deployment into the recovery. ¦ Slide 3 “Macro & Capital Markets”: We maintain leverage discipline and prefer moderate loan-to-value as financing normalizes. ¦ Slide 13 “Positioning Summary”: Maintain leverage discipline; prefer moderate loan-to-value. ¦ Slide 13 “Positioning Summary”: Deploy patiently into the recovery as pricing stabilizes.",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 2,
      "note": null
     },
     {
@@ -14570,49 +15431,28 @@
      "page": null,
      "slide": 3,
      "note": null
+    },
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 13,
+     "note": null
     }
    ],
    "formula": null,
    "verified": true,
-   "display": "The NPI value-weighted cap rate held broadly stable, at approximately 4.7% in 24Q1 and approximately 4.6% in 25Q4, while the 10-year Treasury yield was approximately 4.2% at both points, and the deck notes that the spread has re-widened versus the 2024 trough.",
-   "page": 7
+   "display": "The adviser maintains leverage discipline, prefers moderate loan-to-value, and favors patient deployment into the recovery as pricing stabilizes.",
+   "page": 8
   },
   {
-   "id": "c582",
+   "id": "c621",
    "section": "Market Update",
    "kind": "deck",
-   "text": "supported by: Slide 12 “Risks We Are Monitoring”: A resurgence in rate volatility could re-widen bid-ask spreads and stall the transaction recovery.",
+   "text": "supported by: Slide 7 “Industrial & Logistics — Overweight”: Our top overweight: fundamentals remain tight and rent growth is normalizing from double-digit peaks. ¦ Slide 7 “Industrial & Logistics — Overweight”: Vacancy sits well below its long-run average; new supply is moderating after a record delivery wave.",
    "value": null,
    "sources": [
-    {
-     "file": "market_outlook_4Q25.pptx",
-     "sheet": null,
-     "cell": null,
-     "page": null,
-     "slide": 12,
-     "note": null
-    }
-   ],
-   "formula": null,
-   "verified": true,
-   "display": "The deck identifies a resurgence in rate volatility, which could re-widen bid-ask spreads and stall the transaction recovery, as a risk it is monitoring.",
-   "page": 7
-  },
-  {
-   "id": "c583",
-   "section": "Market Update",
-   "kind": "chart",
-   "text": "supported by: Slide 2 “Key Themes”: We favor industrial / logistics and multifamily, remain underweight office, and are selective in retail. ¦ Slide 7 “Industrial & Logistics — Overweight”: Our top overweight: fundamentals remain tight and rent growth is normalizing from double-digit peaks. ¦ Slide 7 “Industrial & Logistics — Overweight”: Vacancy sits well below its long-run average; new supply is moderating after a record delivery wave. ¦ Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 1-Yr: 4.4% ¦ Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 5-Yr: 10.2%",
-   "value": null,
-   "sources": [
-    {
-     "file": "market_outlook_4Q25.pptx",
-     "sheet": null,
-     "cell": null,
-     "page": null,
-     "slide": 2,
-     "note": null
-    },
     {
      "file": "market_outlook_4Q25.pptx",
      "sheet": null,
@@ -14620,55 +15460,18 @@
      "page": null,
      "slide": 7,
      "note": null
-    },
-    {
-     "file": "market_outlook_4Q25.pptx",
-     "sheet": null,
-     "cell": null,
-     "page": null,
-     "slide": 7,
-     "note": "exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models that agreed"
     }
    ],
    "formula": null,
    "verified": true,
-   "display": "Industrial and logistics is the deck's top overweight, with vacancy well below its long-run average and new supply moderating after a record delivery wave, and NPI-Industrial returned 4.4% over one year and 10.2% annualized over five years.",
-   "page": 7
+   "display": "Industrial and logistics is the adviser's top overweight, with tight fundamentals, vacancy well below its long-run average, new supply moderating after a record delivery wave, and rent growth normalizing.",
+   "page": 8
   },
   {
-   "id": "c584",
+   "id": "c622",
    "section": "Market Update",
-   "kind": "chart",
-   "text": "supported by: Slide 6 “Sector Outlook — Forecast NOI Growth”: Residential and industrial lead forecast income growth; office and retail lag across the horizon. ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Residential: 2.2% (estimated from the axis) ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Industrial: 1.7% (estimated from the axis) ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2028–30 (p.a.), Industrial: 1.8% (estimated from the axis)",
-   "value": null,
-   "sources": [
-    {
-     "file": "market_outlook_4Q25.pptx",
-     "sheet": null,
-     "cell": null,
-     "page": null,
-     "slide": 6,
-     "note": null
-    },
-    {
-     "file": "market_outlook_4Q25.pptx",
-     "sheet": null,
-     "cell": null,
-     "page": null,
-     "slide": 6,
-     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models that agreed"
-    }
-   ],
-   "formula": null,
-   "verified": true,
-   "display": "Residential and industrial lead forecast NOI growth, at approximately 2.2% and approximately 1.7% respectively for 2025, with industrial at approximately 1.8% per year for 2028–30, while office and retail lag across the horizon.",
-   "page": 7
-  },
-  {
-   "id": "c585",
-   "section": "Market Update",
-   "kind": "chart",
-   "text": "supported by: Slide 8 “Residential / Multifamily — Favored”: A widening own-versus-rent affordability gap supports durable rental demand (exhibit). ¦ Slide 8 exhibit “U.S. Residential — Monthly Cost to Own vs. Rent” — Cost to Own, 4Q25: $3,400 / month ¦ Slide 8 exhibit “U.S. Residential — Monthly Cost to Own vs. Rent” — Cost to Rent, 4Q25: $2,500 / month ¦ Slide 8 “Residential / Multifamily — Favored”: Record new deliveries are peaking and set to taper, easing rent pressure. ¦ Slide 12 “Risks We Are Monitoring”: Slower-than-expected supply absorption in select multifamily submarkets.",
+   "kind": "deck",
+   "text": "supported by: Slide 8 “Residential / Multifamily — Favored”: A widening own-versus-rent affordability gap supports durable rental demand (exhibit). ¦ Slide 8 “Residential / Multifamily — Favored”: Record new deliveries are peaking and set to taper, easing rent pressure. ¦ Slide 12 “Risks We Are Monitoring”: Slower-than-expected supply absorption in select multifamily submarkets.",
    "value": null,
    "sources": [
     {
@@ -14684,8 +15487,50 @@
      "sheet": null,
      "cell": null,
      "page": null,
-     "slide": 8,
-     "note": "exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models that agreed"
+     "slide": 12,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Multifamily is favored, as a widening own-versus-rent affordability gap supports durable rental demand and record new deliveries are peaking and set to taper, although slower-than-expected supply absorption in select multifamily submarkets is a monitored risk.",
+   "page": 8
+  },
+  {
+   "id": "c623",
+   "section": "Market Update",
+   "kind": "deck",
+   "text": "supported by: Slide 6 “Sector Outlook — Forecast NOI Growth”: Residential and industrial lead forecast income growth; office and retail lag across the horizon.",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": null
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Residential and industrial lead forecast income growth, while office and retail lag across the horizon.",
+   "page": 8
+  },
+  {
+   "id": "c624",
+   "section": "Market Update",
+   "kind": "deck",
+   "text": "supported by: Slide 9 “Office — Underweight”: Transaction cap rates have repriced sharply higher — well above appraisal marks (exhibit). ¦ Slide 12 “Risks We Are Monitoring”: Refinancing of 2020–2021 vintage debt at higher rates remains a sector-wide overhang, most acute in office. ¦ Slide 13 “Positioning Summary”: Tilt toward industrial / logistics and multifamily; underweight office; be selective in retail. ¦ Slide 10 “Retail — Selective”: Grocery-anchored and necessity-based formats are favored for resilient cash flows.",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_4Q25.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 9,
+     "note": null
     },
     {
      "file": "market_outlook_4Q25.pptx",
@@ -14694,43 +15539,14 @@
      "page": null,
      "slide": 12,
      "note": null
-    }
-   ],
-   "formula": null,
-   "verified": true,
-   "display": "For multifamily, the monthly cost to own was $3,400 against a monthly cost to rent of $2,500 in 4Q25, a gap the deck says supports durable rental demand, and record new deliveries are peaking and set to taper, although slower-than-expected supply absorption in select submarkets is a monitored risk.",
-   "page": 7
-  },
-  {
-   "id": "c586",
-   "section": "Market Update",
-   "kind": "chart",
-   "text": "supported by: Slide 2 “Key Themes”: We favor industrial / logistics and multifamily, remain underweight office, and are selective in retail. ¦ Slide 9 “Office — Underweight”: Transaction cap rates have repriced sharply higher — well above appraisal marks (exhibit). ¦ Slide 9 exhibit “U.S. Office — Appraisal vs. Transaction Cap Rate” — Appraisal Cap Rate, 25Q4: 5.6% (estimated from the axis) ¦ Slide 9 exhibit “U.S. Office — Appraisal vs. Transaction Cap Rate” — Transaction Cap Rate, 25Q4: 7.7% (estimated from the axis) ¦ Slide 10 “Retail — Selective”: Grocery-anchored and necessity-based formats are favored for resilient cash flows.",
-   "value": null,
-   "sources": [
-    {
-     "file": "market_outlook_4Q25.pptx",
-     "sheet": null,
-     "cell": null,
-     "page": null,
-     "slide": 2,
-     "note": null
     },
     {
      "file": "market_outlook_4Q25.pptx",
      "sheet": null,
      "cell": null,
      "page": null,
-     "slide": 9,
+     "slide": 13,
      "note": null
-    },
-    {
-     "file": "market_outlook_4Q25.pptx",
-     "sheet": null,
-     "cell": null,
-     "page": null,
-     "slide": 9,
-     "note": "exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models that agreed"
     },
     {
      "file": "market_outlook_4Q25.pptx",
@@ -14743,8 +15559,8 @@
    ],
    "formula": null,
    "verified": true,
-   "display": "Office remains underweight, with transaction cap rates at approximately 7.7% in 25Q4 compared with appraisal cap rates of approximately 5.6%, while retail is selective, favoring grocery-anchored and necessity-based formats.",
-   "page": 7
+   "display": "Office remains underweight, with transaction cap rates repriced sharply higher and refinancing at higher rates most acute in that sector, while retail is approached selectively, with grocery-anchored and necessity-based formats favored.",
+   "page": 8
   }
  ],
  "missing": []

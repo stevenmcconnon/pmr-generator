@@ -2,23 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PMR review</title>
 <style>
   :root { --navy:#1B2A4A; --gold:#C8A24B; --rule:#C9D0DC; --stripe:#EEF1F6; --red:#B3261E; --amber:#B26A00; --green:#2E7D32; }
   * { box-sizing:border-box; }
-  body { margin:0; font:14px/1.5 Helvetica, Arial, sans-serif; color:#1c2330; background:#f6f7f9; }
-  header { background:var(--navy); color:#fff; padding:10px 18px; display:flex; gap:16px; align-items:center; }
-  header b { font-size:16px; } header span { color:#c9d0dc; }
-  main { display:grid; grid-template-columns:250px 1fr 370px; gap:14px; padding:14px; height:calc(100vh - 46px); }
+  body { margin:0; font:14px/1.5 system-ui,sans-serif; color:#1c2330; background:#f3f5f8;
+         display:flex; flex-direction:column; height:100dvh; }
+  header { background:#fff; color:var(--navy); border-bottom:1px solid var(--rule);
+           padding:12px 20px; display:flex; gap:16px; align-items:center; }
+  header b { font-size:16px; } header span { color:#58657a; } header a { color:var(--navy); } #pdf { margin-left:auto; }
+  .setup { display:grid; grid-template-columns:minmax(220px,1fr) minmax(140px,220px) 108px auto;
+           gap:8px 14px; align-items:end; padding:12px 20px; background:#fff; border-bottom:1px solid var(--rule); }
+  .setup label { min-width:0; font-size:12px; font-weight:650; }
+  .setup input, .setup button { margin:0; min-height:36px; }
+  .setup #busy { grid-column:1/-1; } #busy:empty { display:none; }
+  main { display:grid; grid-template-columns:220px minmax(0,1fr) minmax(270px,25%);
+         gap:14px; padding:14px; flex:1; min-height:0; }
+  @media(max-width:850px) {
+    body { height:auto; }
+    main { grid-template-columns:minmax(0,1fr); }
+    .setup { grid-template-columns:minmax(0,1fr) minmax(84px,auto); }
+    .setup label:first-child { grid-column:1/-1; }
+    .setup button { justify-self:start; }
+  }
   aside, section.doc { background:#fff; border:1px solid var(--rule); border-radius:6px; overflow:auto; padding:14px; }
   h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:#555; margin:14px 0 6px; } h2:first-child { margin-top:0; }
   input, textarea { width:100%; padding:7px 8px; border:1px solid var(--rule); border-radius:4px; font:inherit; margin-bottom:6px; }
   button { background:var(--navy); color:#fff; border:0; border-radius:4px; padding:7px 12px; font:inherit; cursor:pointer; }
   button.quiet { background:#fff; color:var(--navy); border:1px solid var(--rule); padding:3px 8px; font-size:12px; }
   button:disabled { background:#aab1bf; cursor:not-allowed; }
-  .nav a { display:flex; gap:8px; align-items:center; padding:4px 2px; color:inherit; text-decoration:none; font-size:13px; }
-  .dot { width:9px; height:9px; border-radius:50%; flex:none; background:var(--green); }
-  .dot.warning { background:var(--gold); } .dot.confirm { background:var(--amber); } .dot.blocker { background:var(--red); }
+  .nav a { display:block; padding:6px 8px; color:inherit; text-decoration:none; font-size:13px; border-radius:4px; overflow-wrap:anywhere; }
+  .nav a:hover, .nav a[aria-current] { background:var(--stripe); }
+  .section-state { display:block; font-size:11px; color:var(--green); }
+  .section-state.warning, .section-state.confirm { color:#885600; }
+  .section-state.blocker { color:var(--red); }
+  #files { margin:0 0 18px; border:1px solid var(--rule); padding:10px 12px; border-radius:6px; }
+  #files summary { cursor:pointer; font-weight:650; }
+  #files p { overflow-wrap:anywhere; }
+  .files-table { table-layout:fixed; overflow-wrap:anywhere; }
+  .files-table th:first-child { width:52%; }
   .doc h3 { color:var(--navy); border-bottom:1px solid #8A94A6; padding-bottom:4px; margin:26px 0 10px; font-size:18px; }
   .doc h3.l2 { font-size:14px; border:0; margin-top:16px; }
   .blk { position:relative; padding:5px 96px 5px 6px; border-radius:4px; margin:2px 0; }
@@ -27,12 +50,30 @@
   .blk.h2 { font-weight:bold; color:var(--navy); } .blk.note { font-size:12px; color:#555; } .blk.lead { font-weight:bold; }
   .badge { position:absolute; right:4px; top:6px; font-size:10.5px; padding:1px 7px; border-radius:9px; background:var(--stripe); color:#39445a; font-style:normal; }
   .badge.ai { background:#e7defa; color:#4a2a8a; } .badge.rev { background:#dff1e0; color:#1d5e22; } .badge.std { background:#f3ead2; color:#6b5210; }
+  @media(max-width:500px) {
+    .blk { padding-right:6px; }
+    .badge { position:static; display:table; margin-top:4px; }
+  }
   .tools { margin-top:4px; display:flex; gap:6px; }
   table { border-collapse:collapse; width:100%; font-size:12px; } th { background:var(--navy); color:#fff; text-align:left; padding:4px 6px; }
   td { padding:3px 6px; border-bottom:1px solid var(--rule); } tr:nth-child(even) td { background:var(--stripe); }
-  .fig { border-bottom:1px dotted var(--navy); cursor:pointer; } .fig:hover, .hl { background:#fff3c4 !important; }
-  #pop { position:fixed; display:none; max-width:420px; background:#fff; border:1px solid var(--navy); border-radius:6px; padding:10px 12px;
-         box-shadow:0 6px 20px rgba(0,0,0,.18); font-size:12.5px; z-index:9; } #pop code { display:block; color:#333; margin:2px 0; word-break:break-word; }
+  .fig { border-bottom:1px dotted var(--navy); cursor:pointer; } .fig:hover, .fig:focus-visible, .hl { background:#fff3c4 !important; }
+  #evidence { position:fixed; inset:0 0 0 auto; margin:0; width:min(430px,100vw); height:100dvh;
+              max-height:none; max-width:none; border:0; border-left:1px solid var(--rule); padding:22px; color:inherit; }
+  #evidence::backdrop { background:#1b2a4a32; }
+  #evidence.chart-review { width:min(960px,100vw); }
+  .chart-layout { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(220px,1fr); gap:18px; align-items:start; }
+  .chart-preview { margin:14px 0 0; min-width:0; }
+  .chart-preview img { display:block; width:100%; border:1px solid var(--rule); border-radius:6px; }
+  .chart-preview figcaption { margin-top:6px; }
+  .correction { margin-top:14px; border-top:1px solid var(--rule); padding-top:14px; }
+  .correction label { display:block; font-size:12px; font-weight:650; }
+  @media(max-width:660px) { .chart-layout { grid-template-columns:minmax(0,1fr); } }
+  .drawer-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  #evidence h2 { margin:0; } #evidence h3 { margin-bottom:10px; overflow-wrap:anywhere; }
+  #evidence dt { font-size:12px; font-weight:650; color:#58657a; margin-top:14px; }
+  #evidence dd { margin:3px 0 0; overflow-wrap:anywhere; }
+  #evidence ul { padding-left:18px; margin:4px 0; }
   .iss { border-left:4px solid var(--gold); background:#fbfbfc; padding:7px 9px; margin:6px 0; font-size:12.5px; border-radius:0 4px 4px 0; }
   .iss.blocker { border-color:var(--red); } .iss.confirm { border-color:var(--amber); } .iss.done { border-color:var(--green); color:#555; }
   .iss small { color:#666; display:block; }
@@ -44,18 +85,24 @@
 </style>
 </head>
 <body>
-<header><b>Performance Measurement Report</b><span id="title">Review</span><span style="flex:1"></span><a id="pdf" target="_blank" style="color:#fff"></a></header>
+<header><b>PMR workspace</b><span id="title">Generate a report</span>
+  <a id="pdf" target="_blank" rel="noopener" hidden>Open PDF</a><a id="chart-download" hidden>Download chart evidence</a></header>
+<form class="setup" id="setup">
+  <label>Input folder<input id="input-folder" spellcheck="false" placeholder="Path to a local folder"></label>
+  <label>Client<input id="client" required placeholder="e.g. CPERS"></label>
+  <label>Quarter<input id="quarter" required placeholder="e.g. 4Q25"></label>
+  <button id="go" type="submit">Generate draft</button>
+  <div id="busy" class="muted" role="status"></div>
+</form>
 <main>
   <aside>
-    <h2>Generate</h2>
-    <input id="client" placeholder="Client, e.g. CPERS">
-    <input id="quarter" placeholder="Quarter, e.g. 4Q25">
-    <button id="go">Generate draft</button>
-    <div id="busy" class="muted"></div>
     <h2>Runs</h2><div id="runs" class="nav"></div>
     <h2>Sections</h2><div id="nav" class="nav"></div>
   </aside>
-  <section class="doc" id="doc"><p class="muted">Enter a client and a quarter to generate a draft, or open an earlier run.</p></section>
+  <section class="doc" id="reader">
+    <details id="files" hidden><summary id="file-summary">Input files</summary><div id="file-list"></div></details>
+    <div id="doc"><p class="muted">Enter a client and a quarter to generate a draft, or open an earlier run.</p></div>
+  </section>
   <aside>
     <h2>Review</h2>
     <input id="by" placeholder="Your name (recorded with every action)">
@@ -70,7 +117,10 @@
     </div>
   </aside>
 </main>
-<div id="pop"></div>
+<dialog id="evidence" aria-labelledby="evidence-title">
+  <div class="drawer-top"><h2 id="evidence-title">Source evidence</h2><form method="dialog"><button class="quiet">Close</button></form></div>
+  <div id="claim-detail"></div>
+</dialog>
 <script>
 const $ = id => document.getElementById(id);
 let run = null, data = null, history = [];
@@ -81,26 +131,40 @@ const api = async (path, body) => {
   return j;
 };
 const text = s => { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; };
+const attr = s => text(s).replace(/"/g, "&quot;");
 
 async function listRuns() {
   const names = await api("/api/runs");
-  $("runs").innerHTML = names.map(n => `<a href="#" data-run="${text(n)}">${text(n)}</a>`).join("") || '<span class="muted">None yet.</span>';
+  $("runs").innerHTML = names.map(n => `<a href="?run=${encodeURIComponent(n)}" data-run="${attr(n)}" ${n === run ? 'aria-current="true"' : ''}>${text(n)}</a>`).join("") || '<span class="muted">None yet.</span>';
 }
 
 function draw(v) {
   data = v; run = v.run;
   const r = v.review;
+  window.history.replaceState(null, "", "?run=" + encodeURIComponent(run));
+  $("runs").querySelectorAll("[data-run]").forEach(a => {
+    if (a.dataset.run === run) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  });
   $("title").textContent = `${r.client} ${r.quarter} · ${r.status.toUpperCase()}`;
-  $("pdf").textContent = r.pdf ? "Open PDF" : ""; $("pdf").href = `/pdf?run=${encodeURIComponent(run)}&t=${Date.now()}`;
-  $("nav").innerHTML = v.sections.map((s, i) => `<a href="#s${i}"><span class="dot ${s.status}"></span>${text(s.title)}</a>`).join("");
-  $("doc").innerHTML = v.sections.map((s, i) => `<h3 id="s${i}" class="l${s.level}" data-title="${text(s.title)}">${text(s.title)}</h3>` + s.blocks.map(b => {
+  $("pdf").hidden = !r.pdf; $("pdf").href = `/pdf?run=${encodeURIComponent(run)}&t=${Date.now()}`;
+  $("chart-download").hidden = !v.has_chart_evidence;
+  $("chart-download").href = `/chart-evidence?run=${encodeURIComponent(run)}`;
+  const used = v.files.filter(f => f.decision.startsWith("used")).length;
+  $("files").hidden = false;
+  $("file-summary").textContent = `Input files · ${used} used · ${v.files.length - used} skipped`;
+  $("file-list").innerHTML = `<p><strong>Folder for this run</strong><br>${text(v.input_folder)}</p>
+    <table class="files-table"><thead><tr><th scope="col">File</th><th scope="col">Selection</th></tr></thead><tbody>
+    ${v.files.map(f => `<tr><td>${text(f.file)}</td><td>${text(f.decision)}</td></tr>`).join("")}</tbody></table>`;
+  $("nav").innerHTML = v.sections.map((s, i) => `<a href="#s${i}" data-section="${i}">${text(s.title)}
+    <span class="section-state ${s.status}">${text(s.label)}</span></a>`).join("");
+  $("doc").innerHTML = v.sections.map((s, i) => `<h3 id="s${i}" class="l${s.level}" data-title="${attr(s.title)}">${text(s.title)}</h3>` + s.blocks.map(b => {
     const cls = b.origin.startsWith("AI") ? "ai" : b.origin === "Reviewer" ? "rev" : b.origin === "Standing text" ? "std" : "";
     const body = b.kind === "table" ? "<table>" + b.rows.map((row, n) => "<tr>" + row.map(c => n ? `<td>${c}</td>` : `<th>${c}</th>`).join("") + "</tr>").join("") + "</table>"
       : b.kind === "chart" ? `<span class="muted">Chart: ${text(b.chart || "")} (see the PDF; plotted values are in the manifest)</span>` : b.html;
     const tools = b.editable && r.status === "draft" ? `<div class="tools"><button class="quiet" data-edit="${b.id}">Edit</button><button class="quiet" data-reject="${b.id}">Remove</button></div>` : "";
     return `<div class="blk ${b.kind} ${b.status !== "ok" ? "off" : ""}" id="blk-${b.id}">${body}<span class="badge ${cls}">${b.origin}</span>${tools}</div>`;
   }).join("")).join("") || `<p>The run could not produce a draft. The blockers on the right say what is missing.</p>`;
-  const open = r.issues.filter(i => i.level === "blocker" || (i.needs_ack && !i.ack));
   $("gate").textContent = r.status === "final" ? "Finalized." : r.status === "failed" ? "The run failed; fix the inputs and generate again."
     : r.can_finalize ? "No blockers and nothing awaiting confirmation. The report can be finalized."
     : `Locked: ${r.blockers} blocker(s) and ${r.awaiting_confirmation} item(s) awaiting confirmation.`;
@@ -123,16 +187,101 @@ function reveal(kind, id) {
   el.scrollIntoView({behavior: "smooth", block: "center"}); el.classList.add("hl"); setTimeout(() => el.classList.remove("hl"), 3000);
 }
 
+function inspect(id) {
+  const c = data?.claims[id];
+  if (!c) return;
+  const kind = {flash:"Flash workbook", computed:"Calculated", ic_log:"Committee log", prior_report:"Prior report",
+    chart:"Chart reading", deck:"Market outlook", manager_report:"Manager report", reviewer:"Reviewer edit"};
+  const checked = c.verified === true ? "Verified" : c.verified === false ? "Source check failed" : "No separate verification recorded";
+  const isChart = c.kind === "chart";
+  const image = `/chart-image?run=${encodeURIComponent(run)}&claim=${encodeURIComponent(id)}`;
+  const details = `<h3>${text(c.what)}</h3><dl>
+    <dt>Printed value</dt><dd>${text(c.display || "—")}</dd>
+    <dt>Evidence type</dt><dd>${text(kind[c.kind] || c.kind)}</dd>
+    <dt>Verification</dt><dd>${checked}</dd>
+    ${c.formula ? `<dt>Formula</dt><dd>${text(c.formula)}</dd>` : ""}
+    <dt>Source locations</dt><dd><ul>${c.sources.map(s => `<li>${text(s)}</li>`).join("")}</ul></dd>
+    ${c.page ? `<dt>Report page</dt><dd><a target="_blank" rel="noopener" href="/pdf?run=${encodeURIComponent(run)}#page=${c.page}">Open page ${c.page}</a></dd>` : ""}
+    </dl>`;
+  const corrections = c.corrections?.length ? `<h3>Correction history</h3><ul>${c.corrections.map(change =>
+    `<li>${text(change.before.display)} → ${text(change.after.display)} by ${text(change.by)}<br>${text(change.reason)}</li>`
+  ).join("")}</ul>` : "";
+  const form = isChart && data.review.status === "draft" && typeof c.value === "number" ? `
+    <form class="correction" id="chart-correction">
+      <label>Corrected value (same unit)<input name="value" type="number" step="any" required value="${c.value}"></label>
+      <label>Reviewer name<input name="by" required value="${attr($("by").value)}"></label>
+      <label>Reason<textarea name="reason" required maxlength="500" rows="2"></textarea></label>
+      <button type="submit">Record correction</button>
+      <p class="muted" role="status" id="correction-status"></p>
+    </form>` : "";
+  $("evidence").classList.toggle("chart-review", isChart);
+  $("claim-detail").innerHTML = isChart ? `<div class="chart-layout">
+    <figure class="chart-preview"><a href="${image}" target="_blank" rel="noopener">
+      <img src="${image}" alt="Original source chart"></a>
+      <figcaption class="muted">Select the image to open it at full size.</figcaption></figure>
+    <div>${details}${corrections}${form}</div></div>` : details;
+  if (isChart) $("claim-detail").querySelector("img").addEventListener("error", e => {
+    e.target.hidden = true;
+    $("claim-detail").querySelector("figcaption").textContent = "Chart preview unavailable. Check that the original deck is present and unchanged.";
+    if ($("chart-correction")) $("chart-correction").querySelector("button").disabled = true;
+  });
+  if ($("chart-correction")) $("chart-correction").onsubmit = async e => {
+    e.preventDefault();
+    const button = e.currentTarget.querySelector("button");
+    const fields = Object.fromEntries(new FormData(e.currentTarget));
+    button.disabled = true;
+    try {
+      const v = await api(`/api/act?run=${encodeURIComponent(run)}`, {action:"correct_chart", claim:id, ...fields});
+      const latest = v.review.history.at(-1);
+      if (latest?.result !== "applied") throw new Error(latest?.result || "The correction could not be saved.");
+      $("by").value = fields.by;
+      draw(v);
+      inspect(id);
+      $("correction-status").textContent = "Saved. Confirm this exhibit again in Issues.";
+    } catch (err) { $("correction-status").textContent = err.message; }
+    finally { button.disabled = false; }
+  };
+  if (!$("evidence").open) $("evidence").showModal();
+}
+
+async function openRun(name) {
+  const v = await api(`/api/view?run=${encodeURIComponent(name)}`);
+  history = [];
+  $("log").textContent = "";
+  $("files").open = false;
+  $("reader").scrollTop = 0;
+  $("input-folder").value = v.input_folder;
+  $("client").value = v.review.client;
+  $("quarter").value = v.review.quarter;
+  draw(v);
+}
+
 async function act(action) {
   const by = $("by").value.trim();
   if (!by) { $("by").focus(); $("gate").textContent = "Enter your name first: every review action is recorded against a person."; return; }
-  draw(await api(`/api/act?run=${encodeURIComponent(run)}`, {...action, by}));
+  const active = run;
+  try {
+    const v = await api(`/api/act?run=${encodeURIComponent(active)}`, {...action, by});
+    if (run === active) draw(v);
+  } catch (err) { $("gate").textContent = err.message; }
 }
 
 document.addEventListener("click", async e => {
-  const t = e.target, pop = $("pop");
-  pop.style.display = "none";
-  if (t.dataset.run) { e.preventDefault(); history = []; draw(await api(`/api/view?run=${encodeURIComponent(t.dataset.run)}`)); }
+  const t = e.target.closest("[data-run],[data-section],[data-ack],[data-reject],[data-edit],[data-apply],[data-c]");
+  if (!t) return;
+  if (t.dataset.run) {
+    e.preventDefault();
+    try { await openRun(t.dataset.run); }
+    catch (err) { $("busy").textContent = err.message; }
+  }
+  else if (t.dataset.section !== undefined) {
+    e.preventDefault();
+    const s = data.sections[Number(t.dataset.section)];
+    reveal("section", s.title);
+    const related = data.review.issues.filter(i => s.issues.includes(i.id));
+    const issue = related.find(i => i.level === "blocker") || related.find(i => i.needs_ack && !i.ack) || related[0];
+    if (issue) reveal("issue", issue.id);
+  }
   else if (t.dataset.ack) act({action: "ack", issue: t.dataset.ack});
   else if (t.dataset.reject) act({action: "reject", block: t.dataset.reject});
   else if (t.dataset.edit) {
@@ -141,16 +290,28 @@ document.addEventListener("click", async e => {
     if (next && next.trim()) act({action: "edit", block: t.dataset.edit, text: next});
   }
   else if (t.dataset.apply) { const p = JSON.parse(t.dataset.apply); act({action: "edit", block: p.block, text: p.text}); }
-  else if (t.classList.contains("fig")) {
-    const c = data.claims[t.dataset.c];
-    pop.innerHTML = `<b>${text(c.what.slice(0, 400))}</b><br>${c.kind}${c.formula ? " · " + text(c.formula) : ""}` + c.sources.slice(0, 12).map(s => `<code>${text(s)}</code>`).join("")
-      + (c.sources.length > 12 ? `<code>and ${c.sources.length - 12} more</code>` : "") + `<span class="muted">${c.verified ? "Re-checked against the source. " : ""}${c.page ? "Page " + c.page + " of the PDF." : ""}</span>`;
-    pop.style.display = "block"; pop.style.left = Math.min(e.clientX, innerWidth - 440) + "px"; pop.style.top = Math.min(e.clientY + 14, innerHeight - 220) + "px";
+  else if (t.dataset.c) inspect(t.dataset.c);
+});
+document.addEventListener("keydown", e => {
+  if (e.target.matches(".fig") && ["Enter", " "].includes(e.key)) {
+    e.preventDefault();
+    inspect(e.target.dataset.c);
   }
 });
-$("go").onclick = async () => {
+$("setup").onsubmit = async e => {
+  e.preventDefault();
   $("busy").textContent = "Working… a run with model calls can take a few minutes."; $("go").disabled = true;
-  try { history = []; draw(await api("/api/run", {client: $("client").value, quarter: $("quarter").value})); await listRuns(); $("busy").textContent = ""; }
+  try {
+    const v = await api("/api/run", {client: $("client").value, quarter: $("quarter").value, input_folder: $("input-folder").value});
+    history = [];
+    $("log").textContent = "";
+    $("files").open = false;
+    $("reader").scrollTop = 0;
+    $("input-folder").value = v.input_folder;
+    draw(v);
+    await listRuns();
+    $("busy").textContent = "";
+  }
   catch (err) { $("busy").textContent = err.message; }
   $("go").disabled = false;
 };
@@ -165,9 +326,10 @@ $("ask").onclick = async () => {
   history.push({role: "user", content: q}, {role: "assistant", content: a.answer});
   a.ui.forEach(u => reveal(u.kind, u.id));
 };
-listRuns();
 const linked = new URLSearchParams(location.search).get("run");  // a link can open a run directly
-if (linked) api(`/api/view?run=${encodeURIComponent(linked)}`).then(draw);
+Promise.all([listRuns(), linked ? openRun(linked) : api("/api/settings").then(settings => {
+  if (!$("input-folder").value) $("input-folder").value = settings.input_folder;
+})]).catch(err => { $("busy").textContent = err.message; });
 </script>
 </body>
 </html>

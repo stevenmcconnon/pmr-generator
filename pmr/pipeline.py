@@ -17,13 +17,16 @@ import contextlib
 import hashlib
 import json
 import platform
+import re
 import sqlite3
 import time
 import traceback
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from importlib import metadata
+from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import TypedDict
 
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -54,6 +57,8 @@ class State(TypedDict, total=False):
     history: list[dict]
     status: str  # draft | final | failed
     pdf: str
+    pending_approval: dict
+    chart_replay: str
 
 
 @dataclass
@@ -68,6 +73,7 @@ class Run:
     resolver: object = None
     docs: list = field(default_factory=list)
     slides: list = field(default_factory=list)
+    deck_hash: str | None = None
     facts: object = None
 
 
@@ -89,15 +95,18 @@ def _issues(items: list[Issue]) -> list[dict]:
 
 # ---------- first leg: read, compute, write ----------
 
-def _discover(state: State) -> State:
-    run = _RUNS[state["out"]]
-    run.inp = discover(Path(state["inputs"]), state["client"], Quarter.parse(state["quarter"]))
-    inp = run.inp
-    _dump(Path(state["out"]) / "inventory.json", {
-        "client_requested": state["client"], "client_resolved": inp.client_name, "client_code": inp.client_code,
+def _write_inventory(out: Path, client: str, inp) -> None:
+    _dump(out / "inventory.json", {
+        "client_requested": client, "client_resolved": inp.client_name, "client_code": inp.client_code,
         "client_evidence": inp.client_evidence, "quarter": inp.quarter.code,
         "files": [{"file": f.rel, "kind": f.kind, "client": f.client, "quarter": f.quarter.code if f.quarter else None,
                    "decision": f.decision} for f in inp.inventory]})
+
+
+def _discover(state: State) -> State:
+    run = _RUNS[state["out"]]
+    inp = run.inp = discover(Path(state["inputs"]), state["client"], Quarter.parse(state["quarter"]))
+    _write_inventory(Path(state["out"]), state["client"], inp)
     return {"issues": _issues(inp.issues), "failed": inp.flash is None}
 
 
@@ -120,6 +129,8 @@ def _load(state: State) -> State:
     pending = [x.fund for x in (run.activity.new + run.activity.open if run.activity else [])]
     pending = [n for n in dict.fromkeys(pending) if not run.resolver.resolve(n, "IC log", record=False).entity]
     names = entities.Resolver(run.resolver.entities + pending, trace=run.resolver.trace)
+    inventory = {f.rel: f for f in inp.inventory}
+    reports_by_fund = {}
     for rel in inp.manager_reports:
         doc = documents.read_pdf(inp.path(rel), rel)
         match = documents.match_fund(doc, names)
@@ -127,9 +138,26 @@ def _load(state: State) -> State:
         if match.status == "ambiguous":
             issues.append(Issue("warning", "entity_ambiguous", f"{rel} could not be tied to one fund ({match.reason}); it was "
                                 "not used. Confirm which fund it belongs to.", needs_ack=True, sources=[Source(rel)]))
-        run.docs.append(doc)
+        if doc.fund:
+            reports_by_fund.setdefault(doc.fund, []).append(doc)
+        else:
+            inventory[rel].decision = "ignored: no unique match to a holding or commitment"
+    for fund, docs in reports_by_fund.items():
+        if len(docs) == 1 or len({hashlib.sha256(inp.path(d.rel).read_bytes()).digest() for d in docs}) == 1:
+            run.docs.append(docs[0])
+            for doc in docs[1:]:
+                inventory[doc.rel].decision = f"ignored: identical to {docs[0].rel}"
+        else:
+            for doc in docs:
+                inventory[doc.rel].decision = f"ignored: conflicting manager reports for {fund}"
+            issues.append(Issue("warning", "manager_reports_conflict", f"Multiple different reports match {fund}; "
+                                "commentary from those reports is withheld. Keep the intended report and generate again.",
+                                "Performance Update", needs_ack=True, sources=[Source(d.rel) for d in docs]))
+    _write_inventory(Path(state["out"]), state["client"], inp)
     if inp.deck:
-        run.slides = documents.read_deck(inp.path(inp.deck))
+        deck_bytes = inp.path(inp.deck).read_bytes()
+        run.deck_hash = hashlib.sha256(deck_bytes).hexdigest()
+        run.slides = documents.read_deck(BytesIO(deck_bytes))
     return {"issues": state["issues"] + _issues(issues)}
 
 
@@ -139,6 +167,18 @@ def _compute(state: State) -> State:
     series = [compute.load_allocation(inp.path(r), r, inp.quarter) for r in inp.allocation]
     run.facts = compute.compute(run.flash, run.prior, run.activity, series, inp.quarter, rules["featured_per_category"],
                                 rules["twr_horizons"])
+    selected = run.facts.allocation[-1][2].sources[0].file if run.facts.allocation else None
+    conflicts = {s.file for i in run.facts.issues if i.code == "allocation_ambiguous" for s in i.sources}
+    for info in inp.inventory:
+        if info.rel not in inp.allocation:
+            continue
+        if info.rel == selected:
+            info.decision = "used as allocation: closing NAV and target match the flash"
+        elif info.rel in conflicts:
+            info.decision = "ignored: conflicting history with matching closing figures"
+        else:
+            info.decision = "ignored: not the selected allocation history"
+    _write_inventory(Path(state["out"]), state["client"], inp)
     draft = report.build(run.facts, inp, run.flash, run.prior, run.template)
     flash_pdf = documents.read_pdf(inp.path(inp.flash_pdf), inp.flash_pdf) if inp.flash_pdf else None
     cross, cross_issues = consistency.check(run.facts, flash_pdf, run.docs, run.prior, [s.title for s in draft.sections])
@@ -152,14 +192,39 @@ def _compute(state: State) -> State:
 def _narrate(state: State) -> State:
     run, draft = _RUNS[state["out"]], Draft.from_json(state["draft"])
     llm = LLM(Path(".pmr_cache"), run.template["models"])
-    issues, paragraphs = narrative.narrate(draft, run.facts, run.docs, run.slides, run.inp.deck, run.prior, llm, run.template)
+    points, chart_issues, evidence_record = [], [], None
+    deck = run.inp.deck
+    if replay := state.get("chart_replay"):
+        try:
+            if not deck:
+                raise ValueError("no unique market outlook was selected")
+            raw = Path(replay).read_bytes()
+            snapshot = json.loads(raw)
+            points = narrative.replay_charts(snapshot, deck, run.deck_hash, run.slides)
+            evidence_record = {"mode": "replay", "sha256": hashlib.sha256(raw).hexdigest()}
+        except (OSError, ValueError, OverflowError) as exc:
+            chart_issues.append(Issue("blocker", "chart_replay_invalid", f"Cannot replay chart evidence: {exc}. "
+                                      "Supply matching evidence or regenerate without replay.", "Market Update"))
+    elif deck and llm.primary():
+        points, chart_issues = narrative.read_charts(run.slides, deck, llm, run.template["rules"]["chart_cross_check_tolerance"])
+        if points:
+            snapshot = {"version": 1, "deck_sha256": run.deck_hash, "models": llm.models,
+                        "readings": [{"slide": e.source.slide, "point": asdict(e.point)} for e in points]}
+            evidence_record = {"mode": "extracted"}
+    if evidence_record:
+        _dump(Path(state["out"]) / "chart-evidence.json", snapshot)
+    issues, paragraphs = narrative.narrate(draft, run.facts, run.docs, run.slides, deck, run.prior, llm, run.template, points)
     files = sorted(f.rel for f in run.inp.inventory)
+    hashes = {rel: hashlib.sha256(run.inp.path(rel).read_bytes()).hexdigest() for rel in files}
+    if deck:
+        hashes[deck] = run.deck_hash
     record = state["record"] | {
         "narrative": paragraphs, "models": llm.summary(), "seconds": round(time.monotonic() - run.started, 1),
-        "inputs_sha256": {rel: hashlib.sha256(run.inp.path(rel).read_bytes()).hexdigest() for rel in files},
+        "inputs_sha256": hashes, "chart_evidence": evidence_record,
+        "selected_inputs": [f.rel for f in run.inp.inventory if f.decision.startswith("used")],
         "environment": {"python": platform.python_version(), "platform": platform.system(),
                         "packages": {p: metadata.version(p) for p in PACKAGES}}}
-    return {"draft": draft.to_json(), "record": record, "issues": state["issues"] + _issues(issues)}
+    return {"draft": draft.to_json(), "record": record, "issues": state["issues"] + _issues(chart_issues + issues)}
 
 
 # ---------- second leg: render, review, finalize (uses graph state only) ----------
@@ -187,12 +252,18 @@ def review_state(state: State) -> dict:
 def _write(state: State, draft: Draft, final: bool) -> State:
     out, template = Path(state["out"]), report.load_template()
     pdf = out / _name(draft, final)
-    started = render.render(draft, template, pdf, final)
-    found = _issues(verify.check(draft, pdf, Path(state["inputs"]), started))  # also records each claim's page
+    with TemporaryDirectory(dir=out) as staging:
+        candidate = Path(staging) / pdf.name
+        started, regions = render.render(draft, template, candidate, final)
+        found = _issues(verify.check(draft, candidate, Path(state["inputs"]), started, regions))
+        if final and any(i["level"] == "blocker" for i in found):
+            return {"verify_issues": found}
+        candidate.replace(pdf)
     _dump(out / "draft.json", draft.to_json())
     _dump(out / "manifest.json", {
         "client": draft.client_name, "quarter": draft.quarter_code,
         "claims": [{**asdict(c), "sources": [{**asdict(s), "locator": s.locator()} for s in c.sources]} for c in draft.claims],
+        **({"chart_corrections": corrections} if (corrections := _chart_corrections(state)) else {}),
         **{k: state["record"][k] for k in MANIFEST_KEYS}})
     _dump(out / "run.json", {"client": state["client"], "quarter": state["quarter"], **{
         k: v for k, v in state["record"].items() if k not in MANIFEST_KEYS}})
@@ -211,6 +282,88 @@ def _event(action: dict, result: str) -> dict:
     return {"at": _now(), **action, "result": result}
 
 
+def _chart_corrections(state: State) -> list[dict]:
+    return [h for h in state.get("history", []) if h["action"] == "correct_chart" and h["result"] == "applied"]
+
+
+def chart_image(state: State, claim: Claim) -> tuple[bytes, str]:
+    """Return the chart image from the exact deck that produced this claim."""
+    if claim.kind != "chart" or len(claim.sources) != 1:
+        raise ValueError("This claim has no chart exhibit.")
+    source = claim.sources[0]
+    exhibit = re.match(r"exhibit (\d+):", source.note or "")
+    recorded = state["record"]["inputs_sha256"].get(source.file)
+    if not exhibit or not source.slide or not recorded:
+        raise ValueError("No chart image location was recorded for this claim.")
+    deck = (Path(state["inputs"]) / source.file).read_bytes()
+    if hashlib.sha256(deck).hexdigest() != recorded:
+        raise ValueError("The source deck changed. Generate a new draft before reviewing it.")
+    try:
+        blob, media_type = documents.read_deck(BytesIO(deck))[source.slide - 1].images[int(exhibit[1]) - 1]
+    except IndexError as exc:
+        raise ValueError("The recorded exhibit is unavailable.") from exc
+    if media_type not in narrative.IMAGE_TYPES:
+        raise ValueError("The recorded exhibit has an unsupported image type.")
+    return blob, media_type
+
+
+def _correct_chart(state: State, draft: Draft, action: dict, by: str) -> dict:
+    claim = next((c for c in draft.claims if c.id == action.get("claim") and c.kind == "chart"), None)
+    if claim is None or not isinstance(claim.value, (int, float)):
+        raise ValueError("only numeric chart readings can be corrected")
+    reason = " ".join(str(action.get("reason") or "").split())
+    raw = str(action.get("value", "")).strip()
+    if not reason or len(reason) > 500:
+        raise ValueError("give a correction reason of up to 500 characters")
+    if len(raw) > 18 or not re.fullmatch(r"[+-]?\d+(?:\.\d+)?", raw):
+        raise ValueError("enter a number, using the chart's existing unit")
+    value = float(raw)
+    if value == claim.value:
+        raise ValueError("the replacement value is unchanged")
+    image_format = re.fullmatch(r"(\$?)-?[\d,.]+(.*)", claim.display)
+    if not image_format:
+        raise ValueError("the chart's original unit could not be determined")
+    chart_image(state, claim)
+    prefix, suffix = image_format.groups()
+    unit = "$" + suffix if prefix else suffix.strip()
+    display = narrative._display(value, unit, "." in claim.display)
+    before = {"value": claim.value, "display": claim.display}
+    source = claim.sources[0]
+    found = False
+    for block in draft.blocks():
+        if block.id == "market-figures":
+            for row in block.rows or []:
+                for i, cell in enumerate(row):
+                    if (marker := report.mark(claim.id, claim.display)) in cell:
+                        row[i] = cell.replace(marker, report.mark(claim.id, display))
+                        found = True
+    if not found:
+        raise ValueError("the chart reading is not present in the market table")
+    claim.value, claim.display = value, display
+
+    dependent = {c.id for c in draft.claims if c.kind == "deck" and source in c.sources}
+    for block in draft.blocks():
+        if block.slot and block.slot.get("type") == "market" and dependent & {cid for cid, _ in MARKER.findall(block.text)}:
+            removed = {cid for cid, _ in MARKER.findall(block.text)}
+            draft.claims = [c for c in draft.claims if c.id not in removed]
+            block.text = "Market commentary was withheld after a chart correction. The reviewed readings are shown below."
+            block.status, block.origin = "withheld", "template"
+
+    issues, acks = [], state.get("acks", {}).copy()
+    for issue in state["issues"]:
+        if issue["code"] == "chart_value" and asdict(source) in issue["sources"]:
+            acks.pop(issue_id(issue), None)
+        else:
+            issues.append(issue)
+    values = "; ".join(f"{c.text}: {c.display}" for c in draft.claims if c.kind == "chart" and source in c.sources)
+    issues += _issues([Issue("warning", "chart_value", f"Recheck the corrected chart on slide {source.slide} "
+                             f"({source.note}). Correction: {before['display']} to {display}. {values}.",
+                             claim.section, needs_ack=True, sources=[source])])
+    event = _event({"action": "correct_chart", "claim": claim.id, "by": by, "reason": reason,
+                    "before": before, "after": {"value": value, "display": display}, "source": asdict(source)}, "applied")
+    return {"draft": draft.to_json(), "acks": acks, "issues": issues, "history": state.get("history", []) + [event]}
+
+
 def _review(state: State) -> Command:
     action = interrupt(review_state(state))  # the run stops here until a reviewer acts
     kind, by = action.get("action"), (action.get("by") or "").strip()
@@ -226,6 +379,12 @@ def _review(state: State) -> Command:
             return refuse("no such issue")
         acks = state.get("acks", {}) | {action["issue"]: {"by": by, "at": _now()}}
         return Command(goto="render", update={"acks": acks, "history": history + [_event(action, "acknowledged")]})
+    if kind == "correct_chart":
+        try:
+            result = _correct_chart(state, Draft.from_json(state["draft"]), action, by)
+        except (OSError, ValueError) as exc:
+            return refuse(str(exc))
+        return Command(goto="render", update=result)
     if kind in ("edit", "reject"):
         draft = Draft.from_json(state["draft"])
         block = next((b for b in draft.blocks() if b.id == action.get("block")), None)
@@ -246,12 +405,27 @@ def _review(state: State) -> Command:
     if kind == "finalize":
         if not now["can_finalize"]:
             return refuse(f"{now['blockers']} blocker(s), {now['awaiting_confirmation']} item(s) awaiting confirmation")
-        return Command(goto="finalize", update={"history": history + [_event(action, "approved")]})
+        return Command(goto="finalize", update={"pending_approval": action})
     return refuse("unknown action")
 
 
 def _finalize(state: State) -> State:
-    return {**_write(state, Draft.from_json(state["draft"]), final=True), "status": "final"}
+    root = Path(state["inputs"])
+    hashes = state["record"]["inputs_sha256"]
+    changed = []
+    for rel in state["record"].get("selected_inputs", sorted(hashes)):
+        try:
+            current = hashlib.sha256((root / rel).read_bytes()).hexdigest()
+        except OSError:
+            current = None
+        if current != hashes[rel]:
+            changed.append(Issue("blocker", "input_changed", f"{rel} changed or became unavailable after drafting. "
+                                 "Regenerate the draft and review it again.", sources=[Source(rel)]))
+    result = {"verify_issues": _issues(changed)} if changed else _write(state, Draft.from_json(state["draft"]), final=True)
+    approved = "pdf" in result
+    outcome = "approved" if approved else "refused: final verification failed"
+    return {**result, "status": "final" if approved else "draft",
+            "history": state.get("history", []) + [_event(state["pending_approval"], outcome)]}
 
 
 def _fail(state: State) -> State:
@@ -288,7 +462,7 @@ def _graph(out: Path):
     g.add_node("fail", _fail)
     g.add_edge(START, "discover")
     g.add_edge("render", "review")
-    g.add_edge("finalize", END)
+    g.add_conditional_edges("finalize", lambda s: END if s["status"] == "final" else "review", [END, "review"])
     g.add_edge("fail", END)
     conn = sqlite3.connect(out / "checkpoint.sqlite", check_same_thread=False)
     try:
@@ -303,18 +477,28 @@ def run_dir(out_root: Path, client: str, quarter: str) -> Path:
     return out_root / ("".join(ch if ch.isalnum() else "_" for ch in client).strip("_") + "_" + Quarter.parse(quarter).code)
 
 
-def start(client: str, quarter: str, inputs: Path, out_root: Path) -> dict:
+def start(client: str, quarter: str, inputs: Path, out_root: Path, *, chart_replay: Path | None = None) -> dict:
     """Generate a draft and stop at review. Returns the review state (also written to review.json)."""
     quarter = Quarter.parse(quarter).code
     out = run_dir(out_root, client, quarter)
+    if chart_replay is not None and chart_replay.resolve().is_relative_to(out.resolve()):
+        raise ValueError("Use a different --out folder to preserve the run providing chart evidence.")
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*"):  # a new run replaces the previous one for the same client and quarter
         if old.is_file():
             old.unlink()
+    return start_in(client, quarter, inputs, out, chart_replay=chart_replay)
+
+
+def start_in(client: str, quarter: str, inputs: Path, out: Path, *, chart_replay: Path | None = None) -> dict:
+    """Generate a draft in an already reserved run folder."""
     _RUNS[str(out)] = Run()
     try:
         with _graph(out) as graph:
-            graph.invoke({"client": client, "quarter": quarter, "inputs": str(inputs), "out": str(out)}, CONFIG)
+            initial = {"client": client, "quarter": quarter, "inputs": str(inputs), "out": str(out)}
+            if chart_replay is not None:
+                initial["chart_replay"] = str(chart_replay)
+            graph.invoke(initial, CONFIG)
     finally:
         del _RUNS[str(out)]
     return status(out)

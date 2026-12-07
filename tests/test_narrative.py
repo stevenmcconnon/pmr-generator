@@ -75,7 +75,6 @@ def test_chart_points_survive_only_when_two_models_agree_and_sit_on_the_axis(tmp
     evidence, issues = narrative.read_charts(slides, "deck.pptx", agree, 0.15)
     texts = [e.text for e in evidence]
     assert any("Office, 25Q4: 7.7% (estimated from the axis)" in t for t in texts)
-    assert any("change from 24Q4 to 25Q4 of +0.6 percentage points" in t for t in texts)  # the difference is computed by code
     assert not any("Industrial" in t for t in texts) and issues[0].code == "chart_points_dropped"  # 12.0 is off the axis
     assert evidence[0].source.slide == 9 and "two models" in evidence[0].source.note
 
@@ -91,3 +90,29 @@ def test_a_lone_series_named_differently_by_each_reader_still_agrees(tmp_path):
     llm = Scripted(tmp_path, lambda purpose, provider, parts, n: reading("Returns" if provider == "anthropic" else "Returns (net)"))
     evidence, issues = narrative.read_charts([Slide(3, "Returns", "Returns", [(b"png", "image/png")])], "deck.pptx", llm, 0.15)
     assert any("1-Year: 2.7%" in e.text for e in evidence) and not issues
+
+
+def test_market_prose_cannot_repeat_or_introduce_figures():
+    ev = {"e1": E("e1", "Office cap rates were 7.7%.", Source("deck.pptx", slide=3), "deck")}
+    for s in ("Office cap rates were 7.7%.", "Office cap rates were around eight percent."):
+        assert "rendered separately" in narrative.code_problem(_sentence(s), ev, "Market", qualitative=True)
+    assert narrative.code_problem(_sentence("Office cap rates were elevated."), ev, "Market", qualitative=True) is None
+
+
+def test_chart_selection_never_substitutes_an_interior_point_for_a_missing_endpoint(tmp_path):
+    def answer(purpose, provider, parts, n):
+        reading = _chart(7.7)
+        points = [{"label": str(2020 + i), "value": 5.0 + 0.2 * i, "printed": False} for i in range(6)]
+        if provider == "openai":
+            points[-1]["value"] = 8.0
+        reading["series"] = [{"name": "Office", "points": points}]
+        return reading
+
+    llm = Scripted(tmp_path, answer)
+    slides = [Slide(9, "Office", "Office", [(b"png", "image/png")])]
+    evidence, issues = narrative.read_charts(slides, "deck.pptx", llm, 0.15)
+    assert [e.point.label for e in evidence] == ["2020"]
+    assert [i.code for i in issues] == ["chart_points_dropped"]
+    llm.answers = lambda purpose, provider, parts, n: _chart(7.7) if provider == "anthropic" else None
+    evidence, issues = narrative.read_charts(slides, "deck.pptx", llm, 0.15)
+    assert not evidence and [i.code for i in issues] == ["chart_not_corroborated"]

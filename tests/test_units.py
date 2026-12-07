@@ -1,13 +1,14 @@
 """One small test per piece of logic that could be wrong on its own."""
 
 import pytest
+import pymupdf
 
-from pmr import fmt, search, verify
+from pmr import fmt, render, search, verify
 from pmr.compute import FundFacts, Num, select
-from pmr.contracts import Quarter
+from pmr.contracts import Claim, Quarter, Source
 from pmr.entities import Resolver, canonical
 from pmr.ic_log import parse_amount
-from pmr.report import MARKER, Draft
+from pmr.report import MARKER, Block, Draft, Section, load_template, mark
 
 
 def test_formatting_rounds_half_up_and_reads_back():
@@ -72,3 +73,28 @@ def test_verification_catches_a_wrong_number(golden, inputs):
     found = verify.check(draft, folder / review["pdf"], inputs)
     assert {i.code for i in found} == {"display_mismatch", "not_in_output"} and all(i.level == "blocker" for i in found)
     assert MARKER.search(block.text)
+
+
+def test_pdf_verification_catches_wrong_table_value_despite_a_correct_duplicate(tmp_path):
+    template = load_template()
+    d = Draft("Test Client", "TC", "4Q25", "Fourth Quarter 2025", template["firm"])
+    d.sections = [Section("test", "Verification", blocks=[Block(
+        "table", rows=[["Line", "Amount"], ["Intended", mark("c1", "$100")], ["Other", mark("c2", "$100")]], id="t")])]
+    d.claims = [Claim(f"c{i}", "Verification", "ic_log", f"Row {i}", 100.0, [Source("log.xlsx")], display="$100")
+                for i in (1, 2)]
+    original, altered = tmp_path / "original.pdf", tmp_path / "altered.pdf"
+    started, regions = render.render(d, template, original, final=False)
+    assert verify.check(d, original, tmp_path, started, regions) == []
+    with pymupdf.open(original) as doc:
+        page_number, rect = regions["c1"][0]
+        page = doc[page_number - 1]
+        hit = next(r for r in page.search_for("$100") if r.intersects(pymupdf.Rect(rect)))
+        spans = [s for b in page.get_text("dict")["blocks"] for ln in b.get("lines", []) for s in ln["spans"]]
+        span = next(s for s in spans if s["text"] == "$100" and hit.intersects(pymupdf.Rect(s["bbox"])))
+        page.add_redact_annot(hit, fill=False)
+        page.apply_redactions()
+        page.insert_text(span["origin"], "$900", fontsize=span["size"])
+        assert "$100" in page.get_text() and "$900" in page.get_text()
+        doc.save(altered)
+    issues = verify.check(d, altered, tmp_path, started, regions)
+    assert [(i.code, i.message.split(" (")[0]) for i in issues] == [("not_in_output", "Row 1")]

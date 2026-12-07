@@ -52,6 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("quarter", nargs="?", help="reporting quarter, e.g. 4Q25")
     p.add_argument("--inputs", type=Path, default=Path("inputs"), help="folder holding the input files (default: inputs)")
     p.add_argument("--out", type=Path, default=Path("runs"), help="folder for run output (default: runs)")
+    p.add_argument("--chart-replay", type=Path, help="reuse a run's chart-evidence.json for the identical market deck")
     p.add_argument("--preflight", action="store_true", help="only list the files found and how each would be used")
     p.add_argument("--status", action="store_true", help="show the review state of the existing run")
     p.add_argument("--ack", metavar="ISSUE", help="confirm one issue by id, or 'all' for every item awaiting confirmation")
@@ -59,6 +60,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--by", default="", help="reviewer's name, required for --ack and --finalize")
     p.add_argument("--port", type=int, default=8765, help="port for the review page")
     a = p.parse_args(argv)
+    if a.chart_replay and (not a.client or a.status or a.ack or a.finalize or a.preflight):
+        p.error("--chart-replay requires a new command-line generation")
 
     if not a.client:
         from .review_app import serve
@@ -94,6 +97,9 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         return 0
 
-    review = pipeline.start(a.client, quarter.code, a.inputs, a.out)
+    try:
+        review = pipeline.start(a.client, quarter.code, a.inputs, a.out, chart_replay=a.chart_replay)
+    except ValueError as exc:
+        p.error(str(exc))
     show(review, out)
     return 2 if review["status"] == "failed" else 0

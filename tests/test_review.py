@@ -33,3 +33,29 @@ def test_assistant_tools_trace_figures_and_cannot_touch_flash_text(golden, input
     assert "error" in desk.call("finalize", {})
     assert pipeline.state_of(folder)["draft"] == state["draft"]  # nothing the assistant did changed the run
     assert "ANTHROPIC_API_KEY" in assistant.answer(folder, inputs, "hello", [])["answer"]
+
+
+def test_folder_switch_preserves_prior_run(inputs, package, tmp_path, monkeypatch):
+    client = create_app(inputs, tmp_path / "runs").test_client()
+    args = {"client": "CPERS", "quarter": "4Q25"}
+    assert client.get("/api/settings").get_json()["input_folder"] == str(inputs.resolve())
+    assert client.post("/api/run", json=args | {"input_folder": str(tmp_path / "absent")}).status_code == 400
+    first = client.post("/api/run", json=args).get_json()
+    report = "manager_reports/redwood_logistics_trust_4Q25.pdf"
+    (package / report).unlink()
+    second = client.post("/api/run", json=args | {"input_folder": str(package)}).get_json()
+
+    assert first["run"] != second["run"]
+    assert second["input_folder"] == str(package.resolve()) and second["review"]["blockers"] == 0
+    assert any(f["file"] == report and f["decision"].startswith("used") for f in first["files"])
+    assert any(f["decision"].startswith("ignored") for f in first["files"])
+    assert all(f["file"] != report for f in second["files"])
+    assert any("No manager report was found for Redwood" in i["message"] for i in second["review"]["issues"])
+    assert any(s["label"] == "Missing source" and s["issues"] for s in second["sections"] if s["title"] == "Strategic Portfolio")
+    assert any(c["display"] == "$456.8M" and c["formula"] for c in second["claims"].values())
+    assert client.get("/api/view", query_string={"run": first["run"]}).get_json()["files"] == first["files"]
+    assert set(client.get("/api/runs").get_json()) == {first["run"], second["run"]}
+
+    monkeypatch.setattr(assistant, "answer", lambda out, root, *_: {"folder": str(root)})
+    proof = client.post("/api/ask", query_string={"run": second["run"]}, json={"question": "Where is the evidence?"})
+    assert proof.get_json()["folder"] == str(package.resolve())

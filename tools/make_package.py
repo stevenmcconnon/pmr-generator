@@ -2,15 +2,16 @@
 
 The supplied `inputs/` folder is one client and one quarter. This script writes others — a different
 client, quarter, number of sleeves, fund list, guideline limits and committee log — in the same file
-layout, together with `expected.json`: the answers worked out here, from the generated numbers, by code
-that shares nothing with the generator under test. `tests/test_generated.py` runs each package and
-compares.
+layout, together with `expected.json`. The expected answers are calculated here from the fixture data
+without calling the production portfolio computations. `tests/test_generated.py` runs each package
+and compares.
 
-    python tools/make_package.py <scenario> <out-folder>      # scenarios: lakeshore, harbor, ridgemont
+    python tools/make_package.py <scenario> <out-folder>
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import random
 import sys
@@ -61,6 +62,16 @@ SCENARIOS = {
                       sleeves={"Strategic Investments": 3, "Tactical Investments": 2},
                       sector_limit=50, ex_us_limit=30, ltv_limits=[50, 75], range=(5, 15), target=0.12,
                       plan=0.9e9, open=1, reversed=0, industrial=41.0),
+    # a liquidated fund still has cash activity; financing columns move and the schedule starts farther down
+    "cedar": dict(seed=43, name="Cedar Valley Public Workers Fund", code="CVPWF", quarter="4Q26", since=2003,
+                  sleeves={"Strategic Investments": 6, "Tactical Investments": 4},
+                  sector_limit=48, ex_us_limit=30, ltv_limits=[55, 70], range=(5, 16), target=0.10,
+                  plan=4.2e9, open=1, reversed=1, industrial=35.0, shifted_layout=True),
+    # carry forward a still-unfunded approval; a current-quarter approval is already in the flash
+    "summit": dict(seed=59, name="Summit County Transit Pension Trust", code="SCTPT", quarter="2Q27", since=2009,
+                   sleeves={"Strategic Investments": 5, "Tactical Investments": 4},
+                   sector_limit=52, ex_us_limit=65, ltv_limits=[10, 70], range=(7, 18), target=0.11,
+                   plan=5.8e9, open=1, reversed=0, industrial=39.0, mixed_approvals=True),
 }
 
 
@@ -104,6 +115,10 @@ def make_funds(s: dict, rng: random.Random) -> list[dict]:
                      incep=f"{rng.randint(1, 4)}Q {rng.randint(9, 23):02d}")
             funds.append(f)
     funds[-1]["liquidating"] = True  # the last fund is winding down: a market value, but no return history
+    if s.get("shifted_layout"):
+        fund = funds[-1]
+        fund["wd"] = money(fund["wd"] + fund["emv"])
+        fund["emv"] = 0.0
     return funds
 
 
@@ -175,6 +190,8 @@ def write_flash(path: Path, s: dict, q: Quarter, funds: list[dict], rng: random.
         ws.append(funding_row("US Portfolio", total_of(us, rng)))
     if ex:
         ws.append(funding_row("Ex-US Portfolio", total_of(ex, rng)))
+    else:
+        ws.append(["Ex-US Portfolio", None, 0, 0, 0, 0, 0, 0])
 
     bench = dict(q=round(rng.uniform(0.2, 1.4), 2), y={p: round(rng.uniform(-3, 5), 2) for p in ("1", "3", "5")})
     ws = wb.create_sheet("ReturnsMultiples(Agg)")
@@ -216,8 +233,13 @@ def write_flash(path: Path, s: dict, q: Quarter, funds: list[dict], rng: random.
     by = {n: bench["y"].get(str(n), round(rng.uniform(-3, 4), 2)) for n in range(1, 6)}
     ws.append([f"{s['code']} Custom Benchmark"] + [x for n in range(1, 6) for x in (None, None, None, by[n])])
     ws.append([portfolio] + [x for n in range(1, 6) for x in years[n]])
+    if s.get("shifted_layout"):
+        wb["FundingStatus(Agg)"].insert_rows(11, amount=8)
+        # Swap the cells together with their headers, including all subtotal rows.
+        for row in wb["CashActivity(Agg)"].iter_rows(min_row=3, min_col=6, max_col=8):
+            row[0].value, row[2].value = row[2].value, row[0].value
     wb.save(path)
-    return dict(nav=nav, total=total, subs=subs, sector=sector, bench=bench, ex=ex, target=target,
+    return dict(nav=nav, total=total, subs=subs, sector=sector, bench=bench, target=target,
                 qtr=quarter_returns(funds), ex_us_share=sum(f["emv"] for f in ex) / nav * 100)
 
 
@@ -227,7 +249,7 @@ def write_log(folder: Path, s: dict, q: Quarter, funds: list[dict], rng: random.
     inq = lambda: datetime(q.year, 3 * q.q - rng.randint(0, 2), rng.randint(3, 26))  # noqa: E731
     prev = q.prev()
     before = lambda: datetime(prev.year, 3 * prev.q - rng.randint(0, 2), rng.randint(3, 26))  # noqa: E731
-    rows, open_items, reversed_items = [], [], []
+    rows, open_items, reversed_items, carryover, settled = [], [], [], [], []
     add = lambda when, cat, client, fund, text, action: rows.append(  # noqa: E731
         [when, rng.choice(["IC", "PM", "AC"]), cat, client, fund, text, None, "H. Okafor", action, None])
     add(datetime(q.year, 1, 9), "Other", None, None, f"Approve {q.year} committee procedures", "approved")
@@ -240,6 +262,14 @@ def write_log(folder: Path, s: dict, q: Quarter, funds: list[dict], rng: random.
         phrase = f"USD{amount:g} million" if i == 0 else f"USD {amount:g} million"
         add(when, "Commitment", s["code"], fund, f"Approve a commitment of up to {phrase} to {fund}", "approved")
         open_items.append(dict(fund=fund, amount=amount * 1e6, month=when.strftime("%B %Y")))
+    if s.get("mixed_approvals"):
+        fund, amount = "Orchard Terrace Infrastructure Fund", 22.5
+        when = before()
+        add(when, "Commitment", s["code"], fund, f"Approve a commitment of up to USD {amount:g} million to {fund}", "approved")
+        carryover.append(dict(fund=fund, amount=amount * 1e6, month=when.strftime("%B %Y")))
+        fund, amount, when = funds[0]["name"], funds[0]["commit"], inq()
+        add(when, "Commitment", s["code"], fund, f"Approve a commitment of up to USD {amount / 1e6:g} million to {fund}", "approved")
+        settled.append(dict(fund=fund, amount=amount, month=when.strftime("%B %Y")))
     for i in range(s["reversed"]):
         fund, amount, action = f"{PREFIX[-4 - i]} {['Multifamily Fund III', 'Income Fund'][i]}", [25, 30][i], ["withdrawn", "lapsed"][i]
         add(before(), "Commitment", s["code"], fund, f"Approve a commitment of up to USD {amount} million to {fund}", "approved")
@@ -261,7 +291,7 @@ def write_log(folder: Path, s: dict, q: Quarter, funds: list[dict], rng: random.
         for n, r in enumerate(sorted((r for r in rows if r[0].year == year), key=lambda r: r[0])):
             ws.append([7000 + year % 100 * 100 + n] + r)
         wb.save(folder / f"ic_log_{year}.xlsx")
-    return dict(open=open_items, reversed=reversed_items)
+    return dict(open=open_items, reversed=reversed_items, carryover=carryover, settled=settled)
 
 
 def write_allocation(path: Path, q: Quarter, nav: float, target: float, rng: random.Random) -> None:
@@ -476,16 +506,19 @@ def build(scenario: str, out: Path) -> dict:
 
     top = max(range(len(SECTORS)), key=lambda i: flash["sector"][i])
     port_1y, total = flash["total"]["periods"]["1"][3], flash["total"]
+    outstanding = log["open"] + log["carryover"]
     expected = dict(
         client=s["name"], code=s["code"], quarter=q.code, nav=flash["nav"], funds=len(funds),
-        roles={k: v for k, v in roles.items()}, contributions={f["name"]: round(f["contribution"]) for f in featured},
-        open=log["open"], reversed=log["reversed"], committed_or_approved=total["commit"] + sum(o["amount"] for o in log["open"]),
-        positions=len(funds) + len(log["open"]), qtr_gross=flash["qtr"][2], qtr_net=flash["qtr"][3],
+        roles={k: v for k, v in roles.items()}, contributions={f["name"]: money(f["contribution"]) for f in featured},
+        open=log["open"], reversed=log["reversed"], carryover=log["carryover"], settled=log["settled"],
+        committed_or_approved=total["commit"] + sum(o["amount"] for o in outstanding),
+        zero_nav=[f["name"] for f in funds if f["emv"] == 0], positions=len(funds) + len(outstanding),
+        qtr_gross=flash["qtr"][2], qtr_net=flash["qtr"][3],
         irr=total["irr"], multiple=total["mult"], no_report=skipped, bystander=bystander["name"],
         nav_disagrees=featured[1]["name"] if len(featured) > 1 and featured[1]["name"] != skipped else None,
         compliance=dict(
             sector=dict(actual=flash["sector"][top], name=SECTORS[top], ok=flash["sector"][top] <= s["sector_limit"]),
-            ex_us=dict(actual=flash["ex_us_share"], ok=flash["ex_us_share"] <= s["ex_us_limit"]) if flash["ex"] else None,
+            ex_us=dict(actual=flash["ex_us_share"], ok=flash["ex_us_share"] <= s["ex_us_limit"]),
             ltv=dict(actual=[flash["subs"][sl]["ltv"] for sl in s["sleeves"]],
                      ok=all(flash["subs"][sl]["ltv"] <= lim for sl, lim in zip(s["sleeves"], s["ltv_limits"]))),
             ret=dict(actual=[port_1y, flash["bench"]["y"]["1"]], ok=port_1y > flash["bench"]["y"]["1"])),
@@ -495,5 +528,9 @@ def build(scenario: str, out: Path) -> dict:
 
 
 if __name__ == "__main__":
-    e = build(sys.argv[1], Path(sys.argv[2]))
-    print(f"{e['client']} {e['quarter']}: {e['funds']} funds, NAV ${e['nav']:,.0f} -> {sys.argv[2]}")
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("scenario", choices=SCENARIOS)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    e = build(args.scenario, args.output)
+    print(f"{e['client']} {e['quarter']}: {e['funds']} funds, NAV ${e['nav']:,.0f} -> {args.output}")

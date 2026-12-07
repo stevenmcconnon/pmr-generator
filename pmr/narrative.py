@@ -18,6 +18,7 @@ confirm every chart value that reaches the report before it can be finalized.
 from __future__ import annotations
 
 import re
+from math import isfinite
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import TypedDict
@@ -31,16 +32,37 @@ from .documents import Doc, Slide
 from .entities import canonical
 from .llm import LLM
 from .prior_report import Prior
-from .report import Draft, mark
+from .report import Block, Draft, Section, mark
 
 MAX_REVISIONS = 2
 WORKERS = 6  # model calls in flight at once
 PASSAGES = 14  # passages of one document shown to the writer
 IMAGE_TYPES = ("image/png", "image/jpeg", "image/gif", "image/webp")
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+MARKET_FIGURE = re.compile(r"\d|[%$€£]|\b(?:per cent|percent|percentage points?|basis points?|bps|dollars?|million|billion)\b", re.I)
 # Capitalised words a sentence may use without finding them in the evidence.
 COMMON = {"the", "fund", "quarter", "portfolio", "manager", "us", "it", "its", "a", "an", "in", "at", "on", "no", "this",
           "these", "that", "those", "there", "by", "for", "with", "as", "to", "of", "and", "over", "during", "while"}
+
+
+@dataclass
+class ChartPoint:
+    title: str
+    series: str
+    label: str
+    value: float
+    unit: str
+    estimated: bool
+    exhibit: int
+    readers: int
+
+    def evidence(self, deck: str, slide: int) -> Evidence:
+        method = "two models within tolerance" if self.readers == 2 else "one model"
+        src = Source(deck, slide=slide, note=f"exhibit {self.exhibit}: {self.title}; read from the image by {method}")
+        value = _shown(self.value, self.unit)
+        estimate = " (estimated from the axis)" if self.estimated else ""
+        return Evidence("", f"Slide {slide} exhibit “{self.title}” — {self.series}, {self.label}: {value}{estimate}",
+                        src, "chart", self)
 
 
 @dataclass
@@ -49,6 +71,7 @@ class Evidence:
     text: str
     source: Source
     kind: str  # manager_report | deck | chart | prior_report
+    point: ChartPoint | None = None
 
 
 def _obj(**props) -> dict:
@@ -117,11 +140,16 @@ def _agree(a: float, b: float, tolerance: float) -> bool:
 def _shown(value: float, unit: str) -> str:
     if unit.startswith("$"):  # "$ / month" reads as "$3,400 / month"
         return f"${value:,.10g}{unit[1:]}".rstrip()
-    return f"{value:,.10g}" + (unit if unit == "%" else f" {unit}".rstrip())
+    return f"{value:,.10g}" + (unit if unit.startswith("%") else f" {unit}".rstrip())  # "65% cumulative"
+
+
+def _display(value: float, unit: str, decimal: bool) -> str:
+    """As printed in the market table: where an exhibit shows tenths, a whole percentage is "1.0%", not "1%"."""
+    return f"{value:,.1f}{unit}" if decimal and unit.startswith("%") and float(value).is_integer() else _shown(value, unit)
 
 
 def read_charts(slides: list[Slide], deck: str, llm: LLM, tolerance: float) -> tuple[list[Evidence], list[Issue]]:
-    """Chart points as evidence. With two providers, only points both models read alike are kept."""
+    """Keep the short series or the endpoints of a longer series, subject to corroboration."""
     out: list[Evidence] = []
     issues: list[Issue] = []
     charts = [(slide, n, image) for slide in slides for n, image in enumerate(slide.images, start=1) if image[1] in IMAGE_TYPES]
@@ -131,44 +159,104 @@ def read_charts(slides: list[Slide], deck: str, llm: LLM, tolerance: float) -> t
         answers = iter(list(pool.map(read, [(c, r) for c in charts for r in readers])))
     for slide, n, _ in charts:
         first, other = next(answers), (next(answers) if len(readers) == 2 else None)
-        reading = first or other
-        if not reading or not reading["is_chart"]:
+        reading = next((r for r in (first, other) if r and r["is_chart"]), None)
+        if reading is None:
             continue
-        both = bool(first and other)
+        both = len(readers) == 2
+        if both and not (first and other and first["is_chart"] and other["is_chart"]):
+            issues.append(Issue("warning", "chart_not_corroborated",
+                                f"Slide {slide.number}, exhibit {n}: two chart readings were unavailable.",
+                                "Market Update", sources=[Source(deck, slide=slide.number)]))
+            continue
         # two readers title a lone series differently ("Returns" / "Returns (net)"): with one series each, the label is enough
         lone = both and len(first["series"]) == len(other["series"]) == 1
         series_key = lambda s: "" if lone else canonical(s["name"])[0]  # noqa: E731
-        check = {(series_key(s), canonical(p["label"])[0]): p["value"]
+        check = {(series_key(s), canonical(p["label"])[0]): p
                  for s in (other["series"] if both else []) for p in s["points"]}
-        src = Source(deck, slide=slide.number, note=f"exhibit {n}: {reading['title']}; " + (
-            "read from the image by two models that agreed" if both else "read from the image by one model"))
         lo, hi, unit, dropped = reading["axis_min"], reading["axis_max"], reading["unit"], 0
         for s in reading["series"]:
-            kept = []
-            for p in s["points"]:
-                v = round(p["value"], 1) if not p["printed"] else p["value"]
-                inside = lo is None or hi is None or lo - 0.01 * (hi - lo) <= v <= hi + 0.01 * (hi - lo)
+            # Pick before filtering. An unconfirmed endpoint cannot silently become an interior point.
+            points = s["points"]
+            for p in (points if len(points) <= 4 else [points[0], points[-1]]):
                 match = check.get((series_key(s), canonical(p["label"])[0]))
-                if not inside or (both and (match is None or not _agree(v, match, tolerance))):
+                estimated = not p["printed"] or (match is not None and not match["printed"])
+                v = round(p["value"], 1) if estimated else p["value"]
+                inside = lo is None or hi is None or lo - 0.01 * (hi - lo) <= v <= hi + 0.01 * (hi - lo)
+                corroborated = match is not None and (
+                    _agree(v, match["value"], tolerance) if estimated else v == match["value"])
+                if not inside or (both and not corroborated):
                     dropped += 1
                     continue
-                kept.append((p["label"], v))
-                out.append(Evidence("", f"Slide {slide.number} exhibit “{reading['title']}” — {s['name']}, {p['label']}: "
-                                    f"{_shown(v, unit)}" + ("" if p["printed"] else " (estimated from the axis)"), src, "chart"))
-            # The change across a series is arithmetic, so code does it (SPEC §1.16); only along a time axis,
-            # where every label carries a date ("24Q4", "2025"), never between categories such as sectors.
-            if len(kept) >= 2 and all(any(ch.isdigit() for ch in label) for label, _ in kept):
-                (l0, v0), (l1, v1) = kept[0], kept[-1]
-                change = round(v1 - v0, 1)
-                shown = f"{change:+g} percentage points" if unit == "%" else ("+" if change > 0 else "") + _shown(change, unit)
-                out.append(Evidence("", f"Slide {slide.number} exhibit “{reading['title']}” — {s['name']}: change from "
-                                    f"{l0} to {l1} of {shown} (computed by code from two chart readings; "
-                                    "estimated from the axis)", src, "chart"))
+                point = ChartPoint(reading["title"], s["name"], p["label"], v, unit, estimated, n, len(readers))
+                out.append(point.evidence(deck, slide.number))
         if dropped:
             issues.append(Issue("warning", "chart_points_dropped", f"Slide {slide.number}, “{reading['title']}”: {dropped} "
-                                "chart value(s) were left out because the two readings disagreed or fell outside the "
-                                "chart's axis.", "Market Update", sources=[src]))
+                                "selected chart value(s) were left out because they could not be corroborated or fell "
+                                "outside the chart's axis.", "Market Update",
+                                sources=[Source(deck, slide=slide.number, note=f"exhibit {n}")]))
     return out, issues
+
+
+def replay_charts(snapshot: dict, deck: str, deck_hash: str, slides: list[Slide]) -> list[Evidence]:
+    """Validate a versioned replay and rebind locators to the deck in the new input folder."""
+    if not isinstance(snapshot, dict) or snapshot.get("version") != 1:
+        raise ValueError("unsupported chart evidence format")
+    if snapshot.get("deck_sha256") != deck_hash:
+        raise ValueError("the selected deck does not match the saved SHA-256")
+    readings = snapshot.get("readings")
+    if not isinstance(readings, list) or not readings:
+        raise ValueError("the chart evidence contains no readings")
+    exhibit_counts = {s.number: len(s.images) for s in slides}
+    points, seen = [], set()
+    try:
+        for row in readings:
+            number = row["slide"]
+            point = ChartPoint(**row["point"])
+            if type(number) is not int or type(point.exhibit) is not int or not (
+                1 <= point.exhibit <= exhibit_counts.get(number, 0)
+            ):
+                raise ValueError("a chart slide or exhibit no longer exists")
+            if (type(point.value) not in (int, float) or not isfinite(point.value)
+                    or type(point.estimated) is not bool or type(point.readers) is not int or point.readers not in (1, 2)
+                    or not isinstance(point.unit, str)
+                    or not all(isinstance(x, str) and x.strip() for x in (point.title, point.series, point.label))):
+                raise ValueError("invalid chart reading")
+            key = number, point.exhibit, norm(point.series), norm(point.label)
+            if key in seen:
+                raise ValueError("duplicate chart reading")
+            seen.add(key)
+            points.append(point.evidence(deck, number))
+    except (TypeError, KeyError) as exc:
+        raise ValueError("malformed chart evidence") from exc
+    return points
+
+
+def _add_market_figures(draft: Draft, section: Section, readings: list[Evidence]) -> list[Issue]:
+    rows, issues = [["Market exhibit", "Selected readings"]], []
+    for src in dict.fromkeys(e.source for e in readings):
+        group = [e for e in readings if e.source == src and e.point is not None]
+        if not group:
+            continue
+        cells, reviewed = [], []
+        decimal = any(not float(e.point.value).is_integer() for e in group)
+        for e in group:
+            point = e.point
+            label = f"{point.series}, {point.label}"
+            display = _display(point.value, point.unit, decimal)
+            cid = f"c{len(draft.claims) + 1}"
+            draft.claims.append(Claim(cid, section.title, "chart", f"{point.title}: {label}", point.value,
+                                      [src], display=display))
+            approx = "approx. " if point.estimated else ""
+            cells.append(f"{label}: {approx}{mark(cid, display)}")
+            reviewed.append(f"{label}: {approx}{display}")
+        rows.append([group[0].point.title, "; ".join(cells)])
+        issues.append(Issue("warning", "chart_value", f"Confirm against slide {src.slide} of the deck ({src.note}): "
+                            + "; ".join(reviewed) + ".", section.title, needs_ack=True, sources=[src]))
+    if len(rows) > 1:
+        section.page = True
+        section.blocks.insert(1, Block("table", rows=rows, origin="chart",
+                                       data={"widths": [0.32, 0.68], "align": "ll", "small": True}, id="market-figures"))
+    return issues
 
 
 # ---------- the writer-judge loop ----------
@@ -187,11 +275,13 @@ def _numbers(text: str) -> set[str]:
     return {m.replace(",", "").rstrip("0").rstrip(".") if "." in m else m.replace(",", "") for m in NUMBER.findall(text)}
 
 
-def code_problem(sentence: dict, evidence: dict[str, Evidence], names: str) -> str | None:
+def code_problem(sentence: dict, evidence: dict[str, Evidence], names: str, qualitative: bool = False) -> str | None:
     """Deterministic gate: the cited passages must contain every number and proper name in the sentence."""
     cited = [evidence[i] for i in sentence["evidence"] if i in evidence]
     if not cited or len(cited) != len(sentence["evidence"]):
         return "it cites no evidence, or an id that does not exist"
+    if qualitative and MARKET_FIGURE.search(sentence["text"]):
+        return "market figures are rendered separately; write a qualitative summary without figures"
     support = " ".join(e.text for e in cited)
     missing = _numbers(sentence["text"]) - _numbers(support)
     if missing:
@@ -224,7 +314,8 @@ def _loop(llm: LLM, purpose: str):
 
     def check(state: Loop) -> Loop:
         by_id = {e.id: e for e in state["evidence"]}
-        problems = {i: why for i, s in enumerate(state["sentences"]) if (why := code_problem(s, by_id, state["names"]))}
+        problems = {i: why for i, s in enumerate(state["sentences"])
+                    if (why := code_problem(s, by_id, state["names"], qualitative=purpose == "Market Update"))}
         passing = [i for i in range(len(state["sentences"])) if i not in problems]
         if passing:
             body = "\n\n".join(f"Sentence {i}: {state['sentences'][i]['text']}\nCited passages:\n" + "\n".join(
@@ -299,18 +390,21 @@ def _market_task(facts: Facts) -> str:
     sectors = [k for k, v in sorted(facts.property_mix, key=lambda kv: -(kv[1].value or 0)) if v.value][:3]
     return ("Write the Market Update: a concise condensation of the adviser's house-view deck for this client, in two "
             "paragraphs of three or four sentences each. Give most weight to what matters for a portfolio whose largest "
-            f"property-type exposures are {', '.join(sectors) or 'diversified'}. Reflect the quantitative signals in the chart "
-            "exhibits, not only the prose. The deck's market index returns are a different series from the client's benchmark: "
-            "report them as market figures and do not compare them with the client's portfolio or benchmark. Capitalization "
-            "rates and values move inversely.")
+            f"property-type exposures are {', '.join(sectors) or 'diversified'}. Summarize the direction and context of "
+            "the deck's market signals. The report prints the selected figures in a separate table. Write qualitative "
+            "commentary without digits, dates, amounts, or spelled-out numerical measures. Do not compare market "
+            "indices with the client's portfolio or benchmark. Capitalization rates and values move inversely.")
 
 
 def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], deck: str | None, prior: Prior | None,
-            llm: LLM, template: dict) -> tuple[list[Issue], list[dict]]:
+            llm: LLM, template: dict, points: list[Evidence]) -> tuple[list[Issue], list[dict]]:
     """Fill every slot block in place. Returns reviewer issues and a per-paragraph record of how it was written."""
     text, issues, record, jobs = template["text"], [], [], []
     by_fund = {d.fund: d for d in docs if d.fund}
     section_of = {b.id: s.title for s in draft.sections for b in s.blocks}
+    if points:
+        section = next(s for s in draft.sections if s.key == "market")
+        issues += _add_market_figures(draft, section, points)
 
     def standing(block, key: str, status: str, **kw) -> None:
         block.text, block.status, block.origin = text[key].format(**kw), status, "template"
@@ -342,8 +436,6 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
             evidence, method = _passages(doc, f"{subject} {STRATEGY_QUERY}", llm)
             jobs.append(Job(block, f"Strategy description, {subject}", _strategy_task(subject), evidence, method, source))
         else:
-            points, chart_issues = read_charts(slides, deck, llm, template["rules"]["chart_cross_check_tolerance"])
-            issues += chart_issues
             lines = [Evidence("", f"Slide {s.number} “{s.title}”: {line.lstrip('• ').strip()}", Source(deck, slide=s.number), "deck")
                      for s in slides for line in s.text.splitlines() if line.strip() and line.strip() != s.title]
             jobs.append(Job(block, "Market Update", _market_task(facts), lines + points,
@@ -369,18 +461,13 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
             issues.append(Issue("warning", "narrative_withheld", f"{job.purpose}: no drafted sentence passed verification, so "
                                 "the paragraph is withheld.", section))
             continue
-        by_id, parts, charts = {e.id: e for e in job.evidence}, [], []
+        by_id, parts = {e.id: e for e in job.evidence}, []
         for s in sentences:
             cited = [by_id[i] for i in s["evidence"]]
-            kind = "chart" if any(e.kind == "chart" for e in cited) else cited[0].kind
+            kind = "deck" if job.purpose == "Market Update" else cited[0].kind
             cid = f"c{len(draft.claims) + 1}"
             draft.claims.append(Claim(cid, section, kind, "supported by: " + " ¦ ".join(e.text for e in cited), None,
                                       list(dict.fromkeys(e.source for e in cited)), verified=True, display=s["text"]))
             parts.append(("\n\n" if s["starts_paragraph"] and parts else " " if parts else "") + mark(cid, s["text"]))
-            charts += [e for e in cited if e.kind == "chart"]
         block.text, block.status = "".join(parts), "ok"
-        for src in dict.fromkeys(e.source for e in charts):
-            used = "; ".join(e.text.split("” — ", 1)[-1] for e in charts if e.source == src)
-            issues.append(Issue("warning", "chart_value", f"Confirm against slide {src.slide} of the deck ({src.note}): {used}.",
-                                section, needs_ack=True, sources=[src]))
     return issues, record

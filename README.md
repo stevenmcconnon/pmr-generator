@@ -1,41 +1,47 @@
 # PMR generator
 
 Generates a client's quarterly Performance Measurement Report from the files in `inputs/`. You give it
-a client and a quarter; it finds the right files, computes every figure in code, drafts the report as a
-PDF in the house format, and stops for a person to review and approve.
+a client and a quarter. It locates the inputs, computes the portfolio figures in code, drafts the
+report in the prior quarter's style, and pauses for review. Models summarize cited passages and
+read market chart images. A reviewer confirms those chart readings before approval.
 
-The generated 4Q25 report for CPERS is in [`output/`](output/), with its source manifest. The write-up
-is [`docs/WRITEUP.md`](docs/WRITEUP.md). The original brief is in [`assignment/`](assignment/).
+Start with the [4Q25 CPERS review draft](output/CPERS_4Q25_PMR_DRAFT.pdf), its
+[review status](output/review.json), and the [source manifest](output/manifest.json).
+The [engineering write-up](docs/WRITEUP.md) covers the design and verification.
 
 ## Run it (Windows 11, Python 3.12)
 
 ```powershell
 py -3.12 -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-python -m pmr CPERS 4Q25          # generate the draft; prints the issues and the run folder
-python -m pmr                     # or: open the review page and type the client and quarter there
+.venv\Scripts\python.exe -m pmr CPERS 4Q25   # generate the draft and print review issues
+.venv\Scripts\python.exe -m pmr              # open the local review page
 ```
 
-On macOS or Linux use `python3.12 -m venv .venv` and `source .venv/bin/activate`; the rest is the same.
+The remaining examples use `python` for the virtual environment's interpreter. On macOS or Linux,
+create it with `python3.12 -m venv .venv` and use `.venv/bin/python` for those commands.
 
 The inputs folder defaults to `inputs/`. To point at another package: `python -m pmr CPERS 1Q26 --inputs D:\unseen`.
-Nothing in the code names a client, a quarter, a fund or a file.
+Client-specific report values and file selections are resolved at runtime.
 
 **API keys.** Set `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` in the environment. Neither is required:
 
 | Keys set | What you get |
 |---|---|
-| none | Every figure, the fund selection, compliance, all exhibits and the appendix. The manager commentary, strategy descriptions and market commentary are each replaced by one italic line saying they were not generated. |
+| none | Portfolio figures, fund selection, compliance, portfolio exhibits and appendix. Manager commentary, strategy descriptions and the market update (including chart readings) are marked unavailable. |
 | one of the two | The narrative as well, written and checked by that provider's model. Charts are read by one model. Without the OpenAI key, passage search is keyword-only. |
 | both | Claude writes; charts are read by both models and only agreed values are used; the OpenAI model judges what Claude wrote; passage search adds embeddings. |
+
+The Market Update prints chart figures in a separate table. Code selects short series and the
+endpoints of longer series, and the commentary describes the outlook in words.
 
 No docling is used, so nothing is downloaded on first run.
 
 ## What a run produces
 
-Everything goes to `runs/<CLIENT>_<QUARTER>/`:
+The command line writes to `runs/<CLIENT>_<QUARTER>/`. The browser uses the same location for the
+first run and adds `.2`, `.3`, and so on for later runs for that client and quarter.
 
 | File | What it is |
 |---|---|
@@ -45,20 +51,50 @@ Everything goes to `runs/<CLIENT>_<QUARTER>/`:
 | `review.json` | Blockers, warnings, who confirmed what, whether the report can be finalized, and the history of review actions. |
 | `inventory.json` | Every file found in the inputs folder and why it was used or ignored. |
 | `run.json` | SHA-256 of every input, package versions, models called, tokens, estimated cost, time, and how each narrative paragraph was written. |
+| `chart-evidence.json` | Portable chart readings, model provenance, and the selected deck's SHA-256. Exported when the report has chart readings. |
 | `checkpoint.sqlite` | The paused run, so review can continue later or from another process. |
 
 ## Review and approve
 
-In the browser (`python -m pmr`): click any underlined figure to see its source; confirm warnings; edit
-or remove a narrative paragraph; ask the assistant about the run; finalize. The Finalize button stays
-locked while there is a blocker or an unconfirmed item.
+In the browser (`python -m pmr`), the Input folder field starts at `inputs/` or the folder supplied with
+`--inputs`. Enter another local folder path to switch packages. Generate draft rescans the folder and
+keeps earlier browser runs available under Runs. Open Input files to see the files used and skipped,
+with the reason for each decision. Select a section to jump to it and its related issues.
+
+Click an underlined figure to open its evidence inspector. You can confirm warnings, edit or remove a
+narrative paragraph, and ask about the active run. The Finalize button stays
+locked while there is a blocker or an unconfirmed item. Finalization checks the selected input hashes
+and verifies the candidate PDF before publishing it.
+
+Chart figures open the original exhibit beside the reading. A reviewer can correct a numeric
+reading in its existing unit, with a name and reason. The draft and manifest retain the correction
+history, the exhibit needs confirmation again, and commentary that cited the changed exhibit is
+withheld. Downloaded chart evidence preserves the original readings, independent of review edits.
+
+To rebuild the same chart figures on another machine, use **Download chart evidence** in the run
+or copy its `chart-evidence.json`. For example, use the [CPERS sample evidence](output/chart-evidence.json)
+to generate in a separate output folder:
+
+```powershell
+python -m pmr CPERS 4Q25 --chart-replay output/chart-evidence.json --out runs_replay
+```
+
+Replay uses the saved values with the identical deck, even if the deck was renamed or there are
+no API keys. It does not reuse approvals or freeze the narrative. Treat replay files as run
+artifacts from a trusted source. The SHA-256 identifies the deck, and the reviewer still checks the
+saved values against it. If the deck changed, generate without replay and confirm the new readings.
+
+When competing outlook decks or manager reports match, identical copies are deduplicated. Distinct
+candidates are withheld and flagged. Allocation history has to match both the target and NAV at
+quarter-end within the workbook's rounding scale. If different histories satisfy both checks,
+the report withholds the exhibit and lists the competing sources.
 
 From the command line:
 
 ```powershell
 python -m pmr CPERS 4Q25 --preflight                       # which files would be used, and why
 python -m pmr CPERS 4Q25 --status
-python -m pmr CPERS 4Q25 --ack all --by "Your Name"         # confirm the items that need a person
+python -m pmr CPERS 4Q25 --ack ISSUE_ID --by "Your Name"    # after checking that issue against its source
 python -m pmr CPERS 4Q25 --finalize --by "Your Name"
 ```
 
@@ -68,14 +104,25 @@ python -m pmr CPERS 4Q25 --finalize --by "Your Name"
 python -m pytest
 ```
 
-50 tests, about 20 seconds, no network and no API key. They cover the 4Q25 answers, each rule on its
-own, the narrative checks with a scripted model, damaged or unfamiliar input packages, and three whole
-packages for other clients written by `tools/make_package.py` with an independently computed answer key. One test
-runs the report twice in clean folders and compares the PDF and manifest byte for byte.
+The suite needs no network or API key. It covers the supplied CPERS 4Q25 package, five complete
+synthetic packages, individual rules, and narrative checks with a scripted model. The synthetic
+packages each have a separately computed answer key. A repeatability test compares the no-key PDF
+and manifest byte for byte across separate run folders.
 
-**Other clients.** `python tools/make_package.py lakeshore generated\lakeshore` writes a complete package
-(flash, committee log, prior report, manager reports, a deck with chart images) for an invented client;
-`harbor` and `ridgemont` are the other two. Run one with `python -m pmr LMEPF 2Q26 --inputs generated\lakeshore`.
+Run all five synthetic packages with `python -m pytest tests/test_generated.py`, or select one with
+`python -m pytest tests/test_generated.py -k cedar`.
+
+| Scenario | Client and quarter | Distinct test case |
+|---|---|---|
+| `lakeshore` | `LMEPF 2Q26` | Three sleeves and a manager NAV disagreement |
+| `harbor` | `HCTRA 1Q27` | Reversals across two annual committee logs and a sector-limit breach |
+| `ridgemont` | `RFRPF 3Q26` | Five funds with overlapping attribution roles |
+| `cedar` | `CVPWF 4Q26` | Shifted workbook rows and columns, a liquidated fund with zero NAV, and explicit zero ex-US exposure |
+| `summit` | `SCTPT 2Q27` | A carried approval, an approval already in the flash, and a leverage-limit breach |
+
+To generate a package for the browser or command line, use `python tools/make_package.py cedar
+generated/cedar`. Then enter `generated/cedar` in the app's Input folder field, or run
+`python -m pmr CVPWF 4Q26 --inputs generated/cedar`.
 
 **A real portfolio.** `tools/real_flash.py` rebuilds a flash workbook from the "Performance Flash Report"
 pages of a consultant's report that a public pension board has posted, so the generator can be run on

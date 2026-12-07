@@ -1,16 +1,18 @@
-# Runs the tests and one full report on Windows with Python 3.12, the environment the brief specifies.
+# Runs the tests and two report generations on a hosted Windows runner with Python 3.12.
 # No API key is set here, so no model is called: this checks installation, file handling and output.
 name: windows
-on: [push, workflow_dispatch]
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   run:
-    runs-on: windows-latest
+    runs-on: windows-2025
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+      - run: python -m pip install -r requirements.txt
       - run: python -m pytest
       - run: python -m pmr CPERS 4Q25
       - run: python -m pmr CPERS 4Q25 --status

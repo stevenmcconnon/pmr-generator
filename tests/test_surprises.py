@@ -7,6 +7,9 @@ import shutil
 
 import openpyxl
 import pymupdf
+import pytest
+from pptx import Presentation
+from pptx.util import Inches
 
 from pmr import pipeline
 from tests.test_narrative import Scripted, _chart
@@ -38,6 +41,96 @@ def _manifest(out):
     return json.loads((out / "manifest.json").read_text(encoding="utf-8"))
 
 
+def _decisions(out):
+    inventory = json.loads((out / "inventory.json").read_text(encoding="utf-8"))
+    return {f["file"]: f["decision"] for f in inventory["files"]}
+
+
+@pytest.mark.parametrize("field, replacement", [("Unfunded Commitments", None), ("Contributions", "unknown")])
+def test_required_zero_cannot_be_blank_and_optional_flow_cannot_be_text(package, tmp_path, field, replacement):
+    def change(wb):
+        sheet = wb["FundingStatus(Agg)" if field == "Unfunded Commitments" else "CashActivity(Agg)"]
+        header = next(r for r in sheet.iter_rows() if r[0].value == "Investment")
+        column = next(c.column for c in header if c.value == field)
+        for row in sheet.iter_rows(min_row=header[0].row + 1):
+            if row[0].value == "Cornerstone Core Property Fund":
+                cell = row[column - 1]
+                assert cell.value in (0, None)
+                cell.value = replacement
+                return
+        raise AssertionError("fixture fund not found")
+
+    _edit(package / "flash_4Q25.xlsx", change)
+    review = pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
+    assert not review["can_finalize"]
+    assert any(i["code"] == "footing" and field in i["message"] and "missing or non-numeric" in i["message"]
+               for i in review["issues"])
+
+
+def test_same_quarter_decks_resolve_by_content_or_surface_conflict(package, tmp_path):
+    source = package / "market_outlook_4Q25.pptx"
+    alt = package / "z_revised_outlook_4Q25.pptx"
+    shutil.copy(source, alt)
+    runs = tmp_path / "runs"
+    out = pipeline.run_dir(runs, "CPERS", "4Q25")
+    pipeline.start("CPERS", "4Q25", package, runs)
+    assert _decisions(out)[alt.name] == f"ignored: identical to {source.name}"
+    deck = Presentation(alt)
+    textbox = deck.slides[0].shapes.add_textbox(Inches(1), Inches(4), Inches(4), Inches(1))
+    textbox.text = "Revised house-view outlook"
+    deck.save(alt)
+    review = pipeline.start("CPERS", "4Q25", package, runs)
+    issue = next(i for i in review["issues"] if i["code"] == "deck_ambiguous")
+    assert issue["needs_ack"] and not review["can_finalize"] and review["blockers"] == 0
+    assert {s["file"] for s in issue["sources"]} == {source.name, alt.name}
+    assert all(_decisions(out)[p.name].startswith("ignored: competing") for p in (source, alt))
+    assert not any(c["kind"] in {"chart", "deck"} for c in _manifest(out)["claims"])
+
+
+def test_competing_manager_reports_do_not_supplant_the_flash(package, tmp_path):
+    source = package / "manager_reports/redwood_logistics_trust_4Q25.pdf"
+    alt = source.with_name("z_revised_redwood_4Q25.pdf")
+    with pymupdf.open(source) as doc:
+        doc.new_page().insert_text((72, 72), "Revised manager commentary and different NAV")
+        doc.save(alt)
+    runs = tmp_path / "runs"
+    review = pipeline.start("CPERS", "4Q25", package, runs)
+    out = pipeline.run_dir(runs, "CPERS", "4Q25")
+    issue = next(i for i in review["issues"] if i["code"] == "manager_reports_conflict")
+    assert issue["needs_ack"] and not review["can_finalize"]
+    paths = {p.relative_to(package).as_posix() for p in (source, alt)}
+    assert {s["file"] for s in issue["sources"]} == paths
+    assert all(_decisions(out)[p].startswith("ignored: conflicting") for p in paths)
+    assert "1,367,036" in _pdf_text(out, review)
+
+
+def test_allocation_requires_both_closing_figures_and_withholds_a_tie(package, tmp_path):
+    source = package / "allocation_history.xlsx"
+    alt = package / "z_other_client_allocation.xlsx"
+    shutil.copy(source, alt)
+    runs = tmp_path / "runs"
+    out = pipeline.run_dir(runs, "CPERS", "4Q25")
+
+    def change(wb):
+        ws = wb.active
+        ws.cell(ws.max_row, 2).value += 25
+
+    _edit(alt, change)
+    pipeline.start("CPERS", "4Q25", package, runs)
+    assert _decisions(out)[source.name].startswith("used as allocation")
+    assert _decisions(out)[alt.name].startswith("ignored:")
+    assert any(c["text"].startswith("allocation history:") and c["sources"][0]["file"] == source.name
+               for c in _manifest(out)["claims"])
+
+    shutil.copy(source, alt)
+    _edit(alt, lambda wb: setattr(wb.active["B2"], "value", wb.active["B2"].value + 25))
+    review = pipeline.start("CPERS", "4Q25", package, runs)
+    issue = next(i for i in review["issues"] if i["code"] == "allocation_ambiguous")
+    assert issue["needs_ack"] and not review["can_finalize"]
+    assert {s["file"] for s in issue["sources"]} == {source.name, alt.name}
+    assert not any(c["text"].startswith("allocation history:") for c in _manifest(out)["claims"])
+
+
 def test_two_hundred_irrelevant_files_change_nothing(golden, package, tmp_path):
     review, folder, _ = golden
     for i in range(70):
@@ -58,6 +151,31 @@ def test_missing_prior_report_is_a_blocker_but_the_draft_is_still_produced(packa
     assert review["status"] == "draft" and review["blockers"] >= 1 and not review["can_finalize"]
     assert "$436.1M" in _pdf_text(out, review)  # flash figures do not depend on the prior report
     assert pipeline.act(out, {"action": "finalize", "by": "R"})["status"] == "draft"  # a blocker cannot be approved away
+
+
+def test_finalization_refuses_a_source_changed_after_review(package, tmp_path):
+    review = pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
+    assert review["can_finalize"]
+    out = pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25")
+    # A change to a PDF would escape the verifier's direct workbook cell re-read.
+    (package / "prior_pmr_3Q25.pdf").unlink()
+    result = pipeline.act(out, {"action": "finalize", "by": "Test Reviewer"})
+    assert result["status"] == "draft" and result["pdf"] == review["pdf"] and not result["can_finalize"]
+    assert any(i["code"] == "input_changed" for i in result["issues"])
+    assert result["history"][-1]["result"].startswith("refused")
+    assert list(out.glob("*.pdf")) == [out / review["pdf"]]
+
+
+def test_finalization_does_not_publish_a_pdf_that_fails_verification(inputs, tmp_path, monkeypatch):
+    from pmr.contracts import Issue
+
+    review = pipeline.start("CPERS", "4Q25", inputs, tmp_path / "runs")
+    assert review["can_finalize"]
+    out = pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25")
+    monkeypatch.setattr(pipeline.verify, "check", lambda *args: [Issue("blocker", "not_in_output", "Missing figure")])
+    result = pipeline.act(out, {"action": "finalize", "by": "Test Reviewer"})
+    assert result["status"] == "draft" and result["blockers"] == 1
+    assert list(out.glob("*.pdf")) == [out / review["pdf"]]
 
 
 def test_two_candidate_flashes_or_an_unknown_client_fail_with_a_report(package, tmp_path):
@@ -111,7 +229,7 @@ def test_another_client_gets_no_trace_of_this_one(package, tmp_path):
     assert name in text and "HCERF Custom Benchmark" in text and not re.search("CPERS|Cascadia", text)
 
 
-def test_full_run_with_models_grounds_and_gates_the_narrative(monkeypatch, inputs, tmp_path):
+def test_full_run_with_models_grounds_and_gates_the_narrative(monkeypatch, inputs, package, tmp_path):
     """End to end with a scripted model: prose is traced sentence by sentence, chart values wait for a person."""
     def answers(purpose, provider, parts, n):
         if purpose.startswith("read chart"):
@@ -122,6 +240,7 @@ def test_full_run_with_models_grounds_and_gates_the_narrative(monkeypatch, input
         eid, passage = next(((i, t) for i, t in lines if "estimated from the axis" in t), lines[3])
         return {"sentences": [{"text": f"As reported, approximately: {passage}", "evidence": [eid], "starts_paragraph": False}]}
 
+    live_factory = pipeline.LLM
     monkeypatch.setattr(pipeline, "LLM", lambda cache, models: Scripted(tmp_path, answers))
     review = pipeline.start("CPERS", "4Q25", inputs, tmp_path / "runs")
     out = pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25")
@@ -129,7 +248,55 @@ def test_full_run_with_models_grounds_and_gates_the_narrative(monkeypatch, input
     claims = _manifest(out)["claims"]
     chart = [c for c in claims if c["kind"] == "chart"]
     assert chart and chart[0]["sources"][0]["slide"] and chart[0]["page"]  # slide in, page out
+    assert all(c["value"] is not None and c["verified"] is None for c in chart)  # numeric claims await human confirmation
+    assert any(i["code"] == "narrative_withheld" and i["section"] == "Market Update" for i in review["issues"])
     assert any(c["kind"] == "manager_report" and c["sources"][0]["page"] == 1 for c in claims)
+    evidence = out / "chart-evidence.json"
+    from pmr.review_app import create_app
+
+    client = create_app(inputs, out.parent).test_client()
+    assert client.get("/chart-evidence?run=CPERS_4Q25").data == evidence.read_bytes()
+    with pytest.raises(ValueError, match="different --out"):
+        pipeline.start("CPERS", "4Q25", inputs, out.parent, chart_replay=evidence)
+    monkeypatch.setattr(pipeline, "LLM", live_factory)  # no configured model and no cached scripted answers
+    deck = package / "market_outlook_4Q25.pptx"
+    relocated = deck.rename(package / "relocated-outlook.pptx")
+    replay_root = tmp_path / "replay"
+    replay = pipeline.start("CPERS", "4Q25", package, replay_root, chart_replay=evidence)
+    replay_out = pipeline.run_dir(replay_root, "CPERS", "4Q25")
+    replay_chart = [c for c in _manifest(replay_out)["claims"] if c["kind"] == "chart"]
+    identity = lambda c: (c["text"], c["value"], c["display"], c["sources"][0]["slide"])  # noqa: E731
+    assert list(map(identity, replay_chart)) == list(map(identity, chart))
+    assert {c["sources"][0]["file"] for c in replay_chart} == {relocated.name}
+    assert replay["blockers"] == 0 and replay["awaiting_confirmation"] == review["awaiting_confirmation"]
+    assert json.loads((replay_out / "run.json").read_text())["models"]["calls"] == 0
+    chart_client = create_app(package, replay_root).test_client()
+    claim = replay_chart[0]
+    image_url = f"/chart-image?run=CPERS_4Q25&claim={claim['id']}"
+    image = chart_client.get(image_url)
+    assert image.status_code == 200 and image.mimetype == "image/png"
+    by = "Test Reviewer"
+    issue = next(i for i in replay["issues"] if i["code"] == "chart_value" and i["sources"][0]["slide"] == claim["sources"][0]["slide"])
+    acknowledged = pipeline.act(replay_out, {"action": "ack", "issue": issue["id"], "by": by})
+    assert acknowledged["awaiting_confirmation"] == replay["awaiting_confirmation"] - 1
+    snapshot = (replay_out / "chart-evidence.json").read_bytes()
+    response = chart_client.post("/api/act?run=CPERS_4Q25", json={
+        "action": "correct_chart", "claim": claim["id"], "value": "7.2", "by": by, "reason": "Read against source plot."})
+    after = response.get_json()
+    assert after["claims"][claim["id"]]["display"] == "7.2%"
+    assert after["review"]["awaiting_confirmation"] == replay["awaiting_confirmation"]
+    assert after["review"]["blockers"] == 0 and not after["review"]["can_finalize"]
+    manifest = _manifest(replay_out)
+    audit = manifest["chart_corrections"][0]
+    assert audit["before"]["value"] == claim["value"] and audit["after"]["value"] == 7.2 and audit["by"] == by and audit["reason"]
+    assert (replay_out / "chart-evidence.json").read_bytes() == snapshot
+    assert "7.2%" in _pdf_text(replay_out, after["review"])
+    with relocated.open("ab") as stream:
+        stream.write(b"changed deck bytes")
+    assert chart_client.get(image_url).status_code == 409
+    invalid = pipeline.start("CPERS", "4Q25", package, replay_root, chart_replay=evidence)
+    assert any(i["code"] == "chart_replay_invalid" for i in invalid["issues"]) and not invalid["can_finalize"]
+    assert not (replay_out / "chart-evidence.json").exists()
     for issue in [i for i in review["issues"] if i["needs_ack"]]:
         review = pipeline.act(out, {"action": "ack", "issue": issue["id"], "by": "R"})
     assert review["can_finalize"]
@@ -205,3 +372,38 @@ def test_prior_report_in_another_house_style(tmp_path):
     titles = {"sleeve_titles": {"Tactical": "Tactical and Special Situations Portfolio"}}
     assert [report.sleeve_title(n, titles) for n in ("Value Added Portfolio", "Core Commingled Funds", "Tactical Investments")] == \
         ["Value Added Portfolio", "Core Portfolio", "Tactical and Special Situations Portfolio"]
+
+
+def test_a_blank_fee_counts_as_zero_when_the_row_still_foots(package, tmp_path):
+    def change(wb):
+        sheet = wb["CashActivity(Agg)"]
+        header = next(r for r in sheet.iter_rows() if r[0].value == "Investment")
+        col = {c.value: c.column - 1 for c in header if c.value}
+        rows = [r for r in sheet.iter_rows(min_row=header[0].row + 1) if isinstance(r[col["Manager Fees"]].value, (int, float))]
+        fee = next(r for r in rows if r[0].value == "Cornerstone Core Property Fund")[col["Manager Fees"]].value
+        for r in rows:  # the fee is netted in appreciation instead, so the fund, its sleeve and the totals still foot
+            if r[0].value == "Cornerstone Core Property Fund":
+                r[col["Manager Fees"]].value = None
+            elif r[0].value in ("Strategic Investments", "Vectera Initiated Investments") or str(r[0].value).endswith("Portfolio"):
+                r[col["Manager Fees"]].value -= fee
+            else:
+                continue
+            r[col["Appreciation"]].value -= fee
+
+    _edit(package / "flash_4Q25.xlsx", change)
+    review = pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
+    assert review["blockers"] == 0, [i["message"] for i in review["issues"] if i["level"] == "blocker"]
+
+
+def test_a_deck_is_recognised_by_its_file_name_when_its_slides_do_not_say(package, tmp_path):
+    from pptx import Presentation
+    deck = package / "market_outlook_4Q25.pptx"
+    prs = Presentation(deck)
+    for slide in prs.slides:
+        for shape in slide.shapes:
+            if shape.has_text_frame:
+                for run in (r for p in shape.text_frame.paragraphs for r in p.runs):
+                    run.text = re.sub("(?i)outlook|house view|market update", "briefing", run.text)
+    prs.save(deck)
+    pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
+    assert _decisions(pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25"))[deck.name].startswith("used")

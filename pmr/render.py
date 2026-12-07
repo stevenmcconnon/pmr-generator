@@ -18,6 +18,7 @@ from reportlab.lib.colors import HexColor, white
 from reportlab.lib.enums import TA_JUSTIFY
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfbase.pdfmetrics import stringWidth
+from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, HRFlowable, PageBreak, PageTemplate,
                                 Paragraph, Spacer, Table, TableStyle)
@@ -28,9 +29,10 @@ MARGIN = 54
 WIDTH = letter[0] - 2 * MARGIN
 
 
-def _markup(text: str) -> str:
-    """Strip claim markers and escape for ReportLab, keeping <b> tags."""
-    return escape(MARKER.sub(r"\2", text)).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
+def _markup(text: str, track: bool = False) -> str:
+    """Keep bold tags and turn claim markers into layout anchors in tracked text."""
+    safe = escape(text).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
+    return MARKER.sub(lambda m: f'<link href="pmr-claim:{m[1]}">{m[2]}</link>' if track else m[2], safe)
 
 
 def _styles(st: dict) -> dict[str, ParagraphStyle]:
@@ -57,7 +59,7 @@ def _table(block: Block, st: dict) -> Table:
     n = len(rows[0])
     size = (6.4 if n > 8 else 7.0) if small else 7.2
     align = block.data.get("align") or "l" + "r" * (n - 1)
-    cell = lambda text, i, head: Paragraph(_markup(str(text)), ParagraphStyle(  # noqa: E731
+    cell = lambda text, i, head: Paragraph(_markup(str(text), track=True), ParagraphStyle(  # noqa: E731
         "c", fontName=st["font"] + ("-Bold" if head else ""), fontSize=size, leading=size + 2.2,
         textColor=white if head else HexColor("#000000"), alignment={"l": 0, "r": 2, "c": 1}[align[i]]))
     data = [[cell(v, i, r == 0) for i, v in enumerate(row)] for r, row in enumerate(rows)]
@@ -184,6 +186,42 @@ class _Doc(BaseDocTemplate):
             self.started[flowable.block_id] = self.page
 
 
+class _ClaimCanvas(Canvas):
+    """Collect ReportLab's text-run rectangles without writing links into the client PDF."""
+
+    def __init__(self, *args, regions: dict, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.regions = regions
+
+    def linkURL(self, url, rect, relative=0, **kwargs):
+        if url.startswith("pmr-claim:"):
+            self.record_region(url.removeprefix("pmr-claim:"), rect, relative)
+            return
+        super().linkURL(url, rect, relative=relative, **kwargs)
+
+    def record_region(self, key, rect, relative=1):
+        x0, y0, x1, y1 = self._absRect(rect, relative)
+        height = self._pagesize[1]
+        self.regions.setdefault(key, []).append((self.getPageNumber(), (x0, height - y1, x1, height - y0)))
+
+
+class _TrackedParagraph(Paragraph):
+    """Track the whole prose box because justification shifts individual word positions."""
+
+    region_key = ""
+
+    def split(self, availWidth, availHeight):
+        parts = super().split(availWidth, availHeight)
+        for part in parts:
+            part.region_key = self.region_key
+        return parts
+
+    def draw(self):
+        if self.region_key:
+            self.canv.record_region(self.region_key, (0, 0, self.width, self.height))
+        return super().draw()
+
+
 def _flowables(draft: Draft, template: dict) -> list:
     st, sty = template["style"], _styles(template["style"])
     firm = draft.firm
@@ -205,12 +243,15 @@ def _flowables(draft: Draft, template: dict) -> list:
                 out += [_chart(b, st), Spacer(1, 6)]
             else:
                 style = sty["pending" if b.status != "ok" else {"p": "body"}.get(b.kind, b.kind)]
-                out += [Paragraph(_markup(part), style) for part in b.text.split("\n\n")]
+                for part in b.text.split("\n\n"):
+                    paragraph = _TrackedParagraph(_markup(part), style)
+                    paragraph.region_key = f"prose:{b.id}"
+                    out.append(paragraph)
     return out
 
 
-def render(draft: Draft, template: dict, path: Path, final: bool) -> dict[str, int]:
-    """Write the PDF. Returns the page each block starts on."""
+def render(draft: Draft, template: dict, path: Path, final: bool) -> tuple[dict[str, int], dict]:
+    """Write the PDF and return the block pages and exact rectangles of inline claims."""
     st, firm = template["style"], draft.firm
 
     def footer(canvas, doc) -> None:
@@ -229,5 +270,6 @@ def render(draft: Draft, template: dict, path: Path, final: bool) -> dict[str, i
     frame = Frame(MARGIN, 56, WIDTH, letter[1] - 50 - 56, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
     doc.addPageTemplates(PageTemplate(id="page", frames=[frame], onPage=footer))
     doc.started = {}
-    doc.build(_flowables(draft, template))
-    return doc.started
+    regions = {}
+    doc.build(_flowables(draft, template), canvasmaker=lambda *a, **kw: _ClaimCanvas(*a, regions=regions, **kw))
+    return doc.started, regions

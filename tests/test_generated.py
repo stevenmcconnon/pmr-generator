@@ -1,6 +1,6 @@
 """Whole packages the system has never seen, written by tools/make_package.py: another client, quarter,
 number of sleeves, fund list, guideline limits and committee log. The expected answers are worked out by
-that script from its own numbers, with no code in common with the generator under test."""
+that script from its own numbers without calling the report's portfolio computations."""
 
 import json
 import re
@@ -20,12 +20,12 @@ import make_package  # noqa: E402
 @pytest.fixture(scope="module", params=list(make_package.SCENARIOS))
 def run(request, tmp_path_factory):
     root = tmp_path_factory.mktemp(request.param)
-    expected = make_package.build(request.param, root / "inputs")
-    mp = pytest.MonkeyPatch()
-    mp.delenv("ANTHROPIC_API_KEY", raising=False)
-    mp.delenv("OPENAI_API_KEY", raising=False)
-    review = pipeline.start(expected["code"], expected["quarter"], root / "inputs", root / "runs")
-    mp.undo()
+    make_package.build(request.param, root / "inputs")
+    expected = json.loads((root / "inputs" / "expected.json").read_text(encoding="utf-8"))
+    with pytest.MonkeyPatch.context() as mp:
+        mp.delenv("ANTHROPIC_API_KEY", raising=False)
+        mp.delenv("OPENAI_API_KEY", raising=False)
+        review = pipeline.start(expected["code"], expected["quarter"], root / "inputs", root / "runs")
     folder = pipeline.run_dir(root / "runs", expected["code"], expected["quarter"])
     with pymupdf.open(folder / review["pdf"]) as doc:
         text = " ".join(" ".join(pg.get_text().split()) for pg in doc)
@@ -42,6 +42,15 @@ def test_runs_clean_and_foots(run):
     assert review["status"] == "draft" and review["blockers"] == 0, [i["message"] for i in review["issues"]]
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
     assert all(c["ok"] for c in manifest["footing_checks"])
+    assert manifest["client"] == expected["client"] and manifest["quarter"] == expected["quarter"]
+    amounts = {c["text"]: c["value"] for c in manifest["claims"] if c["value"] is not None}
+    assert amounts["NAV"] == pytest.approx(expected["nav"], rel=0, abs=0.01)
+    assert amounts["committed or approved"] == pytest.approx(expected["committed_or_approved"], rel=0, abs=0.01)
+    for fund, contribution in expected["contributions"].items():
+        assert amounts[f"{fund} contribution"] == pytest.approx(contribution, rel=0, abs=0.01)
+    for fund in expected["zero_nav"]:
+        claim = next(c for c in manifest["claims"] if c["text"] == f"{fund} Ending MV")
+        assert claim["value"] == 0 and claim["verified"]
     assert not re.search("CPERS|Cascadia|Redwood|Cornerstone|Meridian", text)  # nothing of the sample client
 
 
@@ -63,8 +72,15 @@ def test_headline_figures(run):
         assert figure in text, figure
     for title in expected["sleeve_titles"]:
         assert title in text, title
-    for item in expected["open"]:
-        assert f"{item['fund']} — {fmt.usd_m(item['amount'])}, approved {item['month']}" in text
+    activity = next(s for s in draft.sections if s.key == "activity")
+    activity_text = " ".join(plain_text(b.text) for b in activity.blocks)
+    for item in expected["open"] + expected["settled"]:
+        assert f"{item['fund']} — {fmt.usd_m(item['amount'])}, approved {item['month']}" in activity_text
+    for item in expected["carryover"]:
+        assert item["fund"] not in activity_text
+    target_count = len(expected["open"]) + len(expected["carryover"])
+    stats = dict(_table(draft, "statistics"))
+    assert stats["Approved, not yet closed"] == str(target_count)
     for fund in expected["reversed"]:
         assert fund in text
     for never in ("Aspen Core", "Fairmount", "Cedar Point"):  # another client, another category, no decision
@@ -82,12 +98,12 @@ def test_compliance(run):
     assert ltv[-1] == status(c["ltv"]["ok"]) and all(fmt.pct(x, 1) in ltv[2] for x in c["ltv"]["actual"])
     ret = next(r for k, r in rows.items() if "eturn" in k)
     assert ret[-1] == status(c["ret"]["ok"]) and all(fmt.pct(x) in ret[2] for x in c["ret"]["actual"])
-    if c["ex_us"]:
-        ex = next(r for k, r in rows.items() if "ocation" in k)
-        assert ex[-1] == status(c["ex_us"]["ok"]) and fmt.pct(c["ex_us"]["actual"], 1) in ex[2]
-    breached = [k for k, v in c.items() if v and not v["ok"]]
-    flagged = [i for i in review["issues"] if "compliance" in i["message"].lower() and i["needs_ack"]]
-    assert bool(breached) == bool(flagged)  # a breach must be put in front of the reviewer, and only a breach
+    ex = next(r for k, r in rows.items() if "ocation" in k)
+    assert ex[-1] == status(c["ex_us"]["ok"]) and fmt.pct(c["ex_us"]["actual"], 1) in ex[2]
+    breached = {"return" if k == "ret" else k for k, v in c.items() if not v["ok"]}
+    flagged = {i["code"].removeprefix("compliance_breach_") for i in review["issues"]
+               if i["code"].startswith("compliance_breach_") and i["needs_ack"]}
+    assert breached == flagged
 
 
 def test_evidence_gaps_are_reported(run):

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from io import BytesIO
 from pathlib import Path
 
 import pymupdf
@@ -79,7 +80,7 @@ def match_fund(doc: Doc, resolver: Resolver) -> Match:
     return best
 
 
-def read_deck(path: Path) -> list[Slide]:
+def read_deck(path: Path | BytesIO) -> list[Slide]:
     slides = []
     for i, s in enumerate(Presentation(path).slides, start=1):
         texts = [sh.text_frame.text.strip() for sh in s.shapes if sh.has_text_frame and sh.text_frame.text.strip()]

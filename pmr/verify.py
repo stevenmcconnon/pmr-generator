@@ -23,9 +23,17 @@ def _squash(text: str) -> str:
     return "".join(text.split())
 
 
-def check(draft: Draft, pdf: Path | None, root: Path, started: dict[str, int] | None = None) -> list[Issue]:
-    """`started` is the page each block begins on, from the renderer; with it a figure is looked for only where
-    its own block was drawn, so the recorded page is exact and a figure cannot be "found" somewhere else."""
+def _characters(page) -> list[tuple[float, float, str]]:
+    """Glyph centers avoid counting text in neighboring cells that merely touches a rectangle."""
+    return [((x0 + x1) / 2, (y0 + y1) / 2, ch["c"])
+            for block in page.get_text("rawdict")["blocks"] if block["type"] == 0
+            for line in block["lines"] for span in line["spans"] for ch in span["chars"]
+            for x0, y0, x1, y1 in [ch["bbox"]]]
+
+
+def check(draft: Draft, pdf: Path | None, root: Path, started: dict[str, int] | None = None,
+          regions: dict | None = None) -> list[Issue]:
+    """Check prose and table figures inside their drawn rectangles, including wrapping and page breaks."""
     issues: list[Issue] = []
     claims = {c.id: c for c in draft.claims}
     books: dict[str, openpyxl.Workbook] = {}
@@ -43,11 +51,18 @@ def check(draft: Draft, pdf: Path | None, root: Path, started: dict[str, int] | 
             if not c.verified:
                 bad("source_mismatch", f"{c.text}: the report holds {c.value} but {src.locator()} holds {cell!r}.", c.section)
 
-    pages = []
+    pages, characters = [], []
     if pdf and pdf.exists():
         with pymupdf.open(pdf) as doc:
             pages = [_squash(pg.get_text()) for pg in doc]
+            if regions is not None:
+                characters = [_characters(pg) for pg in doc]
     order = [b for s in draft.sections for b in s.blocks]
+
+    def read_boxes(boxes):
+        return _squash("".join(ch for page, (x0, y0, x1, y1) in boxes
+                              for x, y, ch in characters[page - 1] if x0 <= x <= x1 and y0 <= y <= y1))
+
     for s in draft.sections:
         for b in s.blocks:
             first = (started or {}).get(b.id, 1)
@@ -66,9 +81,24 @@ def check(draft: Draft, pdf: Path | None, root: Path, started: dict[str, int] | 
                     issues.append(Issue("warning", "untraced_figure", f"A reviewer typed a figure into {s.title} that has no "
                                         f"source in the inputs: “{display[:120]}”. Confirm it or remove it.", s.title, needs_ack=True))
                 if pages:
-                    # markers and bold tags are stripped; long passages are matched on their opening words
-                    needle = _squash(plain_text(display))[:40]
-                    c.page = next((i for i in range(first, last + 1) if needle in pages[i - 1]), None)
+                    needle = _squash(plain_text(display))
+                    if regions is not None and b.kind == "table":
+                        boxes = regions.get(cid, [])
+                        c.page = boxes[0][0] if boxes and read_boxes(boxes) == needle else None
+                    elif regions is not None and b.kind != "chart":
+                        boxes = regions.get(f"prose:{b.id}", [])
+                        if boxes and read_boxes(boxes) == _squash(plain_text(b.text)):
+                            block_pages = sorted({page for page, _ in boxes})
+                            c.page = next((page for page in block_pages if needle in read_boxes(
+                                [box for box in boxes if box[0] == page])), None)
+                            if c.page is None:
+                                c.page = block_pages[0]  # the claim itself spans a page break
+                        else:
+                            c.page = None
+                    else:
+                        # Plot labels and older reports lack individually tracked text rectangles.
+                        c.page = next((i for i in range(first, last + 1) if needle[:40] in pages[i - 1]), None)
                     if c.page is None:
-                        bad("not_in_output", f"{c.text} ({display}) was not found in the rendered PDF.", s.title)
+                        where = "did not match at its rendered location" if regions is not None and b.kind != "chart" else "was not found in the rendered PDF"
+                        bad("not_in_output", f"{c.text} ({display}) {where}.", s.title)
     return issues

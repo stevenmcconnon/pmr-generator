@@ -43,10 +43,6 @@ def calc(formula: str, fn, *parts: Num) -> Num:
     return Num(fn(*(p.value for p in parts)), srcs, formula)
 
 
-def _zero_if_blank(n: Num) -> Num:
-    return n if n.value is not None else Num(0.0, n.sources)
-
-
 @dataclass
 class FundFacts:
     name: str
@@ -111,11 +107,11 @@ class Facts:
 
 def _fund_facts(f: Fund) -> FundFacts:
     income, fees, app = (of(f.cash, k) for k in ("Gross Income", "Manager Fees", "Appreciation"))
-    if all(x.value is None for x in (income, fees, app)):
-        contribution = Num(None)
-    else:
-        contribution = calc("Gross Income − Manager Fees + Appreciation", lambda i, m, a: i - m + a,
-                            *map(_zero_if_blank, (income, fees, app)))
+    # A blank cell among the three counts as zero; the roll-forward check proves the row still foots.
+    # All three blank means the fund had no quarter to attribute.
+    parts = [n if n.value is not None else Num(0.0) for n in (income, fees, app)]
+    contribution = Num(None) if all(n.value is None for n in (income, fees, app)) else calc(
+        "Gross Income − Manager Fees + Appreciation", lambda i, m, a: i - m + a, *parts)
     return FundFacts(f.name, f.sleeve, of(f.funding, "Market Value ($)"), of(f.funding, "Market Value (%)"),
                      of(f.returns, "Quarter|NET"), income, fees, app, contribution, of(f.cash, "LTV"))
 
@@ -143,13 +139,6 @@ def _checks(flash: Flash) -> list[Check]:
     out = []
     add = lambda name, diff, tol: out.append(Check(name, abs(diff) <= tol, f"difference {diff:,.4f}"))  # noqa: E731
     val = lambda row, key: row.num(key) or 0.0  # noqa: E731
-    cash_rows = [(f.label, f) for s in flash.cash.sleeves for f in s.funds + [s.subtotal]]
-    total = flash.cash.other(c.TOTAL_ROW)
-    for label, row in cash_rows + ([(c.TOTAL_ROW, total)] if total else []):
-        diff = (val(row, "Beginning Market Value ($)") + val(row, "Contributions") - val(row, "Distributions")
-                - val(row, "Withdrawals") + val(row, "Gross Income") - val(row, "Manager Fees")
-                + val(row, "Appreciation") - val(row, "Market Value ($)"))
-        add(f"Roll-forward: {label}", diff, 0.02)
     additive = {
         c.SHEET_FUNDING: ["Commitment Amount", "Funded Amount", "Unfunded Commitments", "Capital Returned",
                           "Market Value ($)", "Market Value (%)"],
@@ -157,15 +146,41 @@ def _checks(flash: Flash) -> list[Check]:
                        "Manager Fees", "Appreciation", "Market Value ($)"],
         c.SHEET_RETURNS: ["Market Value ($)"],
     }
+    # A truly blank cash movement can represent no activity, including when
+    # a subtotal is zero. The roll-forward and additive checks still require it to foot.
+    blank_cash_flows = {"Contributions", "Distributions", "Withdrawals", "Gross Income", "Manager Fees", "Appreciation"}
     for table in (flash.funding, flash.cash, flash.returns):
-        for key in additive[table.sheet]:
+        keys = additive[table.sheet]
+        missing_headers = [key for key in keys if norm(key) not in {norm(k) for k in table.keys}]
+        if missing_headers:
+            out.append(Check(f"{table.sheet}: required headers", False, ", ".join(missing_headers)))
+            continue
+        total = table.other(c.TOTAL_ROW)
+        if total is None:
+            out.append(Check(f"{table.sheet}: portfolio total", False, f"missing {c.TOTAL_ROW}"))
+        rows = [f for s in table.sleeves for f in s.funds + [s.subtotal]] + ([total] if total else [])
+        allowed = blank_cash_flows if table is flash.cash else set()
+        invalid = False
+        for row in rows:
+            for key in keys:
+                if row.num(key) is None and (key not in allowed or row.fig(key) is not None):
+                    out.append(Check(f"{table.sheet}: {row.label}, {key}", False, "missing or non-numeric value"))
+                    invalid = True
+        if invalid or total is None:
+            continue
+        if table is flash.cash:
+            for row in rows:
+                diff = (val(row, "Beginning Market Value ($)") + val(row, "Contributions") - val(row, "Distributions")
+                        - val(row, "Withdrawals") + val(row, "Gross Income") - val(row, "Manager Fees")
+                        + val(row, "Appreciation") - val(row, "Market Value ($)"))
+                add(f"Roll-forward: {row.label}", diff, 0.02)
+        for key in keys:
             tol = 0.006 if "%" in key else 0.02
             for s in table.sleeves:
                 add(f"{table.sheet}: {key}, funds sum to {s.name}",
                     sum(val(f, key) for f in s.funds) - val(s.subtotal, key), tol * max(len(s.funds), 1))
-            if (tot := table.other(c.TOTAL_ROW)) is not None:
-                add(f"{table.sheet}: {key}, sleeves sum to {c.TOTAL_ROW}",
-                    sum(val(s.subtotal, key) for s in table.sleeves) - val(tot, key), tol * max(len(table.sleeves), 1))
+            add(f"{table.sheet}: {key}, sleeves sum to {c.TOTAL_ROW}",
+                sum(val(s.subtotal, key) for s in table.sleeves) - val(total, key), tol * max(len(table.sleeves), 1))
     for f in flash.funds():
         for other in (f.returns, f.cash):
             if other is None or other.num("Market Value ($)") is None or f.funding.num("Market Value ($)") is None:
@@ -175,8 +190,10 @@ def _checks(flash: Flash) -> list[Check]:
                     val(f.funding, "Market Value ($)") - val(other, "Market Value ($)"), 0.01)
     for table, name in ((flash.by_property, "Property types"), (flash.by_region, "Regions")):
         row = flash.portfolio_row(table) if table else None
-        if row:
-            add(f"{name} sum to 100%", sum(v.value for v in row.cells.values() if isinstance(v.value, (int, float))) - 100, 0.05)
+        if not row or any(row.num(k) is None for k in table.keys):
+            out.append(Check(f"{name} exposure", False, "missing portfolio row or non-numeric exposure"))
+        else:
+            add(f"{name} sum to 100%", sum(row.num(k) for k in table.keys) - 100, 0.05)
     return out
 
 
@@ -318,13 +335,26 @@ def compute(flash: Flash, prior: Prior | None, activity: Activity | None, alloca
     twr = [t for t in twr if t[1].value is not None and t[2].value is not None]
 
     allocation: list[tuple[str, Num, Num]] = []
+    matched_allocations = []
     for series in allocations:
         last = series[-1] if series else None
-        if last and last[0] == quarter.code and nav.value and abs(last[2].value - nav.value) <= 1e6:
-            allocation = series
-    if allocations and not allocation:
-        issues.append(Issue("warning", "allocation_mismatch", "No allocation history series ends at this Quarter with a "
-                            "NAV matching the flash; the Allocation Over Time exhibit is omitted.", "Allocation Over Time"))
+        # History is commonly rounded to whole millions. Match both closing figures, including zero.
+        if last and last[0] == quarter.code and nav.value is not None and target.value is not None and (
+            abs(last[2].value - nav.value) <= 500_000 and abs(last[1].value - target.value) <= 500_000
+        ):
+            matched_allocations.append(series)
+    if matched_allocations:
+        signatures = {tuple((q, t.value, n.value) for q, t, n in series) for series in matched_allocations}
+        if len(signatures) == 1:
+            allocation = matched_allocations[0]
+        else:
+            sources = [s[-1][2].sources[0] for s in matched_allocations]
+            issues.append(Issue("warning", "allocation_ambiguous", "Multiple allocation histories match the closing "
+                                "NAV and target but disagree on earlier figures. The exhibit is omitted.",
+                                "Allocation Over Time", needs_ack=True, sources=sources))
+    elif allocations:
+        issues.append(Issue("warning", "allocation_mismatch", "No allocation history series matches the reporting quarter, "
+                            "closing NAV and target allocation. The exhibit is omitted.", "Allocation Over Time"))
 
     checks = _checks(flash)
     for chk in checks:

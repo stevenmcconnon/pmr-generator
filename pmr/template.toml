@@ -100,4 +100,4 @@ no_model_market = "The market commentary was not generated in this run because n
 market_note = "Market figures above are drawn from the house-view deck's exhibits and describe broad market indices. They are not the {benchmark}, which is a distinct client-specific series and is the basis for the return-objective test; the two are related but not interchangeable."
 ltv_note = "Leverage is reported using the value-weighted loan-to-value subtotals for each sleeve, not an average of individual fund ratios."
 ex_us_note = "Look-through Ex-US property exposure was {look_through}. The compliance test below uses the separate fund-level Ex-US classification, {fund_level}; the two measure different things — one looks through to where the underlying assets sit, the other classifies the vehicle."
-appendix_intro = "The exhibits below are the {quarter} quarterly flash from which every figure in this report is derived."
+appendix_intro = "The exhibits below reproduce the {quarter} quarterly flash, the source for the portfolio's reported financial figures."
