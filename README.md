@@ -68,9 +68,14 @@ python -m pmr CPERS 4Q25 --finalize --by "Your Name"
 python -m pytest
 ```
 
-34 tests, about 20 seconds, no network and no API key. They cover the 4Q25 answers, each rule on its
-own, the narrative checks with a scripted model, and damaged or unfamiliar input packages. One test
+50 tests, about 20 seconds, no network and no API key. They cover the 4Q25 answers, each rule on its
+own, the narrative checks with a scripted model, damaged or unfamiliar input packages, and three whole
+packages for other clients written by `tools/make_package.py` with an independently computed answer key. One test
 runs the report twice in clean folders and compares the PDF and manifest byte for byte.
+
+**Other clients.** `python tools/make_package.py lakeshore generated\lakeshore` writes a complete package
+(flash, committee log, prior report, manager reports, a deck with chart images) for an invented client;
+`harbor` and `ridgemont` are the other two. Run one with `python -m pmr LMEPF 2Q26 --inputs generated\lakeshore`.
 
 **A real portfolio.** `tools/real_flash.py` rebuilds a flash workbook from the "Performance Flash Report"
 pages of a consultant's report that a public pension board has posted, so the generator can be run on

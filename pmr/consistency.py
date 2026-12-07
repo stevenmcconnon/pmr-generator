@@ -29,7 +29,7 @@ def check(facts: Facts, flash_pdf: Doc | None, docs: list[Doc], prior: Prior | N
     def record(name: str, ok: bool, detail: str, section: str | None, *sources: Source) -> None:
         checks.append(Check(name, ok, detail))
         if not ok:
-            issues.append(Issue("warning", "documents_disagree", f"{name}: {detail}", section, sources=list(sources)))
+            issues.append(Issue("warning", "documents_disagree", f"Cross-document check failed — {name}: {detail}", section, sources=list(sources)))
 
     if flash_pdf:
         text = flash_pdf.text

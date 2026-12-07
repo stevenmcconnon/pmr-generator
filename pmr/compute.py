@@ -219,6 +219,10 @@ def _compliance(flash: Flash, prior: Prior | None, sleeves: list[SleeveFacts], b
         elif g.kind == "return" and port_1y.value is not None and bench_1y.value is not None:
             actual, result = [port_1y, bench_1y], status(port_1y.value > bench_1y.value)
         rows.append(ComplianceRow(g.name, g.limit_text, actual, [g.source], result, g.kind))
+        if result == "Out of compliance":  # true, and printed; but nobody should learn of a breach from the client
+            issues.append(Issue("warning", f"compliance_breach_{g.kind}", f"'{g.name}' is out of compliance with its limit "
+                                f"({g.limit_text}). Confirm that the report should go out showing the breach.", "Compliance",
+                                needs_ack=True, sources=[g.source]))
         if result == "Not assessed":
             issues.append(Issue("blocker", f"compliance_not_assessed_{g.kind}",
                                 f"Compliance check '{g.name}' could not be completed from the inputs.", "Compliance"))

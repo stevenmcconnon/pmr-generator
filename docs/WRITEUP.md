@@ -38,6 +38,14 @@ two candidate flashes, an unknown committee action, a scanned report, the next q
 client (no trace of CPERS may appear). One test plants a wrong number and expects the verifier to catch it;
 another reads this system's own PDF back as next quarter's prior report.
 
+**Data it was not built on.** `tools/make_package.py` writes whole packages for three other invented
+clients (three sleeves, a guideline breach, a five-fund book, a log split across two years) with an
+answer key computed separately; all three match. `tools/real_flash.py` rebuilds a flash from the printed
+flash pages of a real consultant's report that a public pension board posts: 32 real funds ran end to
+end, and the contributors picked agree with that board's own staff memo. Between them these runs exposed
+six defects the sample could not (for example, two models naming a chart's only series differently, so
+identical readings were discarded). Each is fixed and has a test.
+
 ## 3. Human review, warnings and blockers
 
 The run is a LangGraph graph that pauses at a `review` node, checkpointed to SQLite in the run folder.
@@ -73,4 +81,5 @@ changes to the report's format go in `template.toml`.
 - **Where the sample and the SPEC pull apart, the SPEC won.** The prior report's Market Update sets the Portfolio's quarter beside the deck's market return; §1.10 says not to mix the series, so this report keeps them apart and says why. The prior report rounds fund dollars to thousands; this one prints exact dollars, since the top bar is exact reconciliation.
 - **Reproducibility.** Figures, selection, roles, compliance and structure are identical across clean runs, and the PDF is byte-identical (tested). Prose is identical on re-runs because model answers are cached by a hash of the request; current Claude models do not accept a temperature setting, so a clean run can word a sentence differently. Chart readings are the one soft spot: two clean runs could read 7.7 and 7.8. Agreement between two models, rounding to one decimal and mandatory human confirmation narrow that but do not remove it.
 - **Deliberately left out.** OCR for scanned reports (a warning instead). A model-proposed mapping when a label is renamed (a blocker is safer). Word output. A vector database.
-- **With more time.** A second synthetic package with its own prior report; a visual diff of the PDF against the prior quarter; correcting a single chart value in review.
+- **Time and cost.** 4Q25 with both providers: 39 seconds and about $0.36 of Claude usage (OpenAI tokens are counted but not priced); with no key, 4 seconds.
+- **With more time.** A prior-report reader for limits stated in prose; a visual diff of the PDF against the prior quarter; correcting a single chart value in review.

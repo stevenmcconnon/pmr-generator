@@ -135,7 +135,10 @@ def read_charts(slides: list[Slide], deck: str, llm: LLM, tolerance: float) -> t
         if not reading or not reading["is_chart"]:
             continue
         both = bool(first and other)
-        check = {(canonical(s["name"])[0], canonical(p["label"])[0]): p["value"]
+        # two readers title a lone series differently ("Returns" / "Returns (net)"): with one series each, the label is enough
+        lone = both and len(first["series"]) == len(other["series"]) == 1
+        series_key = lambda s: "" if lone else canonical(s["name"])[0]  # noqa: E731
+        check = {(series_key(s), canonical(p["label"])[0]): p["value"]
                  for s in (other["series"] if both else []) for p in s["points"]}
         src = Source(deck, slide=slide.number, note=f"exhibit {n}: {reading['title']}; " + (
             "read from the image by two models that agreed" if both else "read from the image by one model"))
@@ -145,7 +148,7 @@ def read_charts(slides: list[Slide], deck: str, llm: LLM, tolerance: float) -> t
             for p in s["points"]:
                 v = round(p["value"], 1) if not p["printed"] else p["value"]
                 inside = lo is None or hi is None or lo - 0.01 * (hi - lo) <= v <= hi + 0.01 * (hi - lo)
-                match = check.get((canonical(s["name"])[0], canonical(p["label"])[0]))
+                match = check.get((series_key(s), canonical(p["label"])[0]))
                 if not inside or (both and (match is None or not _agree(v, match, tolerance))):
                     dropped += 1
                     continue

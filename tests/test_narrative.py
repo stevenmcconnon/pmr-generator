@@ -82,3 +82,12 @@ def test_chart_points_survive_only_when_two_models_agree_and_sit_on_the_axis(tmp
     disagree = Scripted(tmp_path, lambda purpose, provider, parts, n: _chart(7.7 if provider == "anthropic" else 6.9))
     evidence, _ = narrative.read_charts(slides, "deck.pptx", disagree, 0.15)
     assert not any("25Q4: 7.7" in e.text for e in evidence)
+
+
+def test_a_lone_series_named_differently_by_each_reader_still_agrees(tmp_path):
+    """Found on a generated deck: both models read 0.6 / 2.7 / -1.1, but one called the series 'Returns (net)'."""
+    reading = lambda name: {"is_chart": True, "title": "Fund returns", "unit": "%", "axis_min": -2, "axis_max": 4, "series": [  # noqa: E731
+        {"name": name, "points": [{"label": "1-Year", "value": 2.7, "printed": True}]}]}
+    llm = Scripted(tmp_path, lambda purpose, provider, parts, n: reading("Returns" if provider == "anthropic" else "Returns (net)"))
+    evidence, issues = narrative.read_charts([Slide(3, "Returns", "Returns", [(b"png", "image/png")])], "deck.pptx", llm, 0.15)
+    assert any("1-Year: 2.7%" in e.text for e in evidence) and not issues

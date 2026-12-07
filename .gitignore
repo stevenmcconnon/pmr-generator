@@ -13,3 +13,10 @@ interview_prep/
 real_samples/
 real_inputs/
 runs_real/
+
+# packages written by tools/make_package.py and their runs (regenerate at will)
+generated/
+runs_gen/
+
+# local project notes for coding agents
+CLAUDE.md

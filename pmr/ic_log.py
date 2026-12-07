@@ -186,7 +186,7 @@ def activity(decisions: list[Decision], client_names: list[str], quarter: Quarte
     for r in act.reversals:
         if not r.previously_reported:
             act.issues.append(Issue("warning", "ic_reversal_not_in_prior",
-                                    f"{r.fund} was {norm(r.reversed.action)} this Quarter but is not named in the prior "
+                                    f"The approval for {r.fund} {'was withdrawn' if norm(r.reversed.action) == 'withdrawn' else norm(r.reversed.action)} this Quarter but is not named in the prior "
                                     "report; the sentence is still included.", "Recent Investment Activity",
                                     sources=[r.reversed.sources["Committee Action"]]))
     return act
