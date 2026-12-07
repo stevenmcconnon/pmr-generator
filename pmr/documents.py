@@ -26,7 +26,6 @@ class Doc:
     rel: str
     pages: list[str]
     fund: str | None = None  # the canonical fund this document was matched to
-    transcribed: bool = False  # a scan with no text layer, read page by page by a model
 
     @property
     def text(self) -> str:
@@ -41,8 +40,7 @@ class Doc:
                 if short and len(para) <= 60:
                     out[-1].text += " | " + para
                 else:
-                    out.append(Chunk(para, Source(self.rel, page=i, note="scanned page, transcribed by a model"
-                                                  if self.transcribed else None)))
+                    out.append(Chunk(para, Source(self.rel, page=i)))
                 short = len(para) <= 60
         return out
 

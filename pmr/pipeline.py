@@ -71,7 +71,6 @@ class Run:
     prior: object = None
     activity: object = None
     resolver: object = None
-    names: object = None  # the resolver widened with commitments that are only in the IC log
     docs: list = field(default_factory=list)
     slides: list = field(default_factory=list)
     deck_hash: str | None = None
@@ -129,7 +128,7 @@ def _load(state: State) -> State:
     # Documents may be about a held fund or about a commitment that is only in the IC log.
     pending = [x.fund for x in (run.activity.new + run.activity.open if run.activity else [])]
     pending = [n for n in dict.fromkeys(pending) if not run.resolver.resolve(n, "IC log", record=False).entity]
-    names = run.names = entities.Resolver(run.resolver.entities + pending, trace=run.resolver.trace)
+    names = entities.Resolver(run.resolver.entities + pending, trace=run.resolver.trace)
     inventory = {f.rel: f for f in inp.inventory}
     reports_by_fund = {}
     for rel in inp.manager_reports:
@@ -195,26 +194,6 @@ def _narrate(state: State) -> State:
     llm = LLM(Path(".pmr_cache"), run.template["models"])
     points, chart_issues, evidence_record = [], [], None
     deck = run.inp.deck
-    scan_issues = []
-    inventory, have = {f.rel: f for f in run.inp.inventory}, {d.fund for d in run.docs}
-    for rel in run.inp.scanned:
-        # A scan has no text for code to check a figure against, so it never reaches the cross-document checks:
-        # it is read here, used for wording only, and put to the reviewer.
-        doc = narrative.transcribe(run.inp.path(rel), rel, llm) if llm.primary() else None
-        if doc:
-            doc.fund = documents.match_fund(doc, run.names).entity
-        if doc is None or not doc.fund or doc.fund in have:
-            scan_issues.append(Issue("warning", "no_text_layer", f"{rel} is a scanned document with no readable text and "
-                                      "was not used. If it is a manager report for a featured fund, its commentary is missing."))
-            continue
-        run.docs.append(doc)
-        have.add(doc.fund)
-        inventory[rel].decision = "used as manager report: scanned pages transcribed by a model, wording only"
-        scan_issues.append(Issue("warning", "scan_transcribed", f"{rel} is a scan with no text layer. A model transcribed "
-                                  f"it, and commentary on {doc.fund} was written from that transcription without figures. "
-                                  "Read the commentary against the document.", "Performance Update", needs_ack=True, sources=[Source(rel)]))
-    if run.inp.scanned:
-        _write_inventory(Path(state["out"]), state["client"], run.inp)
     if replay := state.get("chart_replay"):
         try:
             if not deck:
@@ -252,7 +231,7 @@ def _narrate(state: State) -> State:
         "selected_inputs": [f.rel for f in run.inp.inventory if f.decision.startswith("used")],
         "environment": {"python": platform.python_version(), "platform": platform.system(),
                         "packages": {p: metadata.version(p) for p in PACKAGES}}}
-    return {"draft": draft.to_json(), "record": record, "issues": state["issues"] + _issues(scan_issues + chart_issues + issues)}
+    return {"draft": draft.to_json(), "record": record, "issues": state["issues"] + _issues(chart_issues + issues)}
 
 
 # ---------- second leg: render, review, finalize (uses graph state only) ----------

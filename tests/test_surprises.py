@@ -429,37 +429,6 @@ def test_guideline_limits_written_as_sentences_are_read_and_put_to_the_reviewer(
     assert not any(i.level == "blocker" for i in prior.issues)
 
 
-def test_a_scanned_manager_report_is_transcribed_for_wording_only_and_put_to_the_reviewer(monkeypatch, package, tmp_path):
-    report = package / "manager_reports" / "redwood_logistics_trust_4Q25.pdf"
-    with pymupdf.open(report) as original:
-        text = original[0].get_text()
-        picture = original[0].get_pixmap(dpi=60).tobytes("png")
-    scan = pymupdf.open()
-    scan.new_page().insert_image(scan[0].rect, stream=picture)  # the same page as a picture: no text layer
-    scan.save(report)
-
-    def answers(purpose, provider, parts, n):
-        if purpose.startswith("transcribe scan"):
-            return {"text": text}
-        if purpose.startswith("read chart"):
-            return None
-        if purpose.endswith("judge"):
-            return {"verdicts": [{"index": i, "supported": True, "reason": "stated"} for i in range(5)]}
-        lines = re.findall(r"^\[(e\d+)\] (.*)$", parts[1], flags=re.M)
-        return {"sentences": [{"text": "The manager described leasing progress.", "evidence": [lines[0][0]], "starts_paragraph": False},
-                              {"text": "Occupancy reached 97%.", "evidence": [lines[0][0]], "starts_paragraph": False}]}
-
-    monkeypatch.setattr(pipeline, "LLM", lambda cache, models: Scripted(tmp_path, answers))
-    review = pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
-    out = pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25")
-    flag = next(i for i in review["issues"] if i["code"] == "scan_transcribed")
-    assert flag["needs_ack"] and "Redwood" in flag["message"] and not any(i["code"] == "no_text_layer" for i in review["issues"])
-    assert "transcribed by a model" in _decisions(out)[f"manager_reports/{report.name}"]
-    from_scan = [c for c in _manifest(out)["claims"] if any(s["file"].endswith(report.name) for s in c["sources"])]
-    assert [c["display"] for c in from_scan] == ["The manager described leasing progress."]  # the figure was refused
-    assert "transcribed by a model" in from_scan[0]["sources"][0]["note"]
-
-
 def test_a_deck_exported_to_pdf_has_its_vector_charts_read_from_the_rendered_page(monkeypatch, package, tmp_path):
     from reportlab.lib.pagesizes import landscape, letter
     from reportlab.pdfgen.canvas import Canvas

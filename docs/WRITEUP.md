@@ -84,12 +84,12 @@ compliance guideline requires code.
   fixed selection rule repeats, model-chosen figures did not. A blank cash movement counts as zero
   only when the row still reconciles. Competing decks, manager reports, or allocation histories are
   withheld and flagged, never chosen silently.
-- **Beyond the sample.** Four small readers handle inputs the sample does not contain, each ending in
-  a named confirmation: limits written as sentences, a scanned manager report (transcribed by a model,
-  wording only, since a transcribed figure is ungrounded), a deck exported to PDF, and native
-  PowerPoint charts. Chart readings can also be replayed against the identical deck.
-- **Deliberately left out.** An OCR library: the sample needs none, and docling's first-run download
-  is a risk on a live call. A model-proposed mapping for a renamed header: a blocker is safer. Word
+- **Beyond the sample.** Three small readers handle inputs the sample does not contain, each ending in
+  a named confirmation: limits written as sentences, a deck exported to PDF, and native PowerPoint
+  charts. Chart readings can also be replayed against the identical deck.
+- **Deliberately left out.** Reading scanned reports: a scan is reported and skipped. Using a model as
+  OCR would breach §1.21 and yield ungrounded figures (§1.16); docling's OCR is the permitted route,
+  and its first-run download is a risk on a live call for an input the sample does not contain. A model-proposed mapping for a renamed header: a blocker is safer. Word
   output. A vector database: one document's passages fit in memory. Limits stated as a formula are
   flagged, not applied.
 - **With more time.** Deterministic extraction for common chart layouts, and a visual diff of each

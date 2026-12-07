@@ -23,7 +23,6 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import TypedDict
 
-import pymupdf
 from langgraph.graph import END, START, StateGraph
 
 from . import search
@@ -119,25 +118,7 @@ from the axis, and then give it to one decimal place. For a line chart give at m
 including the first and the last. If the image is not a data chart, set is_chart to false and return no series."""
 
 
-TRANSCRIBER = """Transcribe the text of this scanned page exactly as printed, in reading order, with a blank line \
-between paragraphs. Do not summarise, correct or add anything. Return an empty string for a page with no text."""
-SCAN_PAGES = 8  # pages of one scanned report sent for transcription
-
-
 # ---------- evidence ----------
-
-def transcribe(path, rel: str, llm: LLM) -> Doc | None:
-    """A scanned report as a Doc, each page read by the model. None if any page could not be read."""
-    with pymupdf.open(path) as pdf:
-        images = [pg.get_pixmap(dpi=150).tobytes("png") for pg in list(pdf)[:SCAN_PAGES]]
-    with ThreadPoolExecutor(WORKERS) as pool:
-        pages = list(pool.map(lambda item: llm.ask(f"transcribe scan, {rel} page {item[0]}", TRANSCRIBER,
-                                                   [(item[1], "image/png")], _obj(text={"type": "string"}), effort="low"),
-                              enumerate(images, start=1)))
-    if not pages or any(p is None for p in pages) or not any(p["text"].strip() for p in pages):
-        return None
-    return Doc(rel, [p["text"] for p in pages], transcribed=True)
-
 
 def _passages(doc: Doc, query: str, llm: LLM) -> tuple[list[Evidence], str]:
     chunks = doc.chunks()
@@ -390,9 +371,6 @@ def _compose(llm: LLM, purpose: str, task: str, names: str, evidence: list[Evide
 STANDING = {"fund_commentary": ("no_manager_report", "no_model_commentary", "manager report"),
             "strategy": ("no_strategy_document", "no_model_strategy", "strategy document"),
             "market": ("no_deck", "no_model_market", "market outlook deck")}
-# A number a model transcribed is ungrounded (SPEC §1.16), so a scan supports wording only.
-NO_FIGURES = (" The source is a scanned document read by a model: write qualitative commentary without digits, dates, "
-              "amounts, or spelled-out numerical measures.")
 FUND_QUERY = "assets that drove performance valuation appreciation leasing occupancy sale income"
 STRATEGY_QUERY = "fund strategy target markets property type pipeline"
 
@@ -406,7 +384,7 @@ class Job:
     evidence: list[Evidence]
     method: str
     source: str
-    qualitative: bool = False  # no figures: the market table prints them, or the source is a model-read scan
+    qualitative: bool = False  # no figures in the prose: the market table prints them
 
 
 def _fund_task(subject: str, roles: list[str]) -> str:
@@ -468,12 +446,11 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
         elif kind == "fund_commentary":
             evidence, method = _passages(doc, f"{subject} {FUND_QUERY}", llm)
             roles = next(f.roles for f in facts.funds if f.name == subject)
-            jobs.append(Job(block, f"Manager commentary, {subject}", _fund_task(subject, roles) + NO_FIGURES * doc.transcribed,
-                            evidence + _prior_passages(prior, subject), method, source, doc.transcribed))
+            jobs.append(Job(block, f"Manager commentary, {subject}", _fund_task(subject, roles),
+                            evidence + _prior_passages(prior, subject), method, source))
         elif kind == "strategy":
             evidence, method = _passages(doc, f"{subject} {STRATEGY_QUERY}", llm)
-            jobs.append(Job(block, f"Strategy description, {subject}", _strategy_task(subject) + NO_FIGURES * doc.transcribed,
-                            evidence, method, source, doc.transcribed))
+            jobs.append(Job(block, f"Strategy description, {subject}", _strategy_task(subject), evidence, method, source))
         else:
             lines = [Evidence("", f"Slide {s.number} “{s.title}”: {line.lstrip('• ').strip()}", Source(deck, slide=s.number), "deck")
                      for s in slides for line in s.text.splitlines() if line.strip() and line.strip() != s.title]

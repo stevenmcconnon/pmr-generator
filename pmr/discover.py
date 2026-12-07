@@ -49,7 +49,6 @@ class Inputs:
     allocation: list[str] = field(default_factory=list)
     ic_logs: list[str] = field(default_factory=list)
     manager_reports: list[str] = field(default_factory=list)
-    scanned: list[str] = field(default_factory=list)  # manager reports with no text layer
     inventory: list[FileInfo] = field(default_factory=list)
     issues: list[Issue] = field(default_factory=list)
 
@@ -77,7 +76,8 @@ def _classify(path: Path, rel: str) -> FileInfo:
             landscape = len(doc) > 0 and all(pg.rect.width > pg.rect.height for pg in doc)
         from_manager = any(norm(part) == "manager reports" for part in Path(rel).parts[:-1])
         if not text.strip():
-            # no OCR here: a scanned manager report is transcribed by a model later, if a key is set
+            # A scan is reported, not read. SPEC §1.21 limits PDF reading to three libraries, and §1.16 treats a number
+            # a model transcribed as ungrounded, so a model is not used as OCR. docling's OCR is the permitted route.
             return FileInfo(rel, "scanned" if from_manager else "unreadable", quarter=_quarter_in_name(rel),
                             decision="ignored: the PDF has no text layer (a scan)")
         if from_manager:
@@ -255,5 +255,8 @@ def discover(root: Path, client: str, quarter: Quarter) -> Inputs:
     pdfs = pick("flash_pdf", lambda f: f.quarter == quarter and mentions(f), why_not)
     inp.flash_pdf = pdfs[0].rel if pdfs else None
     inp.manager_reports = [f.rel for f in pick("manager_report", lambda f: f.quarter == quarter, why_not)]
-    inp.scanned = [f.rel for f in inp.inventory if f.kind == "scanned" and f.quarter in (quarter, None)]
+    for f in inp.inventory:
+        if f.kind == "scanned" and f.quarter in (quarter, None):
+            inp.issues.append(Issue("warning", "no_text_layer", f"{f.rel} is a scanned document with no readable text and was "
+                                    "not used. If it is a manager report for a featured fund, its commentary is missing."))
     return inp

@@ -38,7 +38,7 @@ The Market Update prints chart figures in a separate table. Code selects short s
 endpoints of longer series, and the commentary describes the outlook in words.
 
 No docling is used, so nothing is downloaded on first run. A scanned manager report (no text layer) is
-transcribed by a model when a key is set and used for wording only; without a key it is reported and skipped.
+reported and skipped.
 The market deck may be a PowerPoint file or slides exported to PDF; a native PowerPoint chart is read from
 its stored data without a model.
 
