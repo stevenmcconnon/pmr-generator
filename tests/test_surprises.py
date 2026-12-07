@@ -407,3 +407,85 @@ def test_a_deck_is_recognised_by_its_file_name_when_its_slides_do_not_say(packag
     prs.save(deck)
     pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
     assert _decisions(pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25"))[deck.name].startswith("used")
+
+
+def test_guideline_limits_written_as_sentences_are_read_and_put_to_the_reviewer(tmp_path):
+    from pmr import prior_report
+    doc = pymupdf.open()
+    doc.new_page().insert_text((72, 72), "Performance Measurement Report\nFirst Quarter 2026")
+    doc.new_page().insert_textbox((72, 72, 540, 400), (
+        "Exposure to any one property type may not exceed 40% of the Portfolio. International exposure was 28.1%, well "
+        "within the 35% limit. Leverage is limited to 50% for the Core portfolio and 75% for the Tactical portfolio. "
+        "The loan-to-value ratio of the Portfolio was 42.6% at Quarter-end."))
+    doc.new_page().insert_text((72, 72), "Disclosure")
+    doc.save(tmp_path / "prior.pdf")
+    prior = prior_report.load(tmp_path / "prior.pdf", "prior.pdf")
+    read = {g.kind: (g.limits, g.sleeve_order, g.limit_text) for g in prior.guidelines}
+    assert read == {"sector": ([40.0], [], "Maximum 40%"), "ex_us": ([35.0], [], "Maximum 35%"),
+                    "ltv": ([50.0, 75.0], ["core", "tactical"], "Maximum 50% Core / 75% Tactical")}
+    flagged = [i for i in prior.issues if i.code.startswith("limit_from_prose_")]
+    assert len(flagged) == 3 and all(i.needs_ack and i.sources[0].page == 2 for i in flagged)
+    assert not any(i.level == "blocker" for i in prior.issues)
+
+
+def test_a_scanned_manager_report_is_transcribed_for_wording_only_and_put_to_the_reviewer(monkeypatch, package, tmp_path):
+    report = package / "manager_reports" / "redwood_logistics_trust_4Q25.pdf"
+    with pymupdf.open(report) as original:
+        text = original[0].get_text()
+        picture = original[0].get_pixmap(dpi=60).tobytes("png")
+    scan = pymupdf.open()
+    scan.new_page().insert_image(scan[0].rect, stream=picture)  # the same page as a picture: no text layer
+    scan.save(report)
+
+    def answers(purpose, provider, parts, n):
+        if purpose.startswith("transcribe scan"):
+            return {"text": text}
+        if purpose.startswith("read chart"):
+            return None
+        if purpose.endswith("judge"):
+            return {"verdicts": [{"index": i, "supported": True, "reason": "stated"} for i in range(5)]}
+        lines = re.findall(r"^\[(e\d+)\] (.*)$", parts[1], flags=re.M)
+        return {"sentences": [{"text": "The manager described leasing progress.", "evidence": [lines[0][0]], "starts_paragraph": False},
+                              {"text": "Occupancy reached 97%.", "evidence": [lines[0][0]], "starts_paragraph": False}]}
+
+    monkeypatch.setattr(pipeline, "LLM", lambda cache, models: Scripted(tmp_path, answers))
+    review = pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
+    out = pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25")
+    flag = next(i for i in review["issues"] if i["code"] == "scan_transcribed")
+    assert flag["needs_ack"] and "Redwood" in flag["message"] and not any(i["code"] == "no_text_layer" for i in review["issues"])
+    assert "transcribed by a model" in _decisions(out)[f"manager_reports/{report.name}"]
+    from_scan = [c for c in _manifest(out)["claims"] if any(s["file"].endswith(report.name) for s in c["sources"])]
+    assert [c["display"] for c in from_scan] == ["The manager described leasing progress."]  # the figure was refused
+    assert "transcribed by a model" in from_scan[0]["sources"][0]["note"]
+
+
+def test_a_deck_exported_to_pdf_has_its_vector_charts_read_from_the_rendered_page(monkeypatch, package, tmp_path):
+    from reportlab.lib.pagesizes import landscape, letter
+    from reportlab.pdfgen.canvas import Canvas
+    (package / "market_outlook_4Q25.pptx").unlink()
+    pdf = Canvas(str(package / "market_outlook_4Q25.pdf"), pagesize=landscape(letter))
+    pdf.drawString(72, 500, "Real Estate Market Outlook")
+    pdf.drawString(72, 470, "Office values remain under pressure.")
+    pdf.showPage()
+    pdf.drawString(72, 500, "Office cap rates")
+    for i in range(10):  # a bar chart drawn as vectors: no picture in the file
+        pdf.rect(100 + 40 * i, 100, 25, 30 + 20 * i, fill=1)
+    pdf.save()
+
+    def answers(purpose, provider, parts, n):
+        if purpose.startswith("read chart"):
+            return _chart(7.7)
+        if purpose.endswith("judge"):
+            return {"verdicts": [{"index": 0, "supported": True, "reason": "stated"}]}
+        eid = re.search(r"^\[(e\d+)\]", parts[1], flags=re.M)[1]
+        return {"sentences": [{"text": "The adviser described the period.", "evidence": [eid], "starts_paragraph": False}]}
+
+    monkeypatch.setattr(pipeline, "LLM", lambda cache, models: Scripted(tmp_path, answers))
+    review = pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
+    out = pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25")
+    assert review["blockers"] == 0 and _decisions(out)["market_outlook_4Q25.pdf"] == "used as deck"
+    chart = [c for c in _manifest(out)["claims"] if c["kind"] == "chart"]
+    assert chart and all(c["sources"][0]["slide"] == 2 for c in chart)  # page 2 holds the drawing; page 1 is text only
+    from pmr.review_app import create_app
+    image = create_app(package, out.parent).test_client().get(f"/chart-image?run=CPERS_4Q25&claim={chart[0]['id']}")
+    assert image.status_code == 200 and image.data.startswith(b"\x89PNG")

@@ -648,31 +648,31 @@
       ],
       [
        "U.S. Private Real Estate — Fund Total Return (net)",
-       "Fund Total Return (net), Latest Qtr: {{c563|1.0%}}; Fund Total Return (net), 1-Yr: {{c564|3.3%}}; Fund Total Return (net), 3-Yr: {{c565|-2.4%}}; Fund Total Return (net), 5-Yr: {{c566|3.3%}}"
+       "Fund Total Return (net): Latest Qtr {{c563|1.0%}}, 1-Yr {{c564|3.3%}}, 3-Yr {{c565|-2.4%}}, 5-Yr {{c566|3.3%}}"
       ],
       [
        "NPI Cap Rate vs. 10-Year Treasury",
-       "NPI Val-Wtd Cap Rate, 24Q1: approx. {{c567|4.7%}}; NPI Val-Wtd Cap Rate, 25Q4: approx. {{c568|4.6%}}; 10-Yr Treasury Yield, 24Q1: approx. {{c569|4.2%}}; 10-Yr Treasury Yield, 25Q4: approx. {{c570|4.2%}}"
+       "NPI Val-Wtd Cap Rate: 24Q1 approx. {{c567|4.7%}}, 25Q4 approx. {{c568|4.6%}}; 10-Yr Treasury Yield: 24Q1 approx. {{c569|4.2%}}, 25Q4 approx. {{c570|4.2%}}"
       ],
       [
        "Forecast NOI Growth by Sector (% per year)",
-       "2025, Residential: approx. {{c571|2.2%}}; 2025, Industrial: approx. {{c572|1.7%}}; 2025, Office: approx. {{c573|0.6%}}; 2025, Retail: approx. {{c574|0.2%}}; 2026–27 (p.a.), Residential: approx. {{c575|1.4%}}; 2026–27 (p.a.), Industrial: approx. {{c576|1.3%}}; 2026–27 (p.a.), Office: approx. {{c577|0.4%}}; 2026–27 (p.a.), Retail: approx. {{c578|0.2%}}; 2028–30 (p.a.), Residential: approx. {{c579|1.3%}}; 2028–30 (p.a.), Industrial: approx. {{c580|1.8%}}; 2028–30 (p.a.), Office: approx. {{c581|0.4%}}; 2028–30 (p.a.), Retail: approx. {{c582|0.1%}}"
+       "2025: Residential approx. {{c571|2.2%}}, Industrial approx. {{c572|1.7%}}, Office approx. {{c573|0.6%}}, Retail approx. {{c574|0.2%}}; 2026–27 (p.a.): Residential approx. {{c575|1.4%}}, Industrial approx. {{c576|1.3%}}, Office approx. {{c577|0.4%}}, Retail approx. {{c578|0.2%}}; 2028–30 (p.a.): Residential approx. {{c579|1.3%}}, Industrial approx. {{c580|1.8%}}, Office approx. {{c581|0.4%}}, Retail approx. {{c582|0.1%}}"
       ],
       [
        "U.S. Industrial — Total Return (net, % annualized)",
-       "NPI-Industrial, 1-Yr: {{c583|4.4%}}; NPI-Industrial, 3-Yr: {{c584|1.6%}}; NPI-Industrial, 5-Yr: {{c585|10.2%}}; Industrial: Specialized, 1-Yr: {{c586|5.5%}}; Industrial: Specialized, 3-Yr: {{c587|4.0%}}; Industrial: Specialized, 5-Yr: {{c588|11.8%}}"
+       "NPI-Industrial: 1-Yr {{c583|4.4%}}, 3-Yr {{c584|1.6%}}, 5-Yr {{c585|10.2%}}; Industrial: Specialized: 1-Yr {{c586|5.5%}}, 3-Yr {{c587|4.0%}}, 5-Yr {{c588|11.8%}}"
       ],
       [
        "U.S. Residential — Monthly Cost to Own vs. Rent",
-       "Cost to Own, 4Q21: {{c589|$2,350 / month}}; Cost to Own, 4Q25: {{c590|$3,400 / month}}; Cost to Rent, 4Q21: {{c591|$2,150 / month}}; Cost to Rent, 4Q25: {{c592|$2,500 / month}}"
+       "Cost to Own: 4Q21 {{c589|$2,350 / month}}, 4Q25 {{c590|$3,400 / month}}; Cost to Rent: 4Q21 {{c591|$2,150 / month}}, 4Q25 {{c592|$2,500 / month}}"
       ],
       [
        "U.S. Office — Appraisal vs. Transaction Cap Rate",
-       "Appraisal Cap Rate, 22Q1: approx. {{c593|4.1%}}; Appraisal Cap Rate, 25Q4: approx. {{c594|5.6%}}; Transaction Cap Rate, 22Q1: approx. {{c595|4.7%}}; Transaction Cap Rate, 25Q4: approx. {{c596|7.7%}}"
+       "Appraisal Cap Rate: 22Q1 approx. {{c593|4.1%}}, 25Q4 approx. {{c594|5.6%}}; Transaction Cap Rate: 22Q1 approx. {{c595|4.7%}}, 25Q4 approx. {{c596|7.7%}}"
       ],
       [
        "Retail: Population vs. Inventory Growth, 2007–2025 (%)",
-       "Population Growth, Austin: approx. {{c597|65% cumulative}}; Population Growth, LA: approx. {{c598|0% cumulative}}; Retail Inventory Growth, Austin: approx. {{c599|30% cumulative}}; Retail Inventory Growth, LA: approx. {{c600|3% cumulative}}"
+       "Population Growth: Austin approx. {{c597|65% cumulative}}, LA approx. {{c598|0% cumulative}}; Retail Inventory Growth: Austin approx. {{c599|30% cumulative}}, LA approx. {{c600|3% cumulative}}"
       ]
      ],
      "data": {

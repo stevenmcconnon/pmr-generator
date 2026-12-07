@@ -8,8 +8,8 @@ jobs:
   run:
     runs-on: windows-2025
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
@@ -19,7 +19,7 @@ jobs:
       - run: |
           python tools/make_package.py lakeshore generated\lakeshore
           python -m pmr LMEPF 2Q26 --inputs generated\lakeshore
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: reports-built-on-windows
           path: runs/**/*.pdf

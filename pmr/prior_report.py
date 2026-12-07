@@ -100,6 +100,43 @@ def _kind(name: str, limit: str) -> str:
     return "other"
 
 
+# Limits written as a sentence where there is no compliance table: the words that identify each guideline,
+# and the phrases that mark a ceiling, before the figure ("may not exceed 40%") or after it ("the 40% limit").
+PROSE = {"sector": ("Sector concentration", ("sector", "property type")),
+         "ex_us": ("Ex-US exposure", ("ex us", "non us", "outside the united states", "international")),
+         "ltv": ("Leverage", ("leverage", "loan to value", "ltv"))}
+_PCT = r"(\d+(?:\.\d+)?)\s*%"
+CEILING = re.compile(r"(?:not (?:to )?exceed|no more than|no greater than|greater of|maximum of|limited to|limit of|up to|"
+                     rf"capped at|below|less than)\s+(?:the\s+|a\s+)?{_PCT}"
+                     rf"|{_PCT}\s+(?:[a-z-]+\s+)?(?:limit|constraint|maximum|cap|ceiling)\b", re.I)
+
+
+def _prose_guidelines(prior: Prior, rel: str) -> None:
+    for kind, (name, words) in PROSE.items():
+        if prior.guideline(kind):
+            continue
+        found = next(((i, s, m) for i, page in enumerate(prior.pages, start=1) for para in page for s in _sentences(para)
+                      if any(w in norm(s) for w in words) and (m := CEILING.search(s))), None)
+        if not found:
+            continue
+        page_no, sentence, m = found
+        tail = sentence[m.start(m.lastindex):]  # "50% for the Core portfolio and 75% for the Tactical portfolio"
+        limits = [float(x) for x in re.findall(_PCT, tail)]
+        sleeves = [w.lower() for w in re.findall(r"%\s*(?:[a-z-]+\s+){0,2}?(?:for|in|on)\s+(?:the\s+)?([A-Za-z-]+)", tail)]
+        if kind != "ltv":
+            limits, sleeves = limits[:1], []
+        elif len(sleeves) != len(limits):
+            sleeves = []
+        text = " / ".join(f"{n:g}%" + (f" {w.title()}" if sleeves else "") for n, w in zip(limits, sleeves or limits))
+        src = Source(rel, page=page_no, note=f"guideline stated in a sentence: “{sentence[:160]}”")
+        prior.guidelines.append(Guideline(kind, name, f"Maximum {text}", limits, sleeves, src))
+        prior.issues.append(Issue("warning", f"limit_from_prose_{kind}", f"The {name.lower()} limit ({text}) was read from "
+                                  f"a sentence on page {page_no} of {rel}, not from a compliance table: “{sentence[:200]}” "
+                                  "Confirm it is the guideline.", "Compliance", needs_ack=True, sources=[src]))
+    if prior.guidelines and not prior.guideline("return") and prior.objective and "benchmark" in norm(prior.objective.value):
+        prior.guidelines.append(Guideline("return", "Return objective", prior.objective.value, [], [], prior.objective.source))
+
+
 def load(path: Path, rel: str) -> Prior:
     with pymupdf.open(path) as doc:
         first = doc[0].get_text() if len(doc) else ""
@@ -150,6 +187,7 @@ def load(path: Path, rel: str) -> Prior:
             if any(norm(p) == "contents" for p in page):
                 prior.contents += re.findall(r"\b\d+\.\s+(.+?)(?=\s+\d+\.\s|$)", para)
 
+    _prose_guidelines(prior, rel)
     if prior.has_content:
         for kind, label in (("sector", "sector concentration"), ("ex_us", "Ex-US exposure"), ("ltv", "leverage")):
             g = prior.guideline(kind)

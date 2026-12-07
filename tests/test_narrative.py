@@ -95,7 +95,7 @@ def test_a_lone_series_named_differently_by_each_reader_still_agrees(tmp_path):
 def test_market_prose_cannot_repeat_or_introduce_figures():
     ev = {"e1": E("e1", "Office cap rates were 7.7%.", Source("deck.pptx", slide=3), "deck")}
     for s in ("Office cap rates were 7.7%.", "Office cap rates were around eight percent."):
-        assert "rendered separately" in narrative.code_problem(_sentence(s), ev, "Market", qualitative=True)
+        assert "figures are not allowed" in narrative.code_problem(_sentence(s), ev, "Market", qualitative=True)
     assert narrative.code_problem(_sentence("Office cap rates were elevated."), ev, "Market", qualitative=True) is None
 
 

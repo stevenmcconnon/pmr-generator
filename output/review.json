@@ -9,10 +9,10 @@
  "awaiting_confirmation": 7,
  "issues": [
   {
-   "id": "i0fa9cd07",
+   "id": "ic6d93b9c",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 4 of the deck (exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by two models within tolerance): Fund Total Return (net), Latest Qtr: 1.0%; Fund Total Return (net), 1-Yr: 3.3%; Fund Total Return (net), 3-Yr: -2.4%; Fund Total Return (net), 5-Yr: 3.3%.",
+   "message": "Confirm against slide 4 of the deck (exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by two models within tolerance): Fund Total Return (net): Latest Qtr 1.0%, 1-Yr 3.3%, 3-Yr -2.4%, 5-Yr 3.3%.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [
@@ -28,10 +28,10 @@
    "ack": null
   },
   {
-   "id": "iaec96d10",
+   "id": "i448297a4",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 5 of the deck (exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance): NPI Val-Wtd Cap Rate, 24Q1: approx. 4.7%; NPI Val-Wtd Cap Rate, 25Q4: approx. 4.6%; 10-Yr Treasury Yield, 24Q1: approx. 4.2%; 10-Yr Treasury Yield, 25Q4: approx. 4.2%.",
+   "message": "Confirm against slide 5 of the deck (exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance): NPI Val-Wtd Cap Rate: 24Q1 approx. 4.7%, 25Q4 approx. 4.6%; 10-Yr Treasury Yield: 24Q1 approx. 4.2%, 25Q4 approx. 4.2%.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [
@@ -47,10 +47,10 @@
    "ack": null
   },
   {
-   "id": "ia5dc9803",
+   "id": "i34bad0c9",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 6 of the deck (exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance): 2025, Residential: approx. 2.2%; 2025, Industrial: approx. 1.7%; 2025, Office: approx. 0.6%; 2025, Retail: approx. 0.2%; 2026–27 (p.a.), Residential: approx. 1.4%; 2026–27 (p.a.), Industrial: approx. 1.3%; 2026–27 (p.a.), Office: approx. 0.4%; 2026–27 (p.a.), Retail: approx. 0.2%; 2028–30 (p.a.), Residential: approx. 1.3%; 2028–30 (p.a.), Industrial: approx. 1.8%; 2028–30 (p.a.), Office: approx. 0.4%; 2028–30 (p.a.), Retail: approx. 0.1%.",
+   "message": "Confirm against slide 6 of the deck (exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance): 2025: Residential approx. 2.2%, Industrial approx. 1.7%, Office approx. 0.6%, Retail approx. 0.2%; 2026–27 (p.a.): Residential approx. 1.4%, Industrial approx. 1.3%, Office approx. 0.4%, Retail approx. 0.2%; 2028–30 (p.a.): Residential approx. 1.3%, Industrial approx. 1.8%, Office approx. 0.4%, Retail approx. 0.1%.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [
@@ -66,10 +66,10 @@
    "ack": null
   },
   {
-   "id": "i3f1e2aca",
+   "id": "i3243451e",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 7 of the deck (exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance): NPI-Industrial, 1-Yr: 4.4%; NPI-Industrial, 3-Yr: 1.6%; NPI-Industrial, 5-Yr: 10.2%; Industrial: Specialized, 1-Yr: 5.5%; Industrial: Specialized, 3-Yr: 4.0%; Industrial: Specialized, 5-Yr: 11.8%.",
+   "message": "Confirm against slide 7 of the deck (exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance): NPI-Industrial: 1-Yr 4.4%, 3-Yr 1.6%, 5-Yr 10.2%; Industrial: Specialized: 1-Yr 5.5%, 3-Yr 4.0%, 5-Yr 11.8%.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [
@@ -85,10 +85,10 @@
    "ack": null
   },
   {
-   "id": "i69227ec6",
+   "id": "if8805f9e",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 8 of the deck (exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance): Cost to Own, 4Q21: $2,350 / month; Cost to Own, 4Q25: $3,400 / month; Cost to Rent, 4Q21: $2,150 / month; Cost to Rent, 4Q25: $2,500 / month.",
+   "message": "Confirm against slide 8 of the deck (exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance): Cost to Own: 4Q21 $2,350 / month, 4Q25 $3,400 / month; Cost to Rent: 4Q21 $2,150 / month, 4Q25 $2,500 / month.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [
@@ -104,10 +104,10 @@
    "ack": null
   },
   {
-   "id": "i3d2ab567",
+   "id": "i88e0931d",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 9 of the deck (exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance): Appraisal Cap Rate, 22Q1: approx. 4.1%; Appraisal Cap Rate, 25Q4: approx. 5.6%; Transaction Cap Rate, 22Q1: approx. 4.7%; Transaction Cap Rate, 25Q4: approx. 7.7%.",
+   "message": "Confirm against slide 9 of the deck (exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance): Appraisal Cap Rate: 22Q1 approx. 4.1%, 25Q4 approx. 5.6%; Transaction Cap Rate: 22Q1 approx. 4.7%, 25Q4 approx. 7.7%.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [
@@ -123,10 +123,10 @@
    "ack": null
   },
   {
-   "id": "i9ae4498e",
+   "id": "if5f8a892",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 10 of the deck (exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance): Population Growth, Austin: approx. 65% cumulative; Population Growth, LA: approx. 0% cumulative; Retail Inventory Growth, Austin: approx. 30% cumulative; Retail Inventory Growth, LA: approx. 3% cumulative.",
+   "message": "Confirm against slide 10 of the deck (exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance): Population Growth: Austin approx. 65% cumulative, LA approx. 0% cumulative; Retail Inventory Growth: Austin approx. 30% cumulative, LA approx. 3% cumulative.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [

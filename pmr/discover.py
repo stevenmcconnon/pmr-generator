@@ -19,6 +19,9 @@ from . import flash, ic_log, prior_report
 from .contracts import Issue, Quarter, Source, norm
 
 
+DECK_WORDS = re.compile(r"\b(?:outlook|house view|market (?:update|review|commentary))\b")
+
+
 @dataclass
 class FileInfo:
     rel: str
@@ -46,6 +49,7 @@ class Inputs:
     allocation: list[str] = field(default_factory=list)
     ic_logs: list[str] = field(default_factory=list)
     manager_reports: list[str] = field(default_factory=list)
+    scanned: list[str] = field(default_factory=list)  # manager reports with no text layer
     inventory: list[FileInfo] = field(default_factory=list)
     issues: list[Issue] = field(default_factory=list)
 
@@ -70,18 +74,21 @@ def _classify(path: Path, rel: str) -> FileInfo:
         with pymupdf.open(path) as doc:
             text = "\n".join(pg.get_text() for pg in doc[:2])
             quarter = Quarter.in_text(text)
+            landscape = len(doc) > 0 and all(pg.rect.width > pg.rect.height for pg in doc)
         from_manager = any(norm(part) == "manager reports" for part in Path(rel).parts[:-1])
         if not text.strip():
-            # shortcut: scanned PDFs are reported, not read; add OCR (docling) if managers start sending scans
+            # no OCR here: a scanned manager report is transcribed by a model later, if a key is set
             return FileInfo(rel, "scanned" if from_manager else "unreadable", quarter=_quarter_in_name(rel),
                             decision="ignored: the PDF has no text layer (a scan)")
         if from_manager:
             return FileInfo(rel, "manager_report", None, quarter or _quarter_in_name(rel), text=text)
         if "portfolio composition" in text.casefold():
             return FileInfo(rel, "flash_pdf", None, quarter, text=text)
+        if landscape and DECK_WORDS.search(norm(text + " " + Path(rel).stem)):  # slides exported to PDF
+            return FileInfo(rel, "deck", None, quarter or _quarter_in_name(rel))
     elif ext == ".pptx":
         text = "\n".join(sh.text_frame.text for s in Presentation(path).slides for sh in s.shapes if sh.has_text_frame)
-        if re.search(r"\b(?:outlook|house view|market (?:update|review|commentary))\b", norm(text + " " + Path(rel).stem)):
+        if DECK_WORDS.search(norm(text + " " + Path(rel).stem)):
             return FileInfo(rel, "deck", None, Quarter.in_text(text) or _quarter_in_name(rel))
     return FileInfo(rel, "unknown", decision="ignored: not a recognised input")
 
@@ -248,8 +255,5 @@ def discover(root: Path, client: str, quarter: Quarter) -> Inputs:
     pdfs = pick("flash_pdf", lambda f: f.quarter == quarter and mentions(f), why_not)
     inp.flash_pdf = pdfs[0].rel if pdfs else None
     inp.manager_reports = [f.rel for f in pick("manager_report", lambda f: f.quarter == quarter, why_not)]
-    for f in inp.inventory:
-        if f.kind == "scanned" and f.quarter in (quarter, None):
-            inp.issues.append(Issue("warning", "no_text_layer", f"{f.rel} is a scanned document with no readable text and was "
-                                    "not used. If it is a manager report for a featured fund, its commentary is missing."))
+    inp.scanned = [f.rel for f in inp.inventory if f.kind == "scanned" and f.quarter in (quarter, None)]
     return inp

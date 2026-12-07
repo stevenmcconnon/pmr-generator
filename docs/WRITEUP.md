@@ -90,6 +90,10 @@ Allocation histories must match both closing NAV and target, and conflicting his
 Meridian still appears as the largest detractor, with a notice that no manager commentary was
 available.
 
-Scanned reports without a text layer are flagged, and guideline limits written only in prose are
-outside the supported parser. A next improvement would be a deterministic extraction method for
+Three inputs outside the sample's shape are handled with a named confirmation, not a failure. Guideline
+limits written as sentences are read where the prior report has no compliance table. A scanned manager
+report is transcribed by a model and used for wording only, because a transcribed figure is ungrounded.
+A deck exported to PDF has its pages rendered so charts drawn as vectors are read like images. Scans
+are not read without a key, and a limit stated as a formula is read only as its first figure.
+A next improvement would be a deterministic extraction method for
 common chart layouts so re-created market figures are less dependent on model readings.

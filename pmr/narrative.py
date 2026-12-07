@@ -23,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import TypedDict
 
+import pymupdf
 from langgraph.graph import END, START, StateGraph
 
 from . import search
@@ -116,7 +117,25 @@ from the axis, and then give it to one decimal place. For a line chart give at m
 including the first and the last. If the image is not a data chart, set is_chart to false and return no series."""
 
 
+TRANSCRIBER = """Transcribe the text of this scanned page exactly as printed, in reading order, with a blank line \
+between paragraphs. Do not summarise, correct or add anything. Return an empty string for a page with no text."""
+SCAN_PAGES = 8  # pages of one scanned report sent for transcription
+
+
 # ---------- evidence ----------
+
+def transcribe(path, rel: str, llm: LLM) -> Doc | None:
+    """A scanned report as a Doc, each page read by the model. None if any page could not be read."""
+    with pymupdf.open(path) as pdf:
+        images = [pg.get_pixmap(dpi=150).tobytes("png") for pg in list(pdf)[:SCAN_PAGES]]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        pages = list(pool.map(lambda item: llm.ask(f"transcribe scan, {rel} page {item[0]}", TRANSCRIBER,
+                                                   [(item[1], "image/png")], _obj(text={"type": "string"}), effort="low"),
+                              enumerate(images, start=1)))
+    if not pages or any(p is None for p in pages) or not any(p["text"].strip() for p in pages):
+        return None
+    return Doc(rel, [p["text"] for p in pages], transcribed=True)
+
 
 def _passages(doc: Doc, query: str, llm: LLM) -> tuple[list[Evidence], str]:
     chunks = doc.chunks()
@@ -237,19 +256,19 @@ def _add_market_figures(draft: Draft, section: Section, readings: list[Evidence]
         group = [e for e in readings if e.source == src and e.point is not None]
         if not group:
             continue
-        cells, reviewed = [], []
+        cells, reviewed = {}, {}  # per series, so its name is printed once
         decimal = any(not float(e.point.value).is_integer() for e in group)
         for e in group:
             point = e.point
-            label = f"{point.series}, {point.label}"
             display = _display(point.value, point.unit, decimal)
             cid = f"c{len(draft.claims) + 1}"
-            draft.claims.append(Claim(cid, section.title, "chart", f"{point.title}: {label}", point.value,
-                                      [src], display=display))
+            draft.claims.append(Claim(cid, section.title, "chart", f"{point.title}: {point.series}, {point.label}",
+                                      point.value, [src], display=display))
             approx = "approx. " if point.estimated else ""
-            cells.append(f"{label}: {approx}{mark(cid, display)}")
-            reviewed.append(f"{label}: {approx}{display}")
-        rows.append([group[0].point.title, "; ".join(cells)])
+            cells.setdefault(point.series, []).append(f"{point.label} {approx}{mark(cid, display)}")
+            reviewed.setdefault(point.series, []).append(f"{point.label} {approx}{display}")
+        rows.append([group[0].point.title, "; ".join(f"{s}: " + ", ".join(v) for s, v in cells.items())])
+        reviewed = [f"{s}: " + ", ".join(v) for s, v in reviewed.items()]
         issues.append(Issue("warning", "chart_value", f"Confirm against slide {src.slide} of the deck ({src.note}): "
                             + "; ".join(reviewed) + ".", section.title, needs_ack=True, sources=[src]))
     if len(rows) > 1:
@@ -281,7 +300,7 @@ def code_problem(sentence: dict, evidence: dict[str, Evidence], names: str, qual
     if not cited or len(cited) != len(sentence["evidence"]):
         return "it cites no evidence, or an id that does not exist"
     if qualitative and MARKET_FIGURE.search(sentence["text"]):
-        return "market figures are rendered separately; write a qualitative summary without figures"
+        return "figures are not allowed in this paragraph; write a qualitative summary without figures"
     support = " ".join(e.text for e in cited)
     missing = _numbers(sentence["text"]) - _numbers(support)
     if missing:
@@ -297,7 +316,7 @@ def code_problem(sentence: dict, evidence: dict[str, Evidence], names: str, qual
     return None
 
 
-def _loop(llm: LLM, purpose: str):
+def _loop(llm: LLM, purpose: str, qualitative: bool):
     judge_with = llm.other()
 
     def listing(state: Loop) -> str:
@@ -315,7 +334,7 @@ def _loop(llm: LLM, purpose: str):
     def check(state: Loop) -> Loop:
         by_id = {e.id: e for e in state["evidence"]}
         problems = {i: why for i, s in enumerate(state["sentences"])
-                    if (why := code_problem(s, by_id, state["names"], qualitative=purpose == "Market Update"))}
+                    if (why := code_problem(s, by_id, state["names"], qualitative))}
         passing = [i for i in range(len(state["sentences"])) if i not in problems]
         if passing:
             body = "\n\n".join(f"Sentence {i}: {state['sentences'][i]['text']}\nCited passages:\n" + "\n".join(
@@ -342,11 +361,12 @@ def _loop(llm: LLM, purpose: str):
     return g.compile()
 
 
-def _compose(llm: LLM, purpose: str, task: str, names: str, evidence: list[Evidence]) -> tuple[list[dict], list[str]]:
+def _compose(llm: LLM, purpose: str, task: str, names: str, evidence: list[Evidence],
+             qualitative: bool = False) -> tuple[list[dict], list[str]]:
     """Run the loop; return the sentences that passed both gates, and the trail of what happened."""
     for i, e in enumerate(evidence, start=1):
         e.id = f"e{i}"
-    final = _loop(llm, purpose).invoke({"task": task, "names": names, "evidence": evidence})
+    final = _loop(llm, purpose, qualitative).invoke({"task": task, "names": names, "evidence": evidence})
     return [s for i, s in enumerate(final["sentences"]) if i not in final["problems"]], final.get("trail", [])
 
 
@@ -356,6 +376,9 @@ def _compose(llm: LLM, purpose: str, task: str, names: str, evidence: list[Evide
 STANDING = {"fund_commentary": ("no_manager_report", "no_model_commentary", "manager report"),
             "strategy": ("no_strategy_document", "no_model_strategy", "strategy document"),
             "market": ("no_deck", "no_model_market", "market outlook deck")}
+# A number a model transcribed is ungrounded (SPEC §1.16), so a scan supports wording only.
+NO_FIGURES = (" The source is a scanned document read by a model: write qualitative commentary without digits, dates, "
+              "amounts, or spelled-out numerical measures.")
 FUND_QUERY = "assets that drove performance valuation appreciation leasing occupancy sale income"
 STRATEGY_QUERY = "fund strategy target markets property type pipeline"
 
@@ -369,6 +392,7 @@ class Job:
     evidence: list[Evidence]
     method: str
     source: str
+    qualitative: bool = False  # no figures: the market table prints them, or the source is a model-read scan
 
 
 def _fund_task(subject: str, roles: list[str]) -> str:
@@ -430,21 +454,22 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
         elif kind == "fund_commentary":
             evidence, method = _passages(doc, f"{subject} {FUND_QUERY}", llm)
             roles = next(f.roles for f in facts.funds if f.name == subject)
-            jobs.append(Job(block, f"Manager commentary, {subject}", _fund_task(subject, roles),
-                            evidence + _prior_passages(prior, subject), method, source))
+            jobs.append(Job(block, f"Manager commentary, {subject}", _fund_task(subject, roles) + NO_FIGURES * doc.transcribed,
+                            evidence + _prior_passages(prior, subject), method, source, doc.transcribed))
         elif kind == "strategy":
             evidence, method = _passages(doc, f"{subject} {STRATEGY_QUERY}", llm)
-            jobs.append(Job(block, f"Strategy description, {subject}", _strategy_task(subject), evidence, method, source))
+            jobs.append(Job(block, f"Strategy description, {subject}", _strategy_task(subject) + NO_FIGURES * doc.transcribed,
+                            evidence, method, source, doc.transcribed))
         else:
             lines = [Evidence("", f"Slide {s.number} “{s.title}”: {line.lstrip('• ').strip()}", Source(deck, slide=s.number), "deck")
                      for s in slides for line in s.text.splitlines() if line.strip() and line.strip() != s.title]
             jobs.append(Job(block, "Market Update", _market_task(facts), lines + points,
-                            "all deck text and agreed chart readings", source))
+                            "all deck text and agreed chart readings", source, True))
 
     # 2. Write them side by side: each paragraph is an independent write-check-judge loop.
     def compose(job: Job):
         try:
-            return _compose(llm, job.purpose, job.task, job.block.slot["subject"], job.evidence)
+            return _compose(llm, job.purpose, job.task, job.block.slot["subject"], job.evidence, job.qualitative)
         except Exception as exc:  # one paragraph failing must not cost the reviewer the whole draft
             return [], [f"stopped by an internal error: {type(exc).__name__}: {exc}"]
 

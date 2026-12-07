@@ -26,6 +26,7 @@ class Doc:
     rel: str
     pages: list[str]
     fund: str | None = None  # the canonical fund this document was matched to
+    transcribed: bool = False  # a scan with no text layer, read page by page by a model
 
     @property
     def text(self) -> str:
@@ -40,7 +41,8 @@ class Doc:
                 if short and len(para) <= 60:
                     out[-1].text += " | " + para
                 else:
-                    out.append(Chunk(para, Source(self.rel, page=i)))
+                    out.append(Chunk(para, Source(self.rel, page=i, note="scanned page, transcribed by a model"
+                                                  if self.transcribed else None)))
                 short = len(para) <= 60
         return out
 
@@ -80,9 +82,24 @@ def match_fund(doc: Doc, resolver: Resolver) -> Match:
     return best
 
 
+DRAWN = 8  # a page with at least this many vector paths, or any picture, may hold a chart
+
+
 def read_deck(path: Path | BytesIO) -> list[Slide]:
+    """Slides of a PowerPoint deck with their pictures, or pages of a deck exported to PDF. A PDF page that
+    holds a picture or vector drawing is rendered whole, so a chart drawn as vectors can be read like an image."""
+    data = path.getvalue() if isinstance(path, BytesIO) else Path(path).read_bytes()
     slides = []
-    for i, s in enumerate(Presentation(path).slides, start=1):
+    if data.startswith(b"%PDF"):
+        with pymupdf.open(stream=data, filetype="pdf") as doc:
+            for i, pg in enumerate(doc, start=1):
+                blocks = sorted((b for b in pg.get_text("blocks") if b[6] == 0), key=lambda b: (b[1], b[0]))
+                texts = [t for b in blocks if (t := " ".join(b[4].split()))]
+                drawn = bool(pg.get_images()) or len(pg.get_drawings()) >= DRAWN
+                images = [(pg.get_pixmap(dpi=110).tobytes("png"), "image/png")] if drawn else []
+                slides.append(Slide(i, texts[0] if texts else "", "\n".join(texts), images))
+        return slides
+    for i, s in enumerate(Presentation(BytesIO(data)).slides, start=1):
         texts = [sh.text_frame.text.strip() for sh in s.shapes if sh.has_text_frame and sh.text_frame.text.strip()]
         images = [(sh.image.blob, sh.image.content_type) for sh in s.shapes if sh.shape_type == MSO_SHAPE_TYPE.PICTURE]
         slides.append(Slide(i, texts[0] if texts else "", "\n".join(texts), images))
