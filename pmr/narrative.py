@@ -437,8 +437,8 @@ def _fund_task(subject: str, roles: list[str]) -> str:
 
 def _strategy_task(subject: str) -> str:
     return (f"Subject: {subject}, a commitment approved this Quarter that had not closed or funded by Quarter-end. The "
-            "commitment amount and approval date are already printed, so do not restate them. Write two or three sentences "
-            "describing the fund's strategy, the property types and markets it targets, and its stage. Call it \"the Fund\".")
+            "commitment amount and approval date are already printed, so do not restate them. Write one or two sentences "
+            "describing the fund's strategy: its sector, its style, and what it will invest in. Call it \"the Fund\".")
 
 
 def _market_task(facts: Facts) -> str:
@@ -452,7 +452,8 @@ def _market_task(facts: Facts) -> str:
             "year\"; the report prints the confirmed value there with its unit, and marks an estimate with ~, so add "
             "neither a unit nor \"approximately\". The chart readings in the evidence are the required readings: place "
             "every one of them, each exactly once, and place nothing else this way. Do not compare market indices with the "
-            "client's portfolio or benchmark. Capitalization rates and values move inversely.")
+            "client's portfolio or benchmark. Capitalization rates and values move inversely. Keep sentences short: at "
+            "most two chart readings in a sentence. Close with one sentence on the risks the deck names.")
 
 
 def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], deck: str | None, prior: Prior | None,

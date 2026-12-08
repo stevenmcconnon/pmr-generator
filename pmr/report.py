@@ -384,6 +384,10 @@ def _activity(L: Ledger, P, facts: Facts, code: str) -> list[Block]:
 
 def _market(L: Ledger, P, facts: Facts, inp: Inputs, template: dict) -> list[Block]:
     out = [P("", origin="ai", status="pending", slot={"type": "market", "subject": inp.deck or ""})]
+    top = [f"{k} at {L.cite(v, fmt.pct(v.value, 1), f'{k} share')}"
+           for k, v in sorted(facts.property_mix, key=lambda kv: -(kv[1].value or 0)) if v.value][:2]
+    if inp.deck and top:  # ties the market view to the holdings, as the prior report does, with figures from the flash
+        out.append(P(template["text"]["market_exposure"].format(sectors=" and ".join(top)), origin="template"))
     if facts.benchmark_label:
         out.append(L.block("note", template["text"]["market_note"].format(benchmark=facts.benchmark_label), origin="template"))
     return out
