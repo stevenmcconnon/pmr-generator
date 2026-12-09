@@ -9,13 +9,20 @@
   * { box-sizing:border-box; }
   body { margin:0; font:14px/1.5 system-ui,sans-serif; color:#1c2330; background:#f3f5f8;
          display:flex; flex-direction:column; height:100dvh; }
-  header { background:#fff; color:var(--navy); border-bottom:1px solid var(--rule);
+  header { background:var(--navy); color:#fff; border-bottom:3px solid var(--gold);
            padding:12px 20px; display:flex; gap:16px; align-items:center; }
-  header b { font-size:16px; } header span { color:#58657a; } header a { color:var(--navy); } #pdf { margin-left:auto; }
-  .setup { display:grid; grid-template-columns:minmax(220px,1fr) minmax(140px,220px) 108px auto;
+  header b { font-size:16px; } header span { color:#c9d0dc; } header a { color:#fff; } #pdf { margin-left:auto; }
+  .setup { display:grid; grid-template-columns:minmax(200px,1fr) minmax(200px,1fr) minmax(110px,160px) 100px auto;
            gap:8px 14px; align-items:end; padding:12px 20px; background:#fff; border-bottom:1px solid var(--rule); }
   .setup label { min-width:0; font-size:12px; font-weight:650; }
-  .setup input, .setup button { margin:0; min-height:36px; }
+  .setup input, .setup button, .setup select { margin:0; min-height:36px; }
+  select { width:100%; padding:7px 8px; border:1px solid var(--rule); border-radius:4px; font:inherit; background:#fff; }
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0; }
+  .tile { border-radius:6px; padding:6px 4px; text-align:center; font-size:11px; color:#fff; } .tile b { display:block; font-size:20px; line-height:1.1; }
+  .tile.blocker { background:var(--red); } .tile.confirm { background:var(--amber); } .tile.warning { background:var(--gold); color:#1c2330; } .tile.done { background:var(--green); }
+  .tile.zero { background:var(--stripe); color:#58657a; }
+  .gate.locked { background:#fdecea; border-left:4px solid var(--red); } .gate.ready { background:#e6f4ea; border-left:4px solid var(--green); }
+  .blk.chart img { display:block; max-width:100%; margin:6px auto; }
   .setup #busy { grid-column:1/-1; } #busy:empty { display:none; }
   main { display:grid; grid-template-columns:220px minmax(0,1fr) minmax(270px,25%);
          gap:14px; padding:14px; flex:1; min-height:0; }
@@ -75,7 +82,7 @@
   #evidence dd { margin:3px 0 0; overflow-wrap:anywhere; }
   #evidence ul { padding-left:18px; margin:4px 0; }
   .iss { border-left:4px solid var(--gold); background:#fbfbfc; padding:7px 9px; margin:6px 0; font-size:12.5px; border-radius:0 4px 4px 0; }
-  .iss.blocker { border-color:var(--red); } .iss.confirm { border-color:var(--amber); } .iss.done { border-color:var(--green); color:#555; }
+  .iss.blocker { border-color:var(--red); background:#fdecea; } .iss.confirm { border-color:var(--amber); background:#fff6e5; } .iss.done { border-color:var(--green); background:#e6f4ea; color:#555; }
   .iss small { color:#666; display:block; }
   .gate { padding:9px; border-radius:4px; background:var(--stripe); font-size:12.5px; margin:8px 0; }
   #chat { border-top:1px solid var(--rule); margin-top:14px; padding-top:4px; }
@@ -108,6 +115,7 @@
   <aside>
     <h2>Review</h2>
     <input id="by" placeholder="Your name (recorded with every action)">
+    <div class="tiles" id="tiles"></div>
     <div class="gate" id="gate">No run open.</div>
     <button id="final" disabled>Finalize report</button>
     <h2>Issues</h2><div id="issues"></div>
@@ -164,13 +172,18 @@ function draw(v) {
   $("doc").innerHTML = v.sections.map((s, i) => `<h3 id="s${i}" class="l${s.level}" data-title="${attr(s.title)}">${text(s.title)}</h3>` + s.blocks.map(b => {
     const cls = b.origin.startsWith("AI") ? "ai" : b.origin === "Reviewer" ? "rev" : b.origin === "Fixed wording" ? "std" : "";
     const body = b.kind === "table" ? "<table>" + b.rows.map((row, n) => "<tr>" + row.map(c => n ? `<td>${c}</td>` : `<th>${c}</th>`).join("") + "</tr>").join("") + "</table>"
-      : b.kind === "chart" ? `<span class="muted">Chart: ${text(b.chart || "")} (drawn in the PDF; each plotted value is in manifest.json)</span>` : b.html;
+      : b.kind === "chart" ? `<img alt="${attr(b.chart || "chart")}" src="/block-chart?run=${encodeURIComponent(run)}&block=${b.id}">` : b.html;
     const tools = b.editable && r.status === "draft" ? `<div class="tools"><button class="quiet" data-suggest="${b.id}">Suggest wording</button><button class="quiet" data-edit="${b.id}">Edit</button><button class="quiet" data-reject="${b.id}">Remove</button></div>` : "";
     return `<div class="blk ${b.kind} ${b.status !== "ok" ? "off" : ""}" id="blk-${b.id}">${body}<span class="badge ${cls}">${b.origin}</span>${tools}</div>`;
   }).join("")).join("") || `<p>The run could not produce a draft. The blockers on the right say what is missing.</p>`;
   $("gate").textContent = r.status === "final" ? "Finalized." : r.status === "failed" ? "The run failed; fix the inputs and generate again."
     : r.can_finalize ? "No blockers and nothing awaiting confirmation. The report can be finalized."
     : `Finalize is locked: ${r.blockers} blocker(s) to fix at the source and ${r.awaiting_confirmation} item(s) to confirm under Issues, with your name entered.`;
+  $("gate").className = "gate " + (r.can_finalize || r.status === "final" ? "ready" : "locked");
+  const tile = (n, label, cls) => `<div class="tile ${n ? cls : "zero"}"><b>${n}</b>${label}</div>`;
+  $("tiles").innerHTML = tile(r.blockers, "Blockers", "blocker") + tile(r.awaiting_confirmation, "To confirm", "confirm")
+    + tile(r.issues.filter(i => i.level !== "blocker" && !i.needs_ack).length, "Warnings", "warning")
+    + tile(r.issues.filter(i => i.ack).length, "Confirmed", "done");
   $("final").disabled = !r.can_finalize;
   const rank = i => i.level === "blocker" ? 0 : i.needs_ack && !i.ack ? 1 : 2;
   $("issues").innerHTML = r.issues.slice().sort((a, b) => rank(a) - rank(b)).map(i => {

@@ -18,6 +18,9 @@ def test_page_data_actions_and_pdf(inputs, tmp_path):
     assert figure["verified"] and "flash_4Q25.xlsx" in figure["sources"][0]
     assert client.get("/api/view?run=../etc").status_code == 404  # only run folders can be opened
     assert client.get("/pdf?run=CPERS_4Q25").data[:4] == b"%PDF"
+    chart = next(b for s in view["sections"] for b in s["blocks"] if b["kind"] == "chart")  # the page shows the report's own charts
+    assert client.get(f"/block-chart?run=CPERS_4Q25&block={chart['id']}").data[:4] == b"\x89PNG"
+    assert client.get("/block-chart?run=CPERS_4Q25&block=b1").status_code == 404
     done = client.post("/api/act?run=CPERS_4Q25", json={"action": "finalize", "by": "R"}).get_json()
     assert done["review"]["status"] == "final" and "<html" in client.get("/").get_data(as_text=True)
 

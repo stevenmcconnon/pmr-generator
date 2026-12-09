@@ -14,9 +14,12 @@ from io import BytesIO
 from itertools import count
 from pathlib import Path
 
+import pymupdf
 from flask import Flask, abort, jsonify, request, send_file
 
-from . import assistant, discover, pipeline
+from reportlab.graphics import renderPDF
+
+from . import assistant, discover, pipeline, render, report
 from .contracts import Quarter
 from .report import MARKER, Draft
 
@@ -160,6 +163,18 @@ def create_app(inputs: Path, out_root: Path) -> Flask:
         except (OSError, ValueError):
             abort(409)
         return send_file(BytesIO(blob), mimetype=mime, max_age=0)
+
+    @app.get("/block-chart")
+    def block_chart():
+        """One of the report's own charts as a picture, drawn by the code that draws it in the PDF."""
+        state = pipeline.state_of(run_folder())
+        block = next((b for b in Draft.from_json(state["draft"]).blocks() if b.id == request.args.get("block") and b.kind == "chart"),
+                     None) if "draft" in state else None
+        if block is None:
+            abort(404)
+        page = renderPDF.drawToString(render._chart(block, report.load_template()["style"]))
+        with pymupdf.open(stream=page, filetype="pdf") as doc:
+            return send_file(BytesIO(doc[0].get_pixmap(dpi=160).tobytes("png")), mimetype="image/png", max_age=0)
 
     return app
 
