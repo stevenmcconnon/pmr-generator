@@ -8,6 +8,7 @@ stays locked until the blockers are gone and every item needing confirmation has
 from __future__ import annotations
 
 import json
+import socket
 import webbrowser
 from html import escape
 from io import BytesIO
@@ -181,6 +182,10 @@ def create_app(inputs: Path, out_root: Path) -> Flask:
 
 def serve(inputs: Path, out_root: Path, port: int) -> int:
     out_root.mkdir(parents=True, exist_ok=True)
+    for port in range(port, port + 20):  # another local tool may already hold the port: take the next free one
+        with socket.socket() as probe:
+            if probe.connect_ex(("127.0.0.1", port)) != 0:
+                break
     url = f"http://127.0.0.1:{port}"
     print(f"Review page: {url}  (Ctrl+C to stop)")
     webbrowser.open(url)
