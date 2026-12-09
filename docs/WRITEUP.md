@@ -24,7 +24,7 @@ readings stay in `chart-evidence.json` and never reach the report.
 
 The pipeline checks cash roll-forwards, fund-to-sleeve and sleeve-to-portfolio sums, cross-sheet
 market values, and that diversification weights sum to 100%. A separate pass re-reads every workbook
-claim from its cell, parses each printed figure back, and reads the PDF text inside the rectangle
+claim from its cell, recomputes each derived figure from its operand cells, parses each printed figure back, and reads the PDF text inside the rectangle
 where that figure was drawn. Cross-document checks flag disagreement between the flash and supporting
 documents; they never change a figure.
 

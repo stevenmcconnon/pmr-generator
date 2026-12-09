@@ -1927,7 +1927,7 @@
     }
    ],
    "formula": "count of funds in the flash",
-   "verified": null,
+   "verified": true,
    "display": "12",
    "page": 3
   },
@@ -1956,7 +1956,7 @@
     }
    ],
    "formula": "count of open approvals in the IC log",
-   "verified": null,
+   "verified": true,
    "display": "2",
    "page": 3
   },
@@ -1993,7 +1993,7 @@
     }
    ],
    "formula": "flash committed total + open approvals",
-   "verified": null,
+   "verified": true,
    "display": "$0.46 billion",
    "page": 3
   },
@@ -2118,7 +2118,7 @@
     }
    ],
    "formula": "funded investments + open approvals",
-   "verified": null,
+   "verified": true,
    "display": "14",
    "page": 3
   },
@@ -2202,7 +2202,7 @@
     }
    ],
    "formula": "allocation share × 100",
-   "verified": null,
+   "verified": true,
    "display": "10.0%",
    "page": 3
   },
@@ -2252,7 +2252,7 @@
     }
    ],
    "formula": "NAV ÷ total plan assets × 100",
-   "verified": null,
+   "verified": true,
    "display": "8.8%",
    "page": 3
   },
@@ -2302,7 +2302,7 @@
     }
    ],
    "formula": "NAV ÷ target allocation × 100",
-   "verified": null,
+   "verified": true,
    "display": "88.0%",
    "page": 3
   },
@@ -2579,7 +2579,7 @@
     }
    ],
    "formula": "count of funds in the flash",
-   "verified": null,
+   "verified": true,
    "display": "12",
    "page": 3
   },
@@ -2608,7 +2608,7 @@
     }
    ],
    "formula": "count of open approvals in the IC log",
-   "verified": null,
+   "verified": true,
    "display": "2",
    "page": 3
   },
@@ -2645,7 +2645,7 @@
     }
    ],
    "formula": "flash committed total + open approvals",
-   "verified": null,
+   "verified": true,
    "display": "$456.8M",
    "page": 3
   },
@@ -2716,7 +2716,7 @@
     }
    ],
    "formula": "NAV ÷ total plan assets × 100",
-   "verified": null,
+   "verified": true,
    "display": "8.8%",
    "page": 3
   },
@@ -2745,7 +2745,7 @@
     }
    ],
    "formula": "NAV ÷ target allocation × 100",
-   "verified": null,
+   "verified": true,
    "display": "88.0%",
    "page": 3
   },
@@ -3265,7 +3265,7 @@
     }
    ],
    "formula": "Gross Income − Manager Fees + Appreciation",
-   "verified": null,
+   "verified": true,
    "display": "1,367,036",
    "page": 4
   },
@@ -3365,7 +3365,7 @@
     }
    ],
    "formula": "Gross Income − Manager Fees + Appreciation",
-   "verified": null,
+   "verified": true,
    "display": "1,036,289",
    "page": 4
   },
@@ -3465,7 +3465,7 @@
     }
    ],
    "formula": "Gross Income − Manager Fees + Appreciation",
-   "verified": null,
+   "verified": true,
    "display": "(469,294)",
    "page": 4
   },
@@ -3565,7 +3565,7 @@
     }
    ],
    "formula": "Gross Income − Manager Fees + Appreciation",
-   "verified": null,
+   "verified": true,
    "display": "(187,176)",
    "page": 4
   },
@@ -3602,7 +3602,7 @@
     }
    ],
    "formula": "Gross Income − Manager Fees + Appreciation",
-   "verified": null,
+   "verified": true,
    "display": "$1,367,036",
    "page": 4
   },
@@ -3660,7 +3660,7 @@
     }
    ],
    "formula": "Gross Income − Manager Fees + Appreciation",
-   "verified": null,
+   "verified": true,
    "display": "$1,036,289",
    "page": 4
   },
@@ -3697,7 +3697,7 @@
     }
    ],
    "formula": "Gross Income − Manager Fees + Appreciation",
-   "verified": null,
+   "verified": true,
    "display": "-$469,294",
    "page": 4
   },
@@ -3734,7 +3734,7 @@
     }
    ],
    "formula": "Gross Income − Manager Fees + Appreciation",
-   "verified": null,
+   "verified": true,
    "display": "-$187,176",
    "page": 4
   },
@@ -3939,7 +3939,7 @@
     }
    ],
    "formula": "Gross Income − Manager Fees + Appreciation",
-   "verified": null,
+   "verified": true,
    "display": "-$187,176",
    "page": 5
   },
@@ -4396,7 +4396,7 @@
     }
    ],
    "formula": "Gross Income − Manager Fees + Appreciation",
-   "verified": null,
+   "verified": true,
    "display": "$1,367,036",
    "page": 5
   },
@@ -4685,7 +4685,7 @@
     }
    ],
    "formula": "Gross Income − Manager Fees + Appreciation",
-   "verified": null,
+   "verified": true,
    "display": "$1,036,289",
    "page": 6
   },
@@ -4827,7 +4827,7 @@
     }
    ],
    "formula": "Gross Income − Manager Fees + Appreciation",
-   "verified": null,
+   "verified": true,
    "display": "-$469,294",
    "page": 6
   },
@@ -4919,7 +4919,7 @@
     }
    ],
    "formula": "count of approvals this Quarter",
-   "verified": null,
+   "verified": true,
    "display": "2",
    "page": 7
   },
@@ -4940,7 +4940,7 @@
     }
    ],
    "formula": null,
-   "verified": null,
+   "verified": true,
    "display": "$40.0M",
    "page": 7
   },
@@ -4982,7 +4982,7 @@
     }
    ],
    "formula": null,
-   "verified": null,
+   "verified": true,
    "display": "$25.0M",
    "page": 7
   },
@@ -5024,7 +5024,7 @@
     }
    ],
    "formula": null,
-   "verified": null,
+   "verified": true,
    "display": "$25.0M",
    "page": 7
   },
@@ -5074,7 +5074,7 @@
     }
    ],
    "formula": null,
-   "verified": null,
+   "verified": true,
    "display": "$30.0M",
    "page": 7
   },
@@ -5250,7 +5250,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$372M",
    "page": 8
   },
@@ -5271,7 +5271,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$436M",
    "page": 8
   },
@@ -5292,7 +5292,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$480M",
    "page": 8
   },
@@ -5313,7 +5313,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$496M",
    "page": 8
   },
@@ -5376,7 +5376,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$480M",
    "page": null
   },
@@ -5397,7 +5397,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$372M",
    "page": null
   },
@@ -5418,7 +5418,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$482M",
    "page": null
   },
@@ -5439,7 +5439,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$386M",
    "page": null
   },
@@ -5460,7 +5460,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$484M",
    "page": null
   },
@@ -5481,7 +5481,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$397M",
    "page": null
   },
@@ -5502,7 +5502,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$486M",
    "page": null
   },
@@ -5523,7 +5523,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$405M",
    "page": null
   },
@@ -5544,7 +5544,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$489M",
    "page": null
   },
@@ -5565,7 +5565,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$412M",
    "page": null
   },
@@ -5586,7 +5586,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$491M",
    "page": null
   },
@@ -5607,7 +5607,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$424M",
    "page": null
   },
@@ -5628,7 +5628,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$489M",
    "page": null
   },
@@ -5649,7 +5649,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$437M",
    "page": null
   },
@@ -5670,7 +5670,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$496M",
    "page": null
   },
@@ -5691,7 +5691,7 @@
     }
    ],
    "formula": "cell value × 1,000,000 (the column header states $MM)",
-   "verified": null,
+   "verified": true,
    "display": "$436M",
    "page": null
   },
