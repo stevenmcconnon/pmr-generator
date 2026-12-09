@@ -76,9 +76,10 @@ compliance guideline requires code.
   stays unresolved and is flagged. The trace is in the manifest.
 - **Missing evidence.** Meridian, the largest detractor, has no manager report. It appears with its
   figures and a notice.
-- **Where the sample and the SPEC disagree, the SPEC won.** The sample's Market Update compares the
-  Portfolio's quarter with the deck's market return; §1.10 says not to mix the series, so this report
-  keeps them apart. The sample rounds fund dollars to thousands; this report prints exact dollars.
+- **Where the sample and the SPEC differ.** The sample's Market Update sets the Portfolio's quarter
+  beside the deck's market return. §1.10 warns that deck indices and the client benchmark are distinct
+  series, so this report keeps market and portfolio returns apart: a cautious reading, not a rule the
+  SPEC states. The sample rounds fund dollars to thousands; this report prints exact dollars.
 - **Judgment calls.** The Market Update gains one exhibit the sample lacks, a table of every chart
   reading, so each value has a locator and a confirmation (§1.16). A blank cash movement counts as zero
   only when the row still reconciles. Competing decks, manager reports, or allocation histories are
