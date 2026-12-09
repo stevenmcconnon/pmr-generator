@@ -25,6 +25,7 @@ _sum = lambda *v: sum(v)  # noqa: E731
 _ratio = lambda a, b: a / b * 100  # noqa: E731
 # How each derived figure is recomputed from its source cells, in the order the claim lists them. The key is the
 # formula text the claim carries; None is a figure read straight from one cell.
+# shortcut: a formula not listed here is not recomputed; carry the function on the claim if formulas multiply.
 RECHECK = {
     None: lambda v: v,
     "Gross Income − Manager Fees + Appreciation": lambda income, fees, appreciation: income - fees + appreciation,

@@ -163,7 +163,7 @@ def _unit(text: str) -> str:
 
 
 def _display(value: float, unit: str, decimal: bool) -> str:
-    """As printed in the market table: where an exhibit shows tenths, a whole percentage is "1.0%", not "1%"."""
+    """As printed in the Market Update: where an exhibit shows tenths, a whole percentage is "1.0%", not "1%"."""
     return f"{value:,.1f}{unit}" if decimal and unit.startswith("%") and float(value).is_integer() else _shown(value, unit)
 
 
@@ -262,14 +262,14 @@ def replay_charts(snapshot: dict, deck: str, deck_hash: str, slides: list[Slide]
     return points
 
 
-def stated(readings: list[tuple[str, bool, str]], also: bool = False) -> str:
+def readings_sentence(readings: list[tuple[str, bool, str]], also: bool = False) -> str:
     """The plain sentence that states chart readings when no model-written prose carries them."""
     return f"The deck's exhibits {'also ' if also else ''}show " + "; ".join(
         f"{what}, at {'~' * estimated}{marker}" for what, estimated, marker in readings) + "."
 
 
 def _plain(readings: list[Evidence], also: bool = False) -> str:
-    return stated([(f"{e.point.series}, {e.point.label}", e.point.estimated, mark(e.cid, e.shown.lstrip("~")))
+    return readings_sentence([(f"{e.point.series}, {e.point.label}", e.point.estimated, mark(e.cid, e.shown.lstrip("~")))
                    for e in readings], also)
 
 
@@ -432,7 +432,7 @@ class Job:
     evidence: list[Evidence]
     method: str
     source: str
-    qualitative: bool = False  # no figures in the prose: the market table prints them
+    qualitative: bool = False  # the prose types no figure: chart readings are placed by id and printed by code
 
 
 def _fund_task(subject: str, roles: list[str]) -> str:

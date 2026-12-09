@@ -353,7 +353,7 @@ def _correct_chart(state: State, draft: Draft, action: dict, by: str) -> dict:
     printed = [(c, "~" + report.mark(c.id, c.display) in block.text) for c in draft.claims
                if c.kind == "chart" and report.mark(c.id, c.display) in block.text]
     claim.value, claim.display = value, display
-    _drop_claims(draft, block, "Market commentary was withheld after a chart correction. " + narrative.stated(
+    _drop_claims(draft, block, "Market commentary was withheld after a chart correction. " + narrative.readings_sentence(
         [(c.text, estimated, report.mark(c.id, c.display)) for c, estimated in printed]))
     block.status, block.origin = "withheld", "template"
 

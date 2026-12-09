@@ -94,6 +94,9 @@ def test_review_gate_and_final_pdf(inputs, tmp_path):
 def test_computed_and_committee_log_figures_are_recomputed_from_their_cells(inputs, tmp_path):
     pipeline.start("CPERS", "4Q25", inputs, tmp_path)
     draft = Draft.from_json(pipeline.state_of(pipeline.run_dir(tmp_path, "CPERS", "4Q25"))["draft"])
+    schedule = next(b.rows for b in draft.blocks() if b.rows and b.rows[0][0] == "Investment")
+    labels = [plain_text(r[0]) for r in schedule]  # each sleeve's subtotal follows its own funds, as in the flash
+    assert labels.index("Strategic Investments") < labels.index("Tidewater Distressed Realty Fund") < labels.index("Tactical Investments")
     derived = [c for c in draft.claims if c.kind in ("computed", "ic_log") and isinstance(c.value, float)]
     assert len(derived) > 40 and all(c.verified for c in derived)
     for text in ("committed or approved", "Redwood Logistics Trust contribution", "Northgate Logistics Partners commitment"):
