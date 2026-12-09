@@ -168,6 +168,22 @@ def _resolve_client(arg: str, files: list[FileInfo], root: Path) -> tuple[str | 
                                   + "; ".join(f"{n} ({', '.join(w)})" for n, w in evidence.items()) + ".")]
 
 
+def packages(root: Path) -> list[dict]:
+    """The client-and-quarter pairs that have a flash workbook in the folder, latest quarter first, for a pick list."""
+    files = []
+    for path in sorted(p for p in root.rglob("*.xlsx") if not p.name.startswith(("~$", "."))):
+        try:
+            files.append(_classify(path, path.relative_to(root).as_posix()))
+        except Exception:  # an unreadable workbook is simply not offered
+            continue
+    found = {}
+    for f in files:
+        if f.kind == "flash" and f.client and f.quarter:
+            code = _resolve_client(f.client, files, root)[1] or _acronym(f.client)
+            found[(-f.quarter.year, -f.quarter.q, f.client)] = {"client": code, "quarter": f.quarter.code, "name": f.client}
+    return [found[k] for k in sorted(found)]
+
+
 def discover(root: Path, client: str, quarter: Quarter) -> Inputs:
     inp = Inputs(root, quarter)
     for path in sorted(p for p in root.rglob("*") if p.is_file() and not p.name.startswith(("~$", "."))):

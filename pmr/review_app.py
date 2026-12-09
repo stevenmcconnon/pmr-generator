@@ -16,7 +16,7 @@ from pathlib import Path
 
 from flask import Flask, abort, jsonify, request, send_file
 
-from . import assistant, pipeline
+from . import assistant, discover, pipeline
 from .contracts import Quarter
 from .report import MARKER, Draft
 
@@ -85,7 +85,8 @@ def create_app(inputs: Path, out_root: Path) -> Flask:
 
     @app.get("/api/settings")
     def settings():
-        return jsonify({"input_folder": str(inputs)})
+        folder = Path(request.args.get("folder", "").strip() or inputs).expanduser()
+        return jsonify({"input_folder": str(folder), "packages": discover.packages(folder) if folder.is_dir() else []})
 
     @app.post("/api/run")
     def run():

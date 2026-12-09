@@ -82,6 +82,7 @@
   .msg { margin:7px 0; font-size:13px; white-space:pre-wrap; } .msg.you { color:var(--navy); font-weight:bold; }
   .prop { border:1px solid var(--rule); border-radius:4px; padding:8px; margin:6px 0; font-size:12.5px; background:#fbfaf5; }
   .muted { color:#666; font-size:12.5px; }
+  #suggested { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
 </style>
 </head>
 <body>
@@ -89,6 +90,7 @@
   <a id="pdf" target="_blank" rel="noopener" hidden>Open PDF</a><a id="chart-download" hidden>Download chart evidence</a></header>
 <form class="setup" id="setup">
   <label>Input folder<input id="input-folder" spellcheck="false" placeholder="Path to a local folder"></label>
+  <label>Report<select id="package"><option value="">Choose a report found in the folder</option></select></label>
   <label>Client<input id="client" required placeholder="e.g. CPERS"></label>
   <label>Quarter<input id="quarter" required placeholder="e.g. 4Q25"></label>
   <button id="go" type="submit">Generate draft</button>
@@ -111,7 +113,8 @@
     <h2>Issues</h2><div id="issues"></div>
     <div id="chat">
       <h2>Ask about this run</h2>
-      <div id="log" class="muted">For example: “Where does the committed-or-approved total come from?” or “What is still open?”</div>
+      <div id="log" class="muted">Choose a question, or type your own.</div>
+      <div id="suggested"><button class="quiet" data-q="What is still open before I can finalize?">What is still open before I can finalize?</button><button class="quiet" data-q="Which figures should I check first?">Which figures should I check first?</button><button class="quiet" data-q="Where does the committed-or-approved total come from?">Where does the committed-or-approved total come from?</button><button class="quiet" data-q="Summarize the warnings.">Summarize the warnings.</button></div>
       <textarea id="q" rows="2" placeholder="Ask a question"></textarea>
       <button id="ask">Ask</button>
     </div>
@@ -162,7 +165,7 @@ function draw(v) {
     const cls = b.origin.startsWith("AI") ? "ai" : b.origin === "Reviewer" ? "rev" : b.origin === "Fixed wording" ? "std" : "";
     const body = b.kind === "table" ? "<table>" + b.rows.map((row, n) => "<tr>" + row.map(c => n ? `<td>${c}</td>` : `<th>${c}</th>`).join("") + "</tr>").join("") + "</table>"
       : b.kind === "chart" ? `<span class="muted">Chart: ${text(b.chart || "")} (drawn in the PDF; each plotted value is in manifest.json)</span>` : b.html;
-    const tools = b.editable && r.status === "draft" ? `<div class="tools"><button class="quiet" data-edit="${b.id}">Edit</button><button class="quiet" data-reject="${b.id}">Remove</button></div>` : "";
+    const tools = b.editable && r.status === "draft" ? `<div class="tools"><button class="quiet" data-suggest="${b.id}">Suggest wording</button><button class="quiet" data-edit="${b.id}">Edit</button><button class="quiet" data-reject="${b.id}">Remove</button></div>` : "";
     return `<div class="blk ${b.kind} ${b.status !== "ok" ? "off" : ""}" id="blk-${b.id}">${body}<span class="badge ${cls}">${b.origin}</span>${tools}</div>`;
   }).join("")).join("") || `<p>The run could not produce a draft. The blockers on the right say what is missing.</p>`;
   $("gate").textContent = r.status === "final" ? "Finalized." : r.status === "failed" ? "The run failed; fix the inputs and generate again."
@@ -210,7 +213,8 @@ function inspect(id) {
     <form class="correction" id="chart-correction">
       <label>Corrected value (same unit)<input name="value" type="number" step="any" required value="${c.value}"></label>
       <label>Reviewer name<input name="by" required value="${attr($("by").value)}"></label>
-      <label>Reason<textarea name="reason" required maxlength="500" rows="2"></textarea></label>
+      <label>Reason<input name="reason" required maxlength="500" list="reasons" placeholder="Choose or type a reason"></label>
+      <datalist id="reasons"><option value="The data label printed on the chart shows this value."><option value="Read against the chart's axis; the model's reading was off."><option value="The reading belongs to a different series or period."></datalist>
       <button type="submit">Record correction</button>
       <p class="muted" role="status" id="correction-status"></p>
     </form>` : "";
@@ -267,7 +271,7 @@ async function act(action) {
 }
 
 document.addEventListener("click", async e => {
-  const t = e.target.closest("[data-run],[data-section],[data-ack],[data-reject],[data-edit],[data-apply],[data-c]");
+  const t = e.target.closest("[data-run],[data-section],[data-ack],[data-reject],[data-edit],[data-apply],[data-c],[data-q],[data-suggest]");
   if (!t) return;
   if (t.dataset.run) {
     e.preventDefault();
@@ -283,10 +287,14 @@ document.addEventListener("click", async e => {
     if (issue) reveal("issue", issue.id);
   }
   else if (t.dataset.ack) act({action: "ack", issue: t.dataset.ack});
+  else if (t.dataset.q) { $("q").value = t.dataset.q; $("ask").click(); }
+  else if (t.dataset.suggest) {  // the assistant proposes wording from the paragraph's own sources; the reviewer applies it or not
+    $("q").value = `Propose clearer, tighter wording for paragraph ${t.dataset.suggest}, using only what its sources state.`; $("ask").click();
+  }
   else if (t.dataset.reject) act({action: "reject", block: t.dataset.reject});
   else if (t.dataset.edit) {
     const el = $("blk-" + t.dataset.edit).cloneNode(true); el.querySelectorAll(".badge,.tools").forEach(x => x.remove());
-    const now = el.textContent, next = prompt("Replacement paragraph (a figure you type will need confirming):", now);
+    const now = el.textContent, next = prompt("Reword the paragraph. A figure or name its sources do not state will be refused:", now);
     if (next && next.trim()) act({action: "edit", block: t.dataset.edit, text: next});
   }
   else if (t.dataset.apply) { const p = JSON.parse(t.dataset.apply); act({action: "edit", block: p.block, text: p.text}); }
@@ -328,9 +336,21 @@ $("ask").onclick = async () => {
   history.push({role: "user", content: q}, {role: "assistant", content: a.answer});
   a.ui.forEach(u => reveal(u.kind, u.id));
 };
+// Reports found in the folder are offered as a list, so the client and quarter need not be typed.
+function offer(packages) {
+  $("package").innerHTML = '<option value="">Choose a report found in the folder</option>' + packages.map(p =>
+    `<option value="${attr(p.client)}|${attr(p.quarter)}">${text(p.name)} · ${text(p.quarter)}</option>`).join("");
+  if (packages.length && !$("client").value) { $("package").selectedIndex = 1; $("package").onchange(); }
+}
+$("package").onchange = () => { const [c, q] = $("package").value.split("|"); if (q) { $("client").value = c; $("quarter").value = q; } };
+$("input-folder").onchange = () => api("/api/settings?folder=" + encodeURIComponent($("input-folder").value))
+  .then(s => offer(s.packages)).catch(() => offer([]));
+$("by").value = localStorage.getItem("pmr-reviewer") || "";  // the reviewer's name is typed once
+$("by").onchange = () => localStorage.setItem("pmr-reviewer", $("by").value.trim());
 const linked = new URLSearchParams(location.search).get("run");  // a link can open a run directly
 Promise.all([listRuns(), linked ? openRun(linked) : api("/api/settings").then(settings => {
   if (!$("input-folder").value) $("input-folder").value = settings.input_folder;
+  offer(settings.packages);
 })]).catch(err => { $("busy").textContent = err.message; });
 </script>
 </body>

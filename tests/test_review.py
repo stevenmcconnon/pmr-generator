@@ -6,6 +6,9 @@ from pmr.review_app import create_app
 
 def test_page_data_actions_and_pdf(inputs, tmp_path):
     client = create_app(inputs, tmp_path).test_client()
+    offered = client.get("/api/settings").get_json()["packages"]  # the page offers what the folder holds
+    assert {"client": "CPERS", "quarter": "4Q25", "name": "Cascadia Public Employees' Retirement System"} == offered[0]
+    assert client.get("/api/settings?folder=/no/such/folder").get_json()["packages"] == []
     assert client.post("/api/run", json={"client": "CPERS", "quarter": "bad"}).status_code == 400
     view = client.post("/api/run", json={"client": "CPERS", "quarter": "4q25"}).get_json()
     assert view["run"] == "CPERS_4Q25" and view["review"]["can_finalize"] and len(view["sections"]) == 14
