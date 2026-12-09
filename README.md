@@ -61,15 +61,28 @@ first run and adds `.2`, `.3`, and so on for later runs for that client and quar
 
 ## Review and approve
 
-In the browser (`python -m pmr`), the Input folder field starts at `inputs/` or the folder supplied with
-`--inputs`. Enter another local folder path to switch packages. Generate draft rescans the folder and
-keeps earlier browser runs available under Runs. Open Input files to see the files used and skipped,
-with the reason for each decision. Select a section to jump to it and its related issues.
+In the browser (`python -m pmr`), the page opens at `http://127.0.0.1:8765`, or the next free port if
+that one is taken. The Input folder field starts at `inputs/` or the folder supplied with `--inputs`;
+enter another local folder path to switch packages. The Report list offers every client and quarter
+found in that folder, so neither has to be typed. Generate draft rescans the folder and keeps earlier
+browser runs available under Runs. Open Input files to see the files used and skipped, with the reason
+for each decision. Select a section to jump to it and its related issues.
 
-Click an underlined figure to open its evidence inspector. You can confirm warnings, edit or remove a
-narrative paragraph, and ask about the active run. The Finalize button stays
-locked while there is a blocker or an unconfirmed item. Finalization checks the selected input hashes
-and verifies the candidate PDF before publishing it.
+- **Sources.** Every sourced figure and statement is underlined, and in the prose carries a numbered
+  chip. Hover for the file and cell, page or slide; click for the evidence inspector.
+- **What a model produced is orange:** AI-written paragraphs, values read off chart images, and the
+  assistant's answers and suggested wording.
+- **Editing.** Select any text to ask the assistant about it, have it propose new wording, or edit the
+  paragraph in place. An edit that adds a figure or name the paragraph's sources do not state is refused.
+  A paragraph can also be removed.
+- **Charts.** The report's charts are drawn from the same data as the PDF: hover a mark for its exact
+  value, click a legend entry to hide a series, or open the chart as drawn in the PDF.
+- **Finalizing.** The tiles count blockers, items to confirm, warnings and confirmations. The Finalize
+  button stays locked while there is a blocker or an unconfirmed item. Finalization checks the selected
+  input hashes and verifies the candidate PDF before publishing it.
+
+The review page is a local, single-user tool. It listens only on this computer (`127.0.0.1`) and has no
+sign-in: the reviewer's name is recorded as typed, not verified. Do not expose it on a network as it is.
 
 Chart figures open the original exhibit beside the reading. A reviewer can correct a numeric
 reading in its existing unit, with a name and reason. The draft and manifest retain the correction

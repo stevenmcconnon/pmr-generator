@@ -30,7 +30,7 @@ py -3.12 -m venv .venv
 
 API keys are optional and come from the environment: `ANTHROPIC_API_KEY` and `OPENAI_API_KEY`.
 `python -m pmr --check` confirms each key can reach its model. With no key the run still completes:
-the narrative falls back to fixed wording and chart images are not read. A live run costs about $0.40.
+the model-written narrative and the chart readings are marked unavailable. A live run costs about $0.40.
 Never print or commit a key.
 
 ## Hard requirements from the brief
