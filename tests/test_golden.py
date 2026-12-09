@@ -86,7 +86,14 @@ def test_review_gate_and_final_pdf(inputs, tmp_path):
     for unsupported in ("Occupancy reached 97%.", "The asset in Tulsa was sold."):  # a figure or a name with no source
         refused = pipeline.review_action(out, {"action": "edit", "block": slot.id, "text": unsupported, "by": "R"})
         assert "sources do not state" in refused["history"][-1]["result"]
+    before = pipeline.state_of(out)["draft"]
     assert pipeline.review_action(out, {"action": "edit", "block": slot.id, "text": "Commentary will follow.", "by": "R"})["can_finalize"]
+    edited = pipeline.state_of(out)["draft"]
+    undone = pipeline.review_action(out, {"action": "undo", "by": "R"})  # undo restores the draft; the history keeps both
+    assert pipeline.state_of(out)["draft"] == before and undone["can_redo"] and not undone["can_undo"]
+    assert [h.get("undone", False) for h in undone["history"][-2:]] == [True, False]
+    assert pipeline.review_action(out, {"action": "redo", "by": "R"})["can_finalize"] and pipeline.state_of(out)["draft"] == edited
+    assert "nothing to redo" in pipeline.review_action(out, {"action": "redo", "by": "R"})["history"][-1]["result"]
     final = pipeline.review_action(out, {"action": "finalize", "by": "R"})
     assert final["status"] == "final" and "DRAFT" not in _text(out, final)
 

@@ -73,6 +73,7 @@
   .blk:not(.table) .fig::after { counter-increment:src; content:counter(src); font-size:9px; vertical-align:super; margin-left:2px; padding:0 4px; border-radius:7px; background:var(--navy); color:#fff; }
   #seltools { position:fixed; z-index:40; display:none; gap:4px; background:#fff; border:1px solid var(--rule); border-radius:6px; padding:4px; box-shadow:0 4px 14px #1b2a4a33; }
   .editor textarea { width:100%; min-height:110px; font:inherit; padding:6px; }
+  #changes { margin-top:10px; font-size:13px; } #changes summary { cursor:pointer; font-weight:650; } .undone { opacity:.55; text-decoration:line-through; } [data-show] { cursor:pointer; }
   #evidence { position:fixed; inset:0 0 0 auto; margin:0; width:min(430px,100vw); height:100dvh;
               max-height:none; max-width:none; border:0; border-left:1px solid var(--rule); padding:22px; color:inherit; }
   #evidence::backdrop { background:#1b2a4a32; }
@@ -126,6 +127,8 @@
     <div class="tiles" id="tiles"></div>
     <div class="gate" id="gate">No run open.</div>
     <button id="final" disabled>Finalize report</button>
+    <div class="tools"><button class="quiet" id="undo" disabled title="Ctrl+Z">Undo</button><button class="quiet" id="redo" disabled title="Ctrl+Shift+Z">Redo</button></div>
+    <details id="changes"><summary>Change history</summary><div id="change-list"></div></details>
     <h2>Issues</h2><div id="issues"></div>
     <div id="chat">
       <h2>Ask about this run</h2>
@@ -198,6 +201,16 @@ function draw(v) {
     + tile(r.issues.filter(i => i.level !== "blocker" && !i.needs_ack).length, "Warnings", "warning")
     + tile(r.issues.filter(i => i.ack).length, "Confirmed", "done");
   $("final").disabled = !r.can_finalize;
+  $("undo").disabled = !r.can_undo || r.status !== "draft"; $("redo").disabled = !r.can_redo || r.status !== "draft";
+  // Every review action, newest first. An undone change stays listed, struck through; clicking an entry shows what it touched.
+  const did = h => ({ack: "Confirmed an item", edit: "Edited a paragraph", reject: "Removed a paragraph", undo: "Undid a change", redo: "Redid a change",
+    finalize: "Finalized the report", correct_chart: `Corrected a chart value: ${h.before?.display} → ${h.after?.display}`})[h.action] || h.action;
+  $("changes").querySelector("summary").textContent = `Change history · ${r.history.length}`;
+  $("change-list").innerHTML = r.history.slice().reverse().map(h => {
+    const show = h.block ? "block:" + h.block : h.issue ? "issue:" + h.issue : h.claim ? "claim:" + h.claim : "";
+    return `<div class="iss ${h.undone ? "undone" : ""}" ${show ? `data-show="${attr(show)}"` : ""}><b>${text(did(h))}</b>${h.result.startsWith("refused") ? " · " + text(h.result) : ""}
+      <small>${text(h.by || "")} · ${text(new Date(h.at).toLocaleString())}</small></div>`;
+  }).join("") || '<span class="muted">No changes yet.</span>';
   const rank = i => i.level === "blocker" ? 0 : i.needs_ack && !i.ack ? 1 : 2;
   $("issues").innerHTML = r.issues.slice().sort((a, b) => rank(a) - rank(b)).map(i => {
     const kind = i.level === "blocker" ? "blocker" : i.needs_ack ? (i.ack ? "done" : "confirm") : "";
@@ -377,6 +390,13 @@ $("setup").onsubmit = async e => {
   $("go").disabled = false;
 };
 $("final").onclick = () => act({action: "finalize"});
+$("undo").onclick = () => act({action: "undo"}); $("redo").onclick = () => act({action: "redo"});
+$("change-list").onclick = e => { const t = e.target.closest("[data-show]"); if (t) reveal(...t.dataset.show.split(":")); };
+document.addEventListener("keydown", e => {  // Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z, except while typing
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.target.matches("input,textarea,select")) {
+    e.preventDefault(); const b = $(e.shiftKey ? "redo" : "undo"); if (!b.disabled) b.click();
+  }
+});
 $("ask").onclick = async () => {
   const q = $("q").value.trim(); if (!q || !run) return;
   const log = $("log"); if (!history.length) { log.innerHTML = ""; log.className = ""; }

@@ -58,6 +58,8 @@ class State(TypedDict, total=False):
     status: str  # draft | final | failed
     pdf: str
     pending_approval: dict
+    step: int  # how many review changes are in effect; undo lowers it, redo raises it
+    steps: int  # how many can be in effect: the redo limit
     chart_replay: str
 
 
@@ -249,6 +251,7 @@ def _name(draft: Draft, final: bool) -> str:
 def review_state(state: State) -> dict:
     """What a reviewer needs: every issue, whether it is acknowledged, and whether the report can be finalized."""
     acks, seen, issues = state.get("acks", {}), set(), []
+    step, live = state.get("step", 0), _live(state)
     for i in state.get("issues", []) + state.get("verify_issues", []):
         iid = issue_id(i)
         if iid not in seen:
@@ -259,7 +262,8 @@ def review_state(state: State) -> dict:
     return {"status": state.get("status", "draft"), "client": state["client"], "quarter": state["quarter"],
             "pdf": state.get("pdf"), "can_finalize": not blockers and not waiting and state.get("status") == "draft",
             "blockers": len(blockers), "warnings": len(issues) - len(blockers), "awaiting_confirmation": len(waiting),
-            "issues": issues, "history": state.get("history", [])}
+            "issues": issues, "can_undo": step > 0, "can_redo": step < state.get("steps", 0),
+            "history": [{**h, "undone": True} if "step" in h and h not in live else h for h in state.get("history", [])]}
 
 
 def _write(state: State, draft: Draft, final: bool) -> State:
@@ -296,8 +300,17 @@ def _event(action: dict, result: str) -> dict:
     return {"at": _now(), **action, "result": result}
 
 
+def _live(state: State) -> list[dict]:
+    """The review changes still in effect. One that was undone, or replaced by a new change after an undo, drops out;
+    the history itself is never shortened."""
+    latest = {h["step"]: h for h in state.get("history", []) if "step" in h}
+    return [h for n, h in latest.items() if n <= state.get("step", 0)]
+
+
 def _chart_corrections(state: State) -> list[dict]:
-    return [h for h in state.get("history", []) if h["action"] == "correct_chart" and h["result"] == "applied"]
+    live = _live(state)
+    return [h for h in state.get("history", []) if h["action"] == "correct_chart" and h["result"] == "applied"
+            and ("step" not in h or h in live)]
 
 
 def chart_image(state: State, claim: Claim) -> tuple[bytes, str]:
@@ -388,19 +401,40 @@ def _review(state: State) -> Command:
     def refuse(why: str) -> Command:
         return Command(goto="review", update={"history": history + [_event(action, f"refused: {why}")]})
 
+    # Undo and redo: the state before each change is kept as a file in the run folder, one per step, so the
+    # checkpoint does not carry every past draft. Step n's file is the state with n changes in effect.
+    at, steps = state.get("step", 0), Path(state["out"]) / "undo"
+
+    def keep() -> None:
+        steps.mkdir(exist_ok=True)
+        _dump(steps / f"{at}.json", {"draft": state["draft"], "acks": state.get("acks", {}), "issues": state.get("issues", [])})
+
+    def change(update: dict) -> Command:
+        keep()
+        update["history"][-1]["step"] = at + 1
+        return Command(goto="render", update={**update, "step": at + 1, "steps": at + 1})
+
     if not by:
         return refuse("the reviewer's name is required")
+    if kind in ("undo", "redo"):
+        to = at - 1 if kind == "undo" else at + 1
+        if not 0 <= to <= state.get("steps", 0):
+            return refuse(f"there is nothing to {kind}")
+        if kind == "undo" and at == state.get("steps", 0):
+            keep()  # the newest state, so that redo can return to it
+        return Command(goto="render", update={**json.loads((steps / f"{to}.json").read_text(encoding="utf-8")), "step": to,
+                                              "history": history + [_event(action, "applied")]})
     if kind == "ack":
         if action.get("issue") not in {i["id"] for i in now["issues"]}:
             return refuse("no such issue")
         acks = state.get("acks", {}) | {action["issue"]: {"by": by, "at": _now()}}
-        return Command(goto="render", update={"acks": acks, "history": history + [_event(action, "acknowledged")]})
+        return change({"acks": acks, "history": history + [_event(action, "acknowledged")]})
     if kind == "correct_chart":
         try:
             result = _correct_chart(state, Draft.from_json(state["draft"]), action, by)
         except (OSError, ValueError) as exc:
             return refuse(str(exc))
-        return Command(goto="render", update=result)
+        return change(result)
     if kind in ("edit", "reject"):
         draft = Draft.from_json(state["draft"])
         block = next((b for b in draft.blocks() if b.id == action.get("block")), None)
@@ -424,7 +458,7 @@ def _review(state: State) -> Command:
             draft.claims.append(Claim(cid, next(s.title for s in draft.sections if block in s.blocks), "reviewer",
                                       f"written by reviewer {by}", None, sources, display=text))
             block.text, block.status, block.origin = report.mark(cid, text), "ok", "reviewer"
-        return Command(goto="render", update={"draft": draft.to_json(), "history": history + [_event(action, "applied")]})
+        return change({"draft": draft.to_json(), "history": history + [_event(action, "applied")]})
     if kind == "finalize":
         if not now["can_finalize"]:
             return refuse(f"{now['blockers']} blocker(s), {now['awaiting_confirmation']} item(s) awaiting confirmation")

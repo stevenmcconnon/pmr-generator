@@ -75,6 +75,9 @@ for each decision. Select a section to jump to it and its related issues.
 - **Editing.** Select any text to ask the assistant about it, have it propose new wording, or edit the
   paragraph in place. An edit that adds a figure or name the paragraph's sources do not state is refused.
   A paragraph can also be removed.
+- **Undo, redo and change history.** Any review change (an edit, a removal, a confirmation, a chart correction)
+  can be undone and redone until the report is finalized. Change history lists every action with the reviewer's
+  name and time; an undone change stays in the list, struck through. Nothing is erased from the record.
 - **Charts.** The report's charts are drawn from the same data as the PDF: hover a mark for its exact
   value, click a legend entry to hide a series, or open the chart as drawn in the PDF.
 - **Finalizing.** The tiles count blockers, items to confirm, warnings and confirmations. The Finalize
