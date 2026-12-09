@@ -323,7 +323,9 @@ def compute(flash: Flash, prior: Prior | None, activity: Activity | None, alloca
         "ltv_total": of(total_c, "LTV"),
         "us": of(flash.funding.other(c.US_ROW), "Market Value (%)"),
     }
-    nums["n_positions"] = calc("funded investments + open approvals", lambda a, b: a + b, nums["n_funded"], nums["n_open"])
+    # With no open approval the count cites the fund rows alone, so its sources are exactly the positions counted.
+    nums["n_positions"] = calc("funded investments + open approvals", lambda a, b: a + b, nums["n_funded"],
+                               nums["n_open"] if open_items else Num(0.0))
 
     compliance, sector, ex_us = _compliance(flash, prior, sleeves, nums["bench_yr"], nums["yr_net"], issues)
     nums["top_sector"], nums["ex_us_fund_level"] = sector, ex_us

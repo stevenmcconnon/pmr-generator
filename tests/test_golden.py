@@ -5,7 +5,7 @@ import json
 
 import pymupdf
 
-from pmr import pipeline
+from pmr import pipeline, verify
 from pmr.report import Draft, plain_text
 
 
@@ -89,3 +89,15 @@ def test_review_gate_and_final_pdf(inputs, tmp_path):
     assert pipeline.act(out, {"action": "edit", "block": slot.id, "text": "Commentary will follow.", "by": "R"})["can_finalize"]
     final = pipeline.act(out, {"action": "finalize", "by": "R"})
     assert final["status"] == "final" and "DRAFT" not in _text(out, final)
+
+
+def test_computed_and_committee_log_figures_are_recomputed_from_their_cells(inputs, tmp_path):
+    pipeline.start("CPERS", "4Q25", inputs, tmp_path)
+    draft = Draft.from_json(pipeline.state_of(pipeline.run_dir(tmp_path, "CPERS", "4Q25"))["draft"])
+    derived = [c for c in draft.claims if c.kind in ("computed", "ic_log") and isinstance(c.value, float)]
+    assert len(derived) > 40 and all(c.verified for c in derived)
+    for text in ("committed or approved", "Redwood Logistics Trust contribution", "Northgate Logistics Partners commitment"):
+        claim = next(c for c in derived if c.text == text)
+        claim.value += 1  # a figure that no longer follows from its source cells
+        assert any(i.code == "source_mismatch" and text in i.message for i in verify.check(draft, None, inputs))
+        claim.value -= 1

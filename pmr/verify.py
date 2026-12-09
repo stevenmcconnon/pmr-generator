@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import openpyxl
@@ -15,7 +16,29 @@ import pymupdf
 
 from . import fmt
 from .contracts import Issue
+from .ic_log import parse_amount
 from .report import MARKER, Draft, plain_text
+
+
+_count = lambda *cells: float(len(cells))  # noqa: E731
+_sum = lambda *v: sum(v)  # noqa: E731
+_ratio = lambda a, b: a / b * 100  # noqa: E731
+# How each derived figure is recomputed from its source cells, in the order the claim lists them. The key is the
+# formula text the claim carries; None is a figure read straight from one cell.
+RECHECK = {
+    None: lambda v: v,
+    "Gross Income − Manager Fees + Appreciation": lambda income, fees, appreciation: income - fees + appreciation,
+    "flash committed total + open approvals": _sum,
+    "sum of open approvals in the IC log": _sum,
+    "NAV ÷ total plan assets × 100": _ratio,
+    "NAV ÷ target allocation × 100": _ratio,
+    "allocation share × 100": lambda share: share * 100,
+    "cell value × 1,000,000 (the column header states $MM)": lambda millions: millions * 1e6,
+    "count of funds in the flash": _count,
+    "count of open approvals in the IC log": _count,
+    "count of approvals this Quarter": _count,
+    "funded investments + open approvals": _count,
+}
 
 
 def _squash(text: str) -> str:
@@ -41,14 +64,30 @@ def check(draft: Draft, pdf: Path | None, root: Path, started: dict[str, int] | 
     for c in draft.claims:
         if not c.sources or not all(s.file for s in c.sources):
             bad("no_source", f"Figure {c.id} ({c.text}) has no source locator.", c.section)
-        src = c.sources[0] if len(c.sources) == 1 else None
-        if c.kind == "flash" and src and src.sheet and src.cell and isinstance(c.value, float):
-            if src.file not in books:
-                books[src.file] = openpyxl.load_workbook(root / src.file, data_only=True)
-            cell = books[src.file][src.sheet][src.cell].value
-            c.verified = isinstance(cell, (int, float)) and float(cell) == c.value
-            if not c.verified:
-                bad("source_mismatch", f"{c.text}: the report holds {c.value} but {src.locator()} holds {cell!r}.", c.section)
+        # Second pass, independent of the loaders: read each source cell again and recompute the figure from them.
+        cells = [s for s in c.sources if s.sheet and s.cell]
+        if c.kind not in ("flash", "computed", "ic_log") or not isinstance(c.value, float) or len(cells) != len(c.sources) \
+                or (c.formula is None and len(cells) != 1) or c.formula not in RECHECK:
+            continue
+        for s in cells:
+            if s.file not in books:
+                books[s.file] = openpyxl.load_workbook(root / s.file, data_only=True)
+        raw = [books[s.file][s.sheet][s.cell].value for s in cells]
+        if RECHECK[c.formula] is _count:
+            if not c.value:  # a count of zero cites the cells that were examined, not counted
+                continue
+            got = float(sum(x not in (None, "") for x in raw))
+        else:
+            operands = [float(x) if isinstance(x, (int, float)) else parse_amount(x) if isinstance(x, str) else None for x in raw]
+            try:
+                got = None if None in operands else RECHECK[c.formula](*operands)
+            except TypeError:  # a blank operand was treated as zero and has no cell; the footing check covers that row
+                continue
+        c.verified = got is not None and math.isclose(got, c.value, rel_tol=1e-12, abs_tol=1e-9)
+        if not c.verified:
+            where = ", ".join(s.locator() for s in cells[:3])
+            bad("source_mismatch", f"{c.text}: the report holds {c.value} but {where} give{'s' if len(cells) == 1 else ''} "
+                f"{got if len(cells) > 1 or got is not None else raw[0]!r}.", c.section)
 
     pages, characters = [], []
     if pdf and pdf.exists():
