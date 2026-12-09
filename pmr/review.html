@@ -22,7 +22,10 @@
   .tile.blocker { background:var(--red); } .tile.confirm { background:var(--amber); } .tile.warning { background:var(--gold); color:#1c2330; } .tile.done { background:var(--green); }
   .tile.zero { background:var(--stripe); color:#58657a; }
   .gate.locked { background:#fdecea; border-left:4px solid var(--red); } .gate.ready { background:#e6f4ea; border-left:4px solid var(--green); }
-  .blk.chart img { display:block; max-width:100%; margin:6px auto; }
+  .plot svg { display:block; width:100%; height:auto; } .plot text { font:11px system-ui,sans-serif; fill:#39445a; }
+  .plot [data-tip] { cursor:pointer; transition:opacity .12s; } .plot svg:hover [data-tip]:not(:hover) { opacity:.45; }
+  .plot .key { cursor:pointer; } .plot .key.off { opacity:.35; text-decoration:line-through; }
+  #tip { position:fixed; z-index:50; pointer-events:none; background:var(--navy); color:#fff; padding:5px 9px; border-radius:4px; font-size:12px; display:none; }
   .setup #busy { grid-column:1/-1; } #busy:empty { display:none; }
   main { display:grid; grid-template-columns:220px minmax(0,1fr) minmax(270px,25%);
          gap:14px; padding:14px; flex:1; min-height:0; }
@@ -128,6 +131,7 @@
     </div>
   </aside>
 </main>
+<div id="tip" role="status"></div>
 <dialog id="evidence" aria-labelledby="evidence-title">
   <div class="drawer-top"><h2 id="evidence-title">Source evidence</h2><form method="dialog"><button class="quiet">Close</button></form></div>
   <div id="claim-detail"></div>
@@ -172,10 +176,12 @@ function draw(v) {
   $("doc").innerHTML = v.sections.map((s, i) => `<h3 id="s${i}" class="l${s.level}" data-title="${attr(s.title)}">${text(s.title)}</h3>` + s.blocks.map(b => {
     const cls = b.origin.startsWith("AI") ? "ai" : b.origin === "Reviewer" ? "rev" : b.origin === "Fixed wording" ? "std" : "";
     const body = b.kind === "table" ? "<table>" + b.rows.map((row, n) => "<tr>" + row.map(c => n ? `<td>${c}</td>` : `<th>${c}</th>`).join("") + "</tr>").join("") + "</table>"
-      : b.kind === "chart" ? `<img alt="${attr(b.chart || "chart")}" src="/block-chart?run=${encodeURIComponent(run)}&block=${b.id}">` : b.html;
+      : b.kind === "chart" ? `<div class="plot" data-plot="${b.id}"></div><a class="muted" target="_blank" rel="noopener" href="/block-chart?run=${encodeURIComponent(run)}&block=${b.id}">As drawn in the PDF</a>` : b.html;
     const tools = b.editable && r.status === "draft" ? `<div class="tools"><button class="quiet" data-suggest="${b.id}">Suggest wording</button><button class="quiet" data-edit="${b.id}">Edit</button><button class="quiet" data-reject="${b.id}">Remove</button></div>` : "";
     return `<div class="blk ${b.kind} ${b.status !== "ok" ? "off" : ""}" id="blk-${b.id}">${body}<span class="badge ${cls}">${b.origin}</span>${tools}</div>`;
   }).join("")).join("") || `<p>The run could not produce a draft. The blockers on the right say what is missing.</p>`;
+  charts.colors = v.chart_colors;
+  v.sections.forEach(sec => sec.blocks.forEach(b => { if (b.chart) { charts[b.id] = b.chart; plot(b.id); } }));
   $("gate").textContent = r.status === "final" ? "Finalized." : r.status === "failed" ? "The run failed; fix the inputs and generate again."
     : r.can_finalize ? "No blockers and nothing awaiting confirmation. The report can be finalized."
     : `Finalize is locked: ${r.blockers} blocker(s) to fix at the source and ${r.awaiting_confirmation} item(s) to confirm under Issues, with your name entered.`;
@@ -360,6 +366,60 @@ $("input-folder").onchange = () => api("/api/settings?folder=" + encodeURICompon
   .then(s => offer(s.packages)).catch(() => offer([]));
 $("by").value = localStorage.getItem("pmr-reviewer") || "";  // the reviewer's name is typed once
 $("by").onchange = () => localStorage.setItem("pmr-reviewer", $("by").value.trim());
+// The report's charts, redrawn from the same data as the PDF so they can be explored: hover a mark for its exact
+// value, click a legend entry to hide or show that series.
+const charts = {}, hidden = {};
+function plot(id) {
+  const d = charts[id], off = hidden[id] ||= new Set(), W = 720, H = d.type === "hbars" ? 40 + 24 * d.categories.length : 260;
+  const colors = charts.colors, show = d.series.map((s, i) => ({...s, color: colors[i % colors.length]})).filter(s => !off.has(s.name));
+  const fmt = v => v.toLocaleString(undefined, {maximumFractionDigits: 1, minimumFractionDigits: 1});
+  const tip = (s, c, v) => `data-tip="${attr((d.series.length > 1 ? s + " · " : "") + c + ": " + fmt(v))}"`;
+  let marks = "", keys = d.series.map((s, i) => [s.name, colors[i % colors.length]]);
+  if (d.type === "pie") {
+    const vals = d.series[0].values, sum = vals.reduce((a, b) => a + b, 0), cx = 130, cy = 140, r = 105; let a = -Math.PI / 2;
+    keys = d.categories.map((c, i) => [c, colors[i % colors.length]]);
+    vals.forEach((v, i) => {
+      const b = a + 2 * Math.PI * v / sum, arc = (t, k) => `${cx + k * Math.cos(t)},${cy + k * Math.sin(t)}`;
+      if (!off.has(d.categories[i])) marks += `<path d="M${cx},${cy} L${arc(a, r)} A${r},${r} 0 ${b - a > Math.PI ? 1 : 0} 1 ${arc(b, r)} Z" fill="${colors[i % colors.length]}" stroke="#fff" ${tip("", d.categories[i].split(" — ")[0], v)}/>`;
+      a = b;
+    });
+  } else if (d.type === "hbars") {
+    const max = Math.max(...show.flatMap(s => s.values), 1), x0 = 150, w = W - x0 - 60;
+    d.categories.forEach((c, i) => {
+      marks += `<text x="${x0 - 8}" y="${34 + 24 * i}" text-anchor="end">${text(c)}</text>`;
+      show.forEach(s => marks += `<rect x="${x0}" y="${22 + 24 * i}" width="${w * s.values[i] / max}" height="16" fill="${s.color}" ${tip(s.name, c, s.values[i])}/><text x="${x0 + w * s.values[i] / max + 6}" y="${34 + 24 * i}">${fmt(s.values[i])}</text>`);
+    });
+    keys = [];
+  } else {
+    const all = show.flatMap(s => s.values), lo = Math.min(0, ...all), hi = Math.max(0, ...all), pad = (hi - lo) * .12 || 1;
+    const bottom = d.type === "lines" ? Math.min(...all, hi) - pad : lo - (lo < 0 ? pad : 0), top = hi + pad;
+    const x0 = 50, w = W - x0 - 20, y0 = 20, h = H - 70, y = v => y0 + h * (top - v) / (top - bottom), n = d.categories.length, step = w / n;
+    for (let k = 0; k <= 4; k++) { const v = bottom + (top - bottom) * k / 4; marks += `<line x1="${x0}" x2="${x0 + w}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7ee"/><text x="${x0 - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; }
+    d.categories.forEach((c, i) => marks += `<text x="${x0 + step * (i + .5)}" y="${y0 + h + 16}" text-anchor="middle">${text(c)}</text>`);
+    if (d.type === "bars") {
+      const bw = step * .7 / Math.max(show.length, 1);
+      show.forEach((s, j) => s.values.forEach((v, i) => marks += `<rect x="${x0 + step * (i + .15) + bw * j}" y="${Math.min(y(v), y(0))}" width="${bw - 2}" height="${Math.abs(y(v) - y(0))}" fill="${s.color}" ${tip(s.name, d.categories[i], v)}/>`));
+      marks += `<line x1="${x0}" x2="${x0 + w}" y1="${y(0)}" y2="${y(0)}" stroke="#58657a"/>`;
+    } else show.forEach(s => {
+      marks += `<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${s.values.map((v, i) => `${x0 + step * (i + .5)},${y(v)}`).join(" ")}"/>`;
+      s.values.forEach((v, i) => marks += `<circle cx="${x0 + step * (i + .5)}" cy="${y(v)}" r="5" fill="${s.color}" stroke="#fff" ${tip(s.name, d.categories[i], v)}/>`);
+    });
+  }
+  const legend = keys.map(([name, color], i) => d.type === "pie"
+    ? `<g class="key ${off.has(name) ? "off" : ""}" data-key="${attr(name)}"><rect x="290" y="${40 + 22 * i}" width="12" height="12" fill="${color}"/><text x="308" y="${51 + 22 * i}">${text(name)}</text></g>`
+    : `<g class="key ${off.has(name) ? "off" : ""}" data-key="${attr(name)}"><rect x="${50 + 190 * i}" y="${H - 22}" width="12" height="12" fill="${color}"/><text x="${68 + 190 * i}" y="${H - 11}">${text(name)}</text></g>`).join("");
+  document.querySelector(`[data-plot="${id}"]`).innerHTML = `<b>${text(d.title)}</b><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${attr(d.title)}">${marks}${legend}</svg>`;
+}
+document.addEventListener("mousemove", e => {
+  const m = e.target.closest && e.target.closest("[data-tip]"), t = $("tip");
+  t.style.display = m ? "block" : "none";
+  if (m) { t.textContent = m.dataset.tip; t.style.left = e.clientX + 14 + "px"; t.style.top = e.clientY + 14 + "px"; }
+});
+document.addEventListener("click", e => {
+  const k = e.target.closest && e.target.closest(".plot .key"); if (!k) return;
+  const id = k.closest("[data-plot]").dataset.plot, off = hidden[id];
+  off.has(k.dataset.key) ? off.delete(k.dataset.key) : off.add(k.dataset.key); plot(id);
+});
 const linked = new URLSearchParams(location.search).get("run");  // a link can open a run directly
 Promise.all([listRuns(), linked ? openRun(linked) : api("/api/settings").then(settings => {
   if (!$("input-folder").value) $("input-folder").value = settings.input_folder;

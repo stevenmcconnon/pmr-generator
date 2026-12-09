@@ -39,7 +39,7 @@ def view(out: Path) -> dict:
     review = pipeline.review_state(state)
     inventory = out / "inventory.json"
     context = {"run": out.name, "review": review, "input_folder": state["inputs"],
-               "has_chart_evidence": (out / "chart-evidence.json").is_file(),
+               "has_chart_evidence": (out / "chart-evidence.json").is_file(), "chart_colors": report.load_template()["style"]["chart"],
                "files": json.loads(inventory.read_text(encoding="utf-8"))["files"] if inventory.exists() else []}
     if "draft" not in state:
         return {**context, "sections": [], "claims": {}}
@@ -58,7 +58,9 @@ def view(out: Path) -> dict:
                          "issues": [i["id"] for i in mine], "blocks": [
             {"id": b.id, "kind": b.kind, "html": _html(b.text), "origin": ORIGIN.get(b.origin, b.origin), "status": b.status,
              "editable": bool(b.slot), "rows": [[_html(c) for c in r] for r in (b.rows or [])],
-             "chart": b.data.get("title") if b.kind == "chart" else None} for b in s.blocks]})
+             "chart": {"type": b.data["type"], "title": b.data["title"], "categories": [MARKER.sub(r"\2", c) for c in b.data["categories"]],
+                       "series": [{"name": x["name"], "values": x["values"]} for x in b.data["series"]]} if b.kind == "chart" else None}
+            for b in s.blocks]})
     corrections = pipeline._chart_corrections(state)
     claims = {c.id: {"what": c.text, "display": c.display, "value": c.value, "kind": c.kind,
                      "formula": c.formula, "verified": c.verified, "page": c.page,
