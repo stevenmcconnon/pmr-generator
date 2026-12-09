@@ -399,14 +399,22 @@ def _review(state: State) -> Command:
         if block is None or not block.slot:
             # Paragraphs built from the flash are not editable here: correct the source file and run again.
             return refuse("only narrative paragraphs can be changed")
+        was = [c for c in draft.claims if report.mark(c.id, c.display) in block.text]
+        text = " ".join(str(action.get("text", "")).split())
+        if kind == "edit":
+            # A reviewer may reword a paragraph, not add to it: the edit passes the same gate as model-written prose,
+            # against the passages and figures the paragraph already stood on.
+            support = narrative.Evidence("e1", " ".join(f"{c.text} {c.display}" for c in was), Source("review.json"), "reviewer")
+            if why := narrative.code_problem({"text": text, "evidence": ["e1"]}, {"e1": support}, block.slot.get("subject") or ""):
+                return refuse(f"an edit may not add what the paragraph's sources do not state: {why}")
         _drop_claims(draft, block)
         if kind == "reject":
             block.text, block.status, block.origin = report.load_template()["text"]["narrative_rejected"], "rejected", "template"
         else:
             cid = f"c{max(int(c.id[1:]) for c in draft.claims) + 1}"
-            text = " ".join(str(action.get("text", "")).split())
+            sources = list(dict.fromkeys(s for c in was for s in c.sources)) + [Source("review.json", note=f"entered by {by}")]
             draft.claims.append(Claim(cid, next(s.title for s in draft.sections if block in s.blocks), "reviewer",
-                                      f"written by reviewer {by}", None, [Source("review.json", note=f"entered by {by}")], display=text))
+                                      f"written by reviewer {by}", None, sources, display=text))
             block.text, block.status, block.origin = report.mark(cid, text), "ok", "reviewer"
         return Command(goto="render", update={"draft": draft.to_json(), "history": history + [_event(action, "applied")]})
     if kind == "finalize":

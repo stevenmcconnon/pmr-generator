@@ -44,7 +44,8 @@ including the 19 in the market prose. Such a run takes one to two minutes and co
 
 The run stops at a LangGraph checkpoint in SQLite, so review can resume later or from another
 process. A reviewer opens any figure to see its source, views a chart beside its reading, corrects a
-reading with a reason, and edits or removes narrative, each under a name. Portfolio figures cannot be
+reading with a reason, and edits or removes narrative, each under a name. An edit that adds a figure
+or name its sources do not state is refused. Portfolio figures cannot be
 edited; the source is corrected and the report regenerated.
 
 A blocker means a required figure cannot be trusted: a failed reconciliation, missing required data,

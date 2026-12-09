@@ -83,9 +83,9 @@ def test_review_gate_and_final_pdf(inputs, tmp_path):
     refused = pipeline.act(out, {"action": "edit", "block": block.id, "text": "NAV was $1", "by": "R"})
     assert "refused" in refused["history"][-1]["result"]  # flash-derived text cannot be overwritten
     slot = next(b for b in Draft.from_json(pipeline.state_of(out)["draft"]).blocks() if b.slot)
-    edited = pipeline.act(out, {"action": "edit", "block": slot.id, "text": "Occupancy reached 97%.", "by": "R"})
-    assert edited["awaiting_confirmation"] == 1 and not edited["can_finalize"]  # a typed figure must be confirmed
-    waiting = next(i for i in edited["issues"] if i["needs_ack"])
-    assert pipeline.act(out, {"action": "ack", "issue": waiting["id"], "by": "R"})["can_finalize"]
+    for unsupported in ("Occupancy reached 97%.", "The asset in Tulsa was sold."):  # a figure or a name with no source
+        refused = pipeline.act(out, {"action": "edit", "block": slot.id, "text": unsupported, "by": "R"})
+        assert "sources do not state" in refused["history"][-1]["result"]
+    assert pipeline.act(out, {"action": "edit", "block": slot.id, "text": "Commentary will follow.", "by": "R"})["can_finalize"]
     final = pipeline.act(out, {"action": "finalize", "by": "R"})
     assert final["status"] == "final" and "DRAFT" not in _text(out, final)

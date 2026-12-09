@@ -3,8 +3,7 @@
 1. Source re-read   every figure that came straight from a workbook cell is read again from that cell.
 2. Display fidelity the printed form of every figure, parsed back, still equals the value it was made from.
 3. Output presence  every claimed figure is found in the rendered PDF, and its page is recorded.
-4. Traceability     every marker has a claim and every claim has a source file; a figure a reviewer typed
-                    has no source in the inputs, so it must be confirmed before finalization.
+4. Traceability     every marker has a claim and every claim has a source file.
 """
 
 from __future__ import annotations
@@ -77,9 +76,6 @@ def check(draft: Draft, pdf: Path | None, root: Path, started: dict[str, int] | 
                 parsed = fmt.parse(display) if isinstance(c.value, float) and c.kind in ("flash", "computed", "ic_log") else None
                 if parsed and abs(parsed[0] - c.value) > parsed[1] * (1 + 1e-9) + 1e-9:
                     bad("display_mismatch", f"{c.text} is printed as {display} but the value is {c.value}.", s.title)
-                if c.kind == "reviewer" and any(ch.isdigit() for ch in display):
-                    issues.append(Issue("warning", "untraced_figure", f"A reviewer typed a figure into {s.title} that has no "
-                                        f"source in the inputs: “{display[:120]}”. Confirm it or remove it.", s.title, needs_ack=True))
                 if pages:
                     needle = _squash(plain_text(display))
                     if regions is not None and b.kind == "table":
