@@ -82,17 +82,17 @@ class Evidence:
     headline: bool = False  # code chose this reading for the market prose
 
 
-def _obj(**props) -> dict:
+def _schema(**props) -> dict:
     return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
 
 
 _STR, _BOOL = {"type": "string"}, {"type": "boolean"}
 _NULLABLE_NUMBER = {"anyOf": [{"type": "number"}, {"type": "null"}]}
-SENTENCES = _obj(sentences={"type": "array", "items": _obj(
+SENTENCES = _schema(sentences={"type": "array", "items": _schema(
     text=_STR, evidence={"type": "array", "items": _STR}, starts_paragraph=_BOOL)})
-VERDICTS = _obj(verdicts={"type": "array", "items": _obj(index={"type": "integer"}, supported=_BOOL, reason=_STR)})
-CHART = _obj(is_chart=_BOOL, title=_STR, unit=_STR, axis_min=_NULLABLE_NUMBER, axis_max=_NULLABLE_NUMBER,
-             series={"type": "array", "items": _obj(name=_STR, points={"type": "array", "items": _obj(
+VERDICTS = _schema(verdicts={"type": "array", "items": _schema(index={"type": "integer"}, supported=_BOOL, reason=_STR)})
+CHART = _schema(is_chart=_BOOL, title=_STR, unit=_STR, axis_min=_NULLABLE_NUMBER, axis_max=_NULLABLE_NUMBER,
+             series={"type": "array", "items": _schema(name=_STR, points={"type": "array", "items": _schema(
                  label=_STR, value={"type": "number"}, printed=_BOOL)})})
 
 WRITER = """You write short passages for a quarterly Performance Measurement Report that an investment adviser sends to a \
@@ -268,7 +268,7 @@ def readings_sentence(readings: list[tuple[str, bool, str]], also: bool = False)
         f"{what}, at {'~' * estimated}{marker}" for what, estimated, marker in readings) + "."
 
 
-def _plain(readings: list[Evidence], also: bool = False) -> str:
+def _state_readings(readings: list[Evidence], also: bool = False) -> str:
     return readings_sentence([(f"{e.point.series}, {e.point.label}", e.point.estimated, mark(e.cid, e.shown.lstrip("~")))
                    for e in readings], also)
 
@@ -319,7 +319,7 @@ def _numbers(text: str) -> set[str]:
     return {m.replace(",", "").rstrip("0").rstrip(".") if "." in m else m.replace(",", "") for m in NUMBER.findall(text)}
 
 
-def code_problem(sentence: dict, evidence: dict[str, Evidence], names: str, qualitative: bool = False) -> str | None:
+def gate_problem(sentence: dict, evidence: dict[str, Evidence], names: str, qualitative: bool = False) -> str | None:
     """Deterministic gate: the cited passages must contain every number and proper name in the sentence."""
     cited = [evidence[i] for i in sentence["evidence"] if i in evidence]
     if not cited or len(cited) != len(sentence["evidence"]):
@@ -350,7 +350,7 @@ def code_problem(sentence: dict, evidence: dict[str, Evidence], names: str, qual
     return None
 
 
-def _loop(llm: LLM, purpose: str, qualitative: bool):
+def _write_check_judge(llm: LLM, purpose: str, qualitative: bool):
     judge_with = llm.other()
 
     def listing(state: Loop) -> str:
@@ -371,7 +371,7 @@ def _loop(llm: LLM, purpose: str, qualitative: bool):
             s["evidence"] = list(dict.fromkeys(s["evidence"] + FIGURE_REF.findall(s["text"])))
         printed = lambda text: FIGURE_REF.sub(lambda m: by_id[m[1]].shown, text)  # noqa: E731
         problems = {i: why for i, s in enumerate(state["sentences"])
-                    if (why := code_problem(s, by_id, state["names"], qualitative))}
+                    if (why := gate_problem(s, by_id, state["names"], qualitative))}
         passing = [i for i in range(len(state["sentences"])) if i not in problems]
         if passing:
             body = "\n\n".join(f"Sentence {i}: {printed(state['sentences'][i]['text'])}\nCited passages:\n" + "\n".join(
@@ -409,7 +409,7 @@ def _compose(llm: LLM, purpose: str, task: str, names: str, evidence: list[Evide
     """Run the loop; return the sentences that passed both gates, and the trail of what happened."""
     for i, e in enumerate(evidence, start=1):
         e.id = f"e{i}"
-    final = _loop(llm, purpose, qualitative).invoke({"task": task, "names": names, "evidence": evidence})
+    final = _write_check_judge(llm, purpose, qualitative).invoke({"task": task, "names": names, "evidence": evidence})
     return [s for i, s in enumerate(final["sentences"]) if i not in final["problems"]], final.get("trail", [])
 
 
@@ -507,7 +507,7 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
         elif not llm.primary():
             standing(block, no_model, "unavailable", source=source)
             if kind == "market" and headline:  # readings that need no model (stored chart data, a replay) are still stated
-                block.text += " " + _plain(headline)
+                block.text += " " + _state_readings(headline)
         elif kind == "fund_commentary":
             evidence, method = _passages(doc, f"{subject} {FUND_QUERY}", llm)
             roles = next(f.roles for f in facts.funds if f.name == subject)
@@ -542,7 +542,7 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
             issues.append(Issue("warning", "narrative_withheld", f"{job.purpose}: no drafted sentence passed verification, so "
                                 "the paragraph is withheld.", section))
             if job.qualitative and headline:  # the figures are stated whatever became of the prose
-                block.text += " " + _plain(headline)
+                block.text += " " + _state_readings(headline)
             continue
         by_id, parts = {e.id: e for e in job.evidence}, []
         for s in sentences:
@@ -560,6 +560,6 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
         # same figures whatever the model wrote.
         used = {i for s in sentences for i in FIGURE_REF.findall(s["text"])}
         if left := [e for e in job.evidence if e.headline and e.id not in used]:
-            parts.append(" " + _plain(left, also=True))
+            parts.append(" " + _state_readings(left, also=True))
         block.text, block.status = "".join(parts), "ok"
     return issues, record

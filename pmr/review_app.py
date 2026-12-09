@@ -20,13 +20,13 @@ from . import assistant, pipeline
 from .contracts import Quarter
 from .report import MARKER, Draft
 
-ORIGIN = {"data": "Data", "prior": "Prior report", "template": "Standing text", "ai": "AI, checked",
+ORIGIN = {"data": "Data", "prior": "Prior report", "template": "Fixed wording", "ai": "AI-written, checked",
           "chart": "Chart readings", "reviewer": "Reviewer"}
 
 
 def _html(text: str) -> str:
     safe = escape(text, quote=False).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>").replace("\n\n", "<br><br>")
-    return MARKER.sub(r'<span class="fig" role="button" tabindex="0" data-c="\1">\2</span>', safe)
+    return MARKER.sub(r'<span class="fig" role="button" tabindex="0" title="Show where this figure comes from" data-c="\1">\2</span>', safe)
 
 
 def view(out: Path) -> dict:
@@ -111,7 +111,7 @@ def create_app(inputs: Path, out_root: Path) -> Flask:
             except FileExistsError:
                 continue
             break
-        pipeline.start_in(client, quarter, folder, out)
+        pipeline.start_in_folder(client, quarter, folder, out)
         return jsonify(view(out))
 
     @app.get("/api/view")
@@ -121,7 +121,7 @@ def create_app(inputs: Path, out_root: Path) -> Flask:
     @app.post("/api/act")
     def act():
         out = run_folder()
-        pipeline.act(out, request.get_json())
+        pipeline.review_action(out, request.get_json())
         return jsonify(view(out))
 
     @app.post("/api/ask")

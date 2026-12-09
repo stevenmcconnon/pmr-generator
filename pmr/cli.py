@@ -116,9 +116,9 @@ def main(argv: list[str] | None = None) -> int:
         review = pipeline.status(out)
         ids = [i["id"] for i in review["issues"] if i["needs_ack"] and not i["ack"]] if a.ack == "all" else [a.ack] if a.ack else []
         for iid in ids:
-            review = pipeline.act(out, {"action": "ack", "issue": iid, "by": a.by})
+            review = pipeline.review_action(out, {"action": "ack", "issue": iid, "by": a.by})
         if a.finalize:
-            review = pipeline.act(out, {"action": "finalize", "by": a.by})
+            review = pipeline.review_action(out, {"action": "finalize", "by": a.by})
         show(review, out)
         if review["history"] and review["history"][-1]["result"].startswith("refused"):
             print("Last action " + review["history"][-1]["result"])

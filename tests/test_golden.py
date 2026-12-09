@@ -78,16 +78,16 @@ def test_two_clean_runs_agree(golden, inputs, tmp_path):
 def test_review_gate_and_final_pdf(inputs, tmp_path):
     pipeline.start("CPERS", "4Q25", inputs, tmp_path)
     out = pipeline.run_dir(tmp_path, "CPERS", "4Q25")
-    assert pipeline.act(out, {"action": "finalize", "by": ""})["status"] == "draft"  # nobody to hold accountable
+    assert pipeline.review_action(out, {"action": "finalize", "by": ""})["status"] == "draft"  # nobody to hold accountable
     block = next(b for b in Draft.from_json(pipeline.state_of(out)["draft"]).blocks() if not b.slot and b.kind == "p")
-    refused = pipeline.act(out, {"action": "edit", "block": block.id, "text": "NAV was $1", "by": "R"})
+    refused = pipeline.review_action(out, {"action": "edit", "block": block.id, "text": "NAV was $1", "by": "R"})
     assert "refused" in refused["history"][-1]["result"]  # flash-derived text cannot be overwritten
     slot = next(b for b in Draft.from_json(pipeline.state_of(out)["draft"]).blocks() if b.slot)
     for unsupported in ("Occupancy reached 97%.", "The asset in Tulsa was sold."):  # a figure or a name with no source
-        refused = pipeline.act(out, {"action": "edit", "block": slot.id, "text": unsupported, "by": "R"})
+        refused = pipeline.review_action(out, {"action": "edit", "block": slot.id, "text": unsupported, "by": "R"})
         assert "sources do not state" in refused["history"][-1]["result"]
-    assert pipeline.act(out, {"action": "edit", "block": slot.id, "text": "Commentary will follow.", "by": "R"})["can_finalize"]
-    final = pipeline.act(out, {"action": "finalize", "by": "R"})
+    assert pipeline.review_action(out, {"action": "edit", "block": slot.id, "text": "Commentary will follow.", "by": "R"})["can_finalize"]
+    final = pipeline.review_action(out, {"action": "finalize", "by": "R"})
     assert final["status"] == "final" and "DRAFT" not in _text(out, final)
 
 

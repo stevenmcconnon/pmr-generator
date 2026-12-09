@@ -29,13 +29,13 @@ class Num:
         return "computed" if self.formula else "flash"
 
 
-def of(row: Row | None, key: str) -> Num:
+def num_at(row: Row | None, key: str) -> Num:
     f = row.fig(key) if row else None
     ok = f is not None and isinstance(f.value, (int, float)) and not isinstance(f.value, bool)
     return Num(float(f.value), [f.source]) if ok else Num(None)
 
 
-def calc(formula: str, fn, *parts: Num) -> Num:
+def derive(formula: str, fn, *parts: Num) -> Num:
     """Derive a value from other values; None if any input is missing."""
     srcs = [s for p in parts for s in p.sources]
     if any(p.value is None for p in parts):
@@ -106,14 +106,14 @@ class Facts:
 
 
 def _fund_facts(f: Fund) -> FundFacts:
-    income, fees, app = (of(f.cash, k) for k in ("Gross Income", "Manager Fees", "Appreciation"))
+    income, fees, app = (num_at(f.cash, k) for k in ("Gross Income", "Manager Fees", "Appreciation"))
     # A blank cell among the three counts as zero; the roll-forward check proves the row still foots.
     # All three blank means the fund had no quarter to attribute.
     parts = [n if n.value is not None else Num(0.0) for n in (income, fees, app)]
-    contribution = Num(None) if all(n.value is None for n in (income, fees, app)) else calc(
+    contribution = Num(None) if all(n.value is None for n in (income, fees, app)) else derive(
         "Gross Income − Manager Fees + Appreciation", lambda i, m, a: i - m + a, *parts)
-    return FundFacts(f.name, f.sleeve, of(f.funding, "Market Value ($)"), of(f.funding, "Market Value (%)"),
-                     of(f.returns, "Quarter|NET"), income, fees, app, contribution, of(f.cash, "LTV"))
+    return FundFacts(f.name, f.sleeve, num_at(f.funding, "Market Value ($)"), num_at(f.funding, "Market Value (%)"),
+                     num_at(f.returns, "Quarter|NET"), income, fees, app, contribution, num_at(f.cash, "LTV"))
 
 
 def select(funds: list[FundFacts], n: int) -> tuple[list[FundFacts], list[FundFacts], list[FundFacts], list[Issue]]:
@@ -200,11 +200,11 @@ def _checks(flash: Flash) -> list[Check]:
 def _compliance(flash: Flash, prior: Prior | None, sleeves: list[SleeveFacts], bench_1y: Num, port_1y: Num,
                 issues: list[Issue]) -> tuple[list[ComplianceRow], Num, Num]:
     row = flash.portfolio_row(flash.by_property) if flash.by_property else None
-    sectors = [(k, of(row, k)) for k in (row.cells if row else {})]
+    sectors = [(k, num_at(row, k)) for k in (row.cells if row else {})]
     sectors = [(k, n) for k, n in sectors if n.value is not None]
     top = max(sectors, key=lambda kn: kn[1].value, default=(None, Num(None)))
     sector = Num(top[1].value, top[1].sources, None, top[0])
-    ex_us = of(flash.funding.other(c.EX_US_ROW), "Market Value (%)")
+    ex_us = num_at(flash.funding.other(c.EX_US_ROW), "Market Value (%)")
     rows: list[ComplianceRow] = []
     status = lambda ok: "In compliance" if ok else "Out of compliance"  # noqa: E731
     for g in (prior.guidelines if prior else []):
@@ -290,9 +290,9 @@ def compute(flash: Flash, prior: Prior | None, activity: Activity | None, alloca
     sleeves = []
     for s in flash.funding.sleeves:
         sub_r, sub_c = flash.sleeve(flash.returns, s.name), flash.sleeve(flash.cash, s.name)
-        sleeves.append(SleeveFacts(s.name, of(s.subtotal, "Market Value (%)"),
-                                   of(sub_r.subtotal if sub_r else None, "Quarter|NET"),
-                                   of(sub_c.subtotal if sub_c else None, "LTV"),
+        sleeves.append(SleeveFacts(s.name, num_at(s.subtotal, "Market Value (%)"),
+                                   num_at(sub_r.subtotal if sub_r else None, "Quarter|NET"),
+                                   num_at(sub_c.subtotal if sub_c else None, "LTV"),
                                    [f for f in funds if f.sleeve == s.name]))
 
     total_f, total_r, total_c = (t.other(c.TOTAL_ROW) for t in (flash.funding, flash.returns, flash.cash))
@@ -300,40 +300,40 @@ def compute(flash: Flash, prior: Prior | None, activity: Activity | None, alloca
         if key in flash.composition else Num(None)  # noqa: E731
     bench_r, bench_a = flash.benchmark_row(flash.returns), flash.benchmark_row(flash.ann) if flash.ann else None
     port_a = flash.portfolio_row(flash.ann) if flash.ann else None
-    nav, plan, target = of(total_f, "Market Value ($)"), comp("Total Plan Assets"), comp("Allocation")
+    nav, plan, target = num_at(total_f, "Market Value ($)"), comp("Total Plan Assets"), comp("Allocation")
     open_items = activity.open if activity else []
     open_amount = Num(sum(x.amount or 0 for x in open_items), [x.approved.sources["Recommendation"] for x in open_items],
                       "sum of open approvals in the IC log")
-    funded = of(total_f, "Commitment Amount")
+    funded = num_at(total_f, "Commitment Amount")
     nums = {
         "nav": nav, "plan_assets": plan, "target": target, "target_share": comp("Allocation share"),
         "funded_committed": funded, "open_amount": open_amount,
-        "committed_or_approved": calc("flash committed total + open approvals", lambda a, b: a + b, funded, open_amount),
+        "committed_or_approved": derive("flash committed total + open approvals", lambda a, b: a + b, funded, open_amount),
         "n_funded": Num(float(len(funds)), [f.mv.sources[0] for f in funds if f.mv.sources], "count of funds in the flash"),
         "n_open": Num(float(len(open_items)), open_amount.sources or (activity.examined if activity else []),
                       "count of open approvals in the IC log"),
-        "nav_pct_plan": calc("NAV ÷ total plan assets × 100", lambda a, b: a / b * 100, nav, plan),
-        "nav_pct_target": calc("NAV ÷ target allocation × 100", lambda a, b: a / b * 100, nav, target),
-        "irr": of(total_r, "NET IRR"), "multiple": of(total_r, "Net Multiple"),
-        "qtr_net": of(flash.summary, "Quarter (%)|TNET"), "qtr_gross": of(flash.summary, "Quarter (%)|TGRS"),
-        "yr_net": of(flash.summary, "1 Year (%)|TNET"),
-        "bench_qtr": of(bench_r, "Quarter|NET"), "bench_yr": of(bench_a, "1 Year|Net"),
-        "income": of(total_c, "Gross Income"), "appreciation": of(total_c, "Appreciation"),
-        "begin_nav": of(total_c, "Beginning Market Value ($)"),
-        "ltv_total": of(total_c, "LTV"),
-        "us": of(flash.funding.other(c.US_ROW), "Market Value (%)"),
+        "nav_pct_plan": derive("NAV ÷ total plan assets × 100", lambda a, b: a / b * 100, nav, plan),
+        "nav_pct_target": derive("NAV ÷ target allocation × 100", lambda a, b: a / b * 100, nav, target),
+        "irr": num_at(total_r, "NET IRR"), "multiple": num_at(total_r, "Net Multiple"),
+        "qtr_net": num_at(flash.summary, "Quarter (%)|TNET"), "qtr_gross": num_at(flash.summary, "Quarter (%)|TGRS"),
+        "yr_net": num_at(flash.summary, "1 Year (%)|TNET"),
+        "bench_qtr": num_at(bench_r, "Quarter|NET"), "bench_yr": num_at(bench_a, "1 Year|Net"),
+        "income": num_at(total_c, "Gross Income"), "appreciation": num_at(total_c, "Appreciation"),
+        "begin_nav": num_at(total_c, "Beginning Market Value ($)"),
+        "ltv_total": num_at(total_c, "LTV"),
+        "us": num_at(flash.funding.other(c.US_ROW), "Market Value (%)"),
     }
     # With no open approval the count cites the fund rows alone, so its sources are exactly the positions counted.
-    nums["n_positions"] = calc("funded investments + open approvals", lambda a, b: a + b, nums["n_funded"],
+    nums["n_positions"] = derive("funded investments + open approvals", lambda a, b: a + b, nums["n_funded"],
                                nums["n_open"] if open_items else Num(0.0))
 
     compliance, sector, ex_us = _compliance(flash, prior, sleeves, nums["bench_yr"], nums["yr_net"], issues)
     nums["top_sector"], nums["ex_us_fund_level"] = sector, ex_us
     prop_row = flash.portfolio_row(flash.by_property) if flash.by_property else None
     geo_row = flash.portfolio_row(flash.by_region) if flash.by_region else None
-    nums["ex_us_look_through"] = of(geo_row, "Ex-US")
+    nums["ex_us_look_through"] = num_at(geo_row, "Ex-US")
 
-    twr = [(n, of(port_a, f"{n} Year|Net"), of(bench_a, f"{n} Year|Net")) for n in horizons]
+    twr = [(n, num_at(port_a, f"{n} Year|Net"), num_at(bench_a, f"{n} Year|Net")) for n in horizons]
     twr = [t for t in twr if t[1].value is not None and t[2].value is not None]
 
     allocation: list[tuple[str, Num, Num]] = []
@@ -364,7 +364,7 @@ def compute(flash: Flash, prior: Prior | None, activity: Activity | None, alloca
             issues.append(Issue("blocker", "footing", f"Footing check failed — {chk.name}: {chk.detail}."))
     return Facts(quarter, funds, sleeves, pos, neg, held, len([f for f in funds if (f.contribution.value or 0) < 0]),
                  nums, twr,
-                 [(k, n) for k in (prop_row.cells if prop_row else {}) if (n := of(prop_row, k)).value is not None],
-                 [(k, n) for k in (geo_row.cells if geo_row else {}) if (n := of(geo_row, k)).value is not None],
+                 [(k, n) for k in (prop_row.cells if prop_row else {}) if (n := num_at(prop_row, k)).value is not None],
+                 [(k, n) for k in (geo_row.cells if geo_row else {}) if (n := num_at(geo_row, k)).value is not None],
                  allocation, compliance, bench_r.label if bench_r else (bench_a.label if bench_a else None),
                  activity, checks, issues)

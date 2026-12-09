@@ -77,6 +77,8 @@ class Run:
     facts: object = None
 
 
+# Keyed by run folder. Set when a run starts and removed when its first leg ends; stages fetch it by state["out"].
+# A run resumed for review has none: render, review and finalize work from the checkpointed state alone.
 _RUNS: dict[str, Run] = {}
 
 
@@ -104,6 +106,7 @@ def _write_inventory(out: Path, client: str, inp) -> None:
 
 
 def _discover(state: State) -> State:
+    """Stage 1: classify every file in the inputs folder and pick the ones for this client and quarter."""
     run = _RUNS[state["out"]]
     inp = run.inp = discover(Path(state["inputs"]), state["client"], Quarter.parse(state["quarter"]))
     _write_inventory(Path(state["out"]), state["client"], inp)
@@ -111,6 +114,7 @@ def _discover(state: State) -> State:
 
 
 def _load(state: State) -> State:
+    """Stage 2: read the flash, the prior report and the committee log, match manager reports to funds, read the deck."""
     run = _RUNS[state["out"]]
     inp, issues = run.inp, []
     run.flash = flash.load(inp.path(inp.flash), inp.flash)
@@ -162,6 +166,7 @@ def _load(state: State) -> State:
 
 
 def _compute(state: State) -> State:
+    """Stage 3: compute every figure, build the draft of sections and blocks, and run the cross-document checks."""
     run = _RUNS[state["out"]]
     inp, rules = run.inp, run.template["rules"]
     series = [compute.load_allocation(inp.path(r), r, inp.quarter) for r in inp.allocation]
@@ -190,6 +195,7 @@ def _compute(state: State) -> State:
 
 
 def _narrate(state: State) -> State:
+    """Stage 4: read the deck's charts, then fill the model-written paragraphs (or say why they are absent)."""
     run, draft = _RUNS[state["out"]], Draft.from_json(state["draft"])
     llm = LLM(Path(".pmr_cache"), run.template["models"])
     points, chart_issues, evidence_record = [], [], None
@@ -278,6 +284,7 @@ def _write(state: State, draft: Draft, final: bool) -> State:
 
 
 def _render(state: State) -> State:
+    """Stage 5: write the draft PDF, manifest and review files. Runs again after every review action."""
     return {**_write(state, Draft.from_json(state["draft"]), final=False), "status": "draft"}
 
 
@@ -373,6 +380,7 @@ def _correct_chart(state: State, draft: Draft, action: dict, by: str) -> dict:
 
 
 def _review(state: State) -> Command:
+    """Stage 6: pause for a reviewer's action. Each branch routes to render (redraw), review (refused) or finalize."""
     action = interrupt(review_state(state))  # the run stops here until a reviewer acts
     kind, by = action.get("action"), (action.get("by") or "").strip()
     history, now = state.get("history", []), review_state(state)
@@ -405,7 +413,7 @@ def _review(state: State) -> Command:
             # A reviewer may reword a paragraph, not add to it: the edit passes the same gate as model-written prose,
             # against the passages and figures the paragraph already stood on.
             support = narrative.Evidence("e1", " ".join(f"{c.text} {c.display}" for c in was), Source("review.json"), "reviewer")
-            if why := narrative.code_problem({"text": text, "evidence": ["e1"]}, {"e1": support}, block.slot.get("subject") or ""):
+            if why := narrative.gate_problem({"text": text, "evidence": ["e1"]}, {"e1": support}, block.slot.get("subject") or ""):
                 return refuse(f"an edit may not add what the paragraph's sources do not state: {why}")
         _drop_claims(draft, block)
         if kind == "reject":
@@ -425,6 +433,7 @@ def _review(state: State) -> Command:
 
 
 def _finalize(state: State) -> State:
+    """Stage 7: re-hash the inputs, verify the candidate PDF and publish it; any failure returns to review."""
     root = Path(state["inputs"])
     hashes = state["record"]["inputs_sha256"]
     changed = []
@@ -444,6 +453,7 @@ def _finalize(state: State) -> State:
 
 
 def _fail(state: State) -> State:
+    """A stage raised: record the failure so the run ends with a reason, not a traceback."""
     return {"status": "failed"}
 
 
@@ -468,6 +478,7 @@ def _graph(out: Path):
     g = StateGraph(State)
     first = [("discover", _discover, "finding the input files"), ("load", _load, "reading the input files"),
              ("compute", _compute, "computing the figures"), ("narrate", _narrate, "writing the narrative")]
+    # Each of the first four stages goes to the next one, or to "fail" if it raised; render follows narrate.
     for (name, fn, doing), nxt in zip(first, [f[0] for f in first[1:]] + ["render"]):
         g.add_node(name, _guard(fn, doing))
         g.add_conditional_edges(name, lambda s, nxt=nxt: "fail" if s.get("failed") else nxt, {"fail": "fail", nxt: nxt})
@@ -477,6 +488,7 @@ def _graph(out: Path):
     g.add_node("fail", _fail)
     g.add_edge(START, "discover")
     g.add_edge("render", "review")
+    # Finalize ends the run only when the final PDF was published; otherwise the reviewer gets the reason.
     g.add_conditional_edges("finalize", lambda s: END if s["status"] == "final" else "review", [END, "review"])
     g.add_edge("fail", END)
     conn = sqlite3.connect(out / "checkpoint.sqlite", check_same_thread=False)
@@ -502,10 +514,10 @@ def start(client: str, quarter: str, inputs: Path, out_root: Path, *, chart_repl
     for old in out.glob("*"):  # a new run replaces the previous one for the same client and quarter
         if old.is_file():
             old.unlink()
-    return start_in(client, quarter, inputs, out, chart_replay=chart_replay)
+    return start_in_folder(client, quarter, inputs, out, chart_replay=chart_replay)
 
 
-def start_in(client: str, quarter: str, inputs: Path, out: Path, *, chart_replay: Path | None = None) -> dict:
+def start_in_folder(client: str, quarter: str, inputs: Path, out: Path, *, chart_replay: Path | None = None) -> dict:
     """Generate a draft in an already reserved run folder."""
     _RUNS[str(out)] = Run()
     try:
@@ -519,7 +531,7 @@ def start_in(client: str, quarter: str, inputs: Path, out: Path, *, chart_replay
     return status(out)
 
 
-def act(out: Path, action: dict) -> dict:
+def review_action(out: Path, action: dict) -> dict:
     """Apply one reviewer action (ack | edit | reject | finalize) to a paused run."""
     if status(out)["status"] == "draft":
         with _graph(out) as graph:

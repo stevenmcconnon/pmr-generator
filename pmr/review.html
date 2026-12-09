@@ -101,7 +101,7 @@
   </aside>
   <section class="doc" id="reader">
     <details id="files" hidden><summary id="file-summary">Input files</summary><div id="file-list"></div></details>
-    <div id="doc"><p class="muted">Enter a client and a quarter to generate a draft, or open an earlier run.</p></div>
+    <div id="doc"><p class="muted">This page generates and reviews a Performance Measurement Report (PMR).</p><ol class="muted"><li>Enter a client and a quarter and choose Generate draft, or open an earlier run.</li><li>Click any underlined figure to see the file, cell, page or slide it came from.</li><li>Work through Issues: fix blockers at the source, and confirm the items that ask for a named check.</li><li>Enter your name and finalize the report.</li></ol></div>
   </section>
   <aside>
     <h2>Review</h2>
@@ -159,15 +159,15 @@ function draw(v) {
   $("nav").innerHTML = v.sections.map((s, i) => `<a href="#s${i}" data-section="${i}">${text(s.title)}
     <span class="section-state ${s.status}">${text(s.label)}</span></a>`).join("");
   $("doc").innerHTML = v.sections.map((s, i) => `<h3 id="s${i}" class="l${s.level}" data-title="${attr(s.title)}">${text(s.title)}</h3>` + s.blocks.map(b => {
-    const cls = b.origin.startsWith("AI") ? "ai" : b.origin === "Reviewer" ? "rev" : b.origin === "Standing text" ? "std" : "";
+    const cls = b.origin.startsWith("AI") ? "ai" : b.origin === "Reviewer" ? "rev" : b.origin === "Fixed wording" ? "std" : "";
     const body = b.kind === "table" ? "<table>" + b.rows.map((row, n) => "<tr>" + row.map(c => n ? `<td>${c}</td>` : `<th>${c}</th>`).join("") + "</tr>").join("") + "</table>"
-      : b.kind === "chart" ? `<span class="muted">Chart: ${text(b.chart || "")} (see the PDF; plotted values are in the manifest)</span>` : b.html;
+      : b.kind === "chart" ? `<span class="muted">Chart: ${text(b.chart || "")} (drawn in the PDF; each plotted value is in manifest.json)</span>` : b.html;
     const tools = b.editable && r.status === "draft" ? `<div class="tools"><button class="quiet" data-edit="${b.id}">Edit</button><button class="quiet" data-reject="${b.id}">Remove</button></div>` : "";
     return `<div class="blk ${b.kind} ${b.status !== "ok" ? "off" : ""}" id="blk-${b.id}">${body}<span class="badge ${cls}">${b.origin}</span>${tools}</div>`;
   }).join("")).join("") || `<p>The run could not produce a draft. The blockers on the right say what is missing.</p>`;
   $("gate").textContent = r.status === "final" ? "Finalized." : r.status === "failed" ? "The run failed; fix the inputs and generate again."
     : r.can_finalize ? "No blockers and nothing awaiting confirmation. The report can be finalized."
-    : `Locked: ${r.blockers} blocker(s) and ${r.awaiting_confirmation} item(s) awaiting confirmation.`;
+    : `Finalize is locked: ${r.blockers} blocker(s) to fix at the source and ${r.awaiting_confirmation} item(s) to confirm under Issues, with your name entered.`;
   $("final").disabled = !r.can_finalize;
   const rank = i => i.level === "blocker" ? 0 : i.needs_ack && !i.ack ? 1 : 2;
   $("issues").innerHTML = r.issues.slice().sort((a, b) => rank(a) - rank(b)).map(i => {
@@ -192,7 +192,7 @@ function inspect(id) {
   if (!c) return;
   const kind = {flash:"Flash workbook", computed:"Calculated", ic_log:"Committee log", prior_report:"Prior report",
     chart:"Chart reading", deck:"Market outlook", manager_report:"Manager report", reviewer:"Reviewer edit"};
-  const checked = c.verified === true ? "Verified" : c.verified === false ? "Source check failed" : "No separate verification recorded";
+  const checked = c.verified === true ? "Verified" : c.verified === false ? "Source check failed" : "Awaiting a named confirmation or not independently re-checked";
   const isChart = c.kind === "chart";
   const image = `/chart-image?run=${encodeURIComponent(run)}&claim=${encodeURIComponent(id)}`;
   const details = `<h3>${text(c.what)}</h3><dl>
@@ -320,7 +320,9 @@ $("ask").onclick = async () => {
   const q = $("q").value.trim(); if (!q || !run) return;
   const log = $("log"); if (!history.length) { log.innerHTML = ""; log.className = ""; }
   log.insertAdjacentHTML("beforeend", `<div class="msg you">${text(q)}</div><div class="msg" id="wait">…</div>`); $("q").value = "";
-  const a = await api(`/api/ask?run=${encodeURIComponent(run)}`, {question: q, history});
+  let a;
+  try { a = await api(`/api/ask?run=${encodeURIComponent(run)}`, {question: q, history}); }
+  catch (err) { $("wait").outerHTML = `<div class="msg">The question could not be answered: ${text(err.message)}</div>`; return; }
   $("wait").outerHTML = `<div class="msg">${text(a.answer)}</div>` + a.proposals.map(p =>
     `<div class="prop"><b>Proposed wording</b> (${text(p.reason)})<br>${text(p.text)}<br><button class="quiet" data-apply='${text(JSON.stringify(p)).replace(/'/g, "&#39;")}'>Apply as my edit</button></div>`).join("");
   history.push({role: "user", content: q}, {role: "assistant", content: a.answer});

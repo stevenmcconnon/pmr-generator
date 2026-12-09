@@ -31,11 +31,11 @@ def _sentence(text):
 
 def test_code_gate_rejects_numbers_and_names_not_in_the_cited_passage():
     ev = {"e1": E("e1", PASSAGE, Source("r.pdf", page=1), "manager_report")}
-    ok = narrative.code_problem(_sentence("Gateway Logistics Center in Dallas reached 97% occupancy."), ev, "Redwood")
+    ok = narrative.gate_problem(_sentence("Gateway Logistics Center in Dallas reached 97% occupancy."), ev, "Redwood")
     assert ok is None
-    assert "98" in narrative.code_problem(_sentence("Gateway Logistics Center reached 98% occupancy."), ev, "Redwood")
-    assert "Houston" in narrative.code_problem(_sentence("The Houston asset was marked up."), ev, "Redwood")
-    assert narrative.code_problem({"text": "Values rose.", "evidence": [], "starts_paragraph": False}, ev, "Redwood")
+    assert "98" in narrative.gate_problem(_sentence("Gateway Logistics Center reached 98% occupancy."), ev, "Redwood")
+    assert "Houston" in narrative.gate_problem(_sentence("The Houston asset was marked up."), ev, "Redwood")
+    assert narrative.gate_problem({"text": "Values rose.", "evidence": [], "starts_paragraph": False}, ev, "Redwood")
 
 
 def test_loop_revises_then_accepts_and_the_judge_is_the_other_provider(tmp_path):
@@ -96,7 +96,7 @@ def test_a_lone_series_named_differently_by_each_reader_still_agrees(tmp_path):
 def test_market_prose_places_chart_readings_by_id_and_never_types_a_figure():
     reading = E("e2", "Slide 3 exhibit — Office, 25Q4: 7.7%", Source("deck.pptx", slide=3), "chart", cid="c9", shown="~7.7%", headline=True)
     ev = {"e1": E("e1", "Office cap rates were 7.7%.", Source("deck.pptx", slide=3), "deck"), "e2": reading}
-    check = lambda text, ids=("e1", "e2"): narrative.code_problem(  # noqa: E731
+    check = lambda text, ids=("e1", "e2"): narrative.gate_problem(  # noqa: E731
         {"text": text, "evidence": list(ids), "starts_paragraph": False}, ev, "Market", qualitative=True)
     for typed in ("Office cap rates were 7.7%.", "Office cap rates were around eight percent."):
         assert "types a figure" in check(typed)

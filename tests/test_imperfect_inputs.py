@@ -151,7 +151,7 @@ def test_missing_prior_report_is_a_blocker_but_the_draft_is_still_produced(packa
     out = pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25")
     assert review["status"] == "draft" and review["blockers"] >= 1 and not review["can_finalize"]
     assert "$436.1M" in _pdf_text(out, review)  # flash figures do not depend on the prior report
-    assert pipeline.act(out, {"action": "finalize", "by": "R"})["status"] == "draft"  # a blocker cannot be approved away
+    assert pipeline.review_action(out, {"action": "finalize", "by": "R"})["status"] == "draft"  # a blocker cannot be approved away
 
 
 def test_finalization_refuses_a_source_changed_after_review(package, tmp_path):
@@ -160,7 +160,7 @@ def test_finalization_refuses_a_source_changed_after_review(package, tmp_path):
     out = pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25")
     # A change to a PDF would escape the verifier's direct workbook cell re-read.
     (package / "prior_pmr_3Q25.pdf").unlink()
-    result = pipeline.act(out, {"action": "finalize", "by": "Test Reviewer"})
+    result = pipeline.review_action(out, {"action": "finalize", "by": "Test Reviewer"})
     assert result["status"] == "draft" and result["pdf"] == review["pdf"] and not result["can_finalize"]
     assert any(i["code"] == "input_changed" for i in result["issues"])
     assert result["history"][-1]["result"].startswith("refused")
@@ -174,7 +174,7 @@ def test_finalization_does_not_publish_a_pdf_that_fails_verification(inputs, tmp
     assert review["can_finalize"]
     out = pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25")
     monkeypatch.setattr(pipeline.verify, "check", lambda *args: [Issue("blocker", "not_in_output", "Missing figure")])
-    result = pipeline.act(out, {"action": "finalize", "by": "Test Reviewer"})
+    result = pipeline.review_action(out, {"action": "finalize", "by": "Test Reviewer"})
     assert result["status"] == "draft" and result["blockers"] == 1
     assert list(out.glob("*.pdf")) == [out / review["pdf"]]
 
@@ -278,7 +278,7 @@ def test_full_run_with_models_grounds_and_gates_the_narrative(monkeypatch, input
     assert image.status_code == 200 and image.mimetype == "image/png"
     by = "Test Reviewer"
     issue = next(i for i in replay["issues"] if i["code"] == "chart_value" and i["sources"][0]["slide"] == claim["sources"][0]["slide"])
-    acknowledged = pipeline.act(replay_out, {"action": "ack", "issue": issue["id"], "by": by})
+    acknowledged = pipeline.review_action(replay_out, {"action": "ack", "issue": issue["id"], "by": by})
     assert acknowledged["awaiting_confirmation"] == replay["awaiting_confirmation"] - 1
     snapshot = (replay_out / "chart-evidence.json").read_bytes()
     response = chart_client.post("/api/act?run=CPERS_4Q25", json={
@@ -299,7 +299,7 @@ def test_full_run_with_models_grounds_and_gates_the_narrative(monkeypatch, input
     assert any(i["code"] == "chart_replay_invalid" for i in invalid["issues"]) and not invalid["can_finalize"]
     assert not (replay_out / "chart-evidence.json").exists()
     for issue in [i for i in review["issues"] if i["needs_ack"]]:
-        review = pipeline.act(out, {"action": "ack", "issue": issue["id"], "by": "R"})
+        review = pipeline.review_action(out, {"action": "ack", "issue": issue["id"], "by": "R"})
     assert review["can_finalize"]
 
 

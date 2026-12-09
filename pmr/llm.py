@@ -30,7 +30,7 @@ class LLM:
         self.prices = models.get("prices", {})
         self.calls: list[dict] = []
         self._clients: dict = {}
-        self._plain = False  # set once the API has refused the fallback beta
+        self._state_readings = False  # set once the API has refused the fallback beta
 
     def has(self, provider: str) -> bool:
         return bool(os.environ.get(KEYS[provider], "").strip())
@@ -93,10 +93,10 @@ class LLM:
                       output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}})
             client = self._client("anthropic")
             try:
-                r = client.messages.create(**kw) if self._plain else \
+                r = client.messages.create(**kw) if self._state_readings else \
                     client.beta.messages.create(betas=[FALLBACK_BETA], fallbacks="default", **kw)
             except anthropic.BadRequestError:  # the fallback beta is not offered to every account: stop asking for it
-                self._plain = True
+                self._state_readings = True
                 r = client.messages.create(**kw)
             text = next((b.text for b in r.content if b.type == "text"), None)
             ok = r.stop_reason == "end_turn" and text
