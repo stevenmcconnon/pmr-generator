@@ -59,7 +59,8 @@
   .blk.off { font-style:italic; color:#555; }
   .blk.h2 { font-weight:bold; color:var(--navy); } .blk.note { font-size:12px; color:#555; } .blk.lead { font-weight:bold; }
   .badge { position:absolute; right:4px; top:6px; font-size:10.5px; padding:1px 7px; border-radius:9px; background:var(--stripe); color:#39445a; font-style:normal; }
-  .badge.ai { background:#e7defa; color:#4a2a8a; } .badge.rev { background:#dff1e0; color:#1d5e22; } .badge.std { background:#f3ead2; color:#6b5210; }
+  .badge.ai { background:#ffdcb0; color:#7a3d00; } .msg .badge, .prop .badge { position:static; margin-right:6px; }
+  .blk .fig.ai::after { background:#c96a00; }  /* a value two models read off a chart image */ .badge.rev { background:#dff1e0; color:#1d5e22; } .badge.std { background:#f3ead2; color:#6b5210; }
   @media(max-width:500px) {
     .blk { padding-right:6px; }
     .badge { position:static; display:table; margin-top:4px; }
@@ -185,6 +186,7 @@ function draw(v) {
     const tools = b.editable && r.status === "draft" ? `<div class="tools"><button class="quiet" data-suggest="${b.id}">Suggest wording</button><button class="quiet" data-edit="${b.id}">Edit</button><button class="quiet" data-reject="${b.id}">Remove</button></div>` : "";
     return `<div class="blk ${b.kind} ${b.status !== "ok" ? "off" : ""}" id="blk-${b.id}">${body}<span class="badge ${cls}">${b.origin}</span>${tools}</div>`;
   }).join("")).join("") || `<p>The run could not produce a draft. The blockers on the right say what is missing.</p>`;
+  document.querySelectorAll("#doc .fig").forEach(f => f.classList.toggle("ai", v.claims[f.dataset.c]?.kind === "chart"));
   charts.colors = v.chart_colors;
   v.sections.forEach(sec => sec.blocks.forEach(b => { if (b.chart) { charts[b.id] = b.chart; plot(b.id); } }));
   $("gate").textContent = r.status === "final" ? "Finalized." : r.status === "failed" ? "The run failed; fix the inputs and generate again."
@@ -382,8 +384,8 @@ $("ask").onclick = async () => {
   let a;
   try { a = await api(`/api/ask?run=${encodeURIComponent(run)}`, {question: q, history}); }
   catch (err) { $("wait").outerHTML = `<div class="msg">The question could not be answered: ${text(err.message)}</div>`; return; }
-  $("wait").outerHTML = `<div class="msg">${text(a.answer)}</div>` + a.proposals.map(p =>
-    `<div class="prop"><b>Proposed wording</b> (${text(p.reason)})<br>${text(p.text)}<br><button class="quiet" data-apply='${text(JSON.stringify(p)).replace(/'/g, "&#39;")}'>Apply as my edit</button></div>`).join("");
+  $("wait").outerHTML = `<div class="msg"><span class="badge ai">AI answer</span>${text(a.answer)}</div>` + a.proposals.map(p =>
+    `<div class="prop"><span class="badge ai">AI-suggested</span><b>Proposed wording</b> (${text(p.reason)})<br>${text(p.text)}<br><button class="quiet" data-apply='${text(JSON.stringify(p)).replace(/'/g, "&#39;")}'>Apply as my edit</button></div>`).join("");
   history.push({role: "user", content: q}, {role: "assistant", content: a.answer});
   a.ui.forEach(u => reveal(u.kind, u.id));
 };
