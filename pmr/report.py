@@ -369,6 +369,9 @@ def _activity(L: Ledger, P, facts: Facts, code: str) -> list[Block]:
             status = (f"{_word(len(unfunded)).capitalize()} had not closed or funded by Quarter-end and "
                       f"{'is' if len(unfunded) == 1 else 'are'} reflected here only; the remainder closed during the Quarter "
                       "and are carried in the flash.")
+        # Whether an approval has closed is read from two places: its row in the log and the fund rows of the flash.
+        status = L.stated(status, "whether the new commitments are carried in the flash",
+                          count.sources + facts.nums["n_funded"].sources)
         out.append(P(f"During the Quarter the Investment Committee approved {L.cite(count, fmt.count(k), 'new commitments', 'ic_log')} "
                      f"new commitment{'s' if k != 1 else ''} for {code}. {status}"))
         for x in act.new:
@@ -384,7 +387,7 @@ def _activity(L: Ledger, P, facts: Facts, code: str) -> list[Block]:
         month = f"{MONTHS[r.approved.when.month - 1]} {r.approved.when.year}"
         action = Num(None, [r.reversed.sources["Committee Action"], r.reversed.sources["Recommendation"]])
         verb = "was withdrawn" if norm(r.reversed.action) == "withdrawn" else norm(r.reversed.action)
-        reason = f"; {r.reason}" if r.reason else ""
+        reason = f"; {L.cite(action, r.reason, f'{r.fund} reversal reason', 'ic_log')}" if r.reason else ""
         out.append(P(f"The {L.cite(amount, fmt.usd_m(r.amount), f'{r.fund} commitment', 'ic_log')} commitment to {r.fund} "
                      f"approved in {month} {L.cite(action, verb, f'{r.fund} reversal {r.reversed.when.isoformat()}', 'ic_log')} "
                      f"during the Quarter{reason}."))
@@ -498,9 +501,8 @@ def _flash_table(L: Ledger, table, keys: list[tuple[str, str]], extra: list = ()
     rows = [[first] + [h for _, h in keys]]
     line = lambda r, total=False: [r.label] + [  # noqa: E731
         "" if total and k in skip_on_totals else _cell(L, r, k, f"{r.label} {h}") for k, h in keys]
-    for s in table.sleeves:
-        rows += [line(f) for f in s.funds]
-    rows += [line(s.subtotal, True) for s in table.sleeves]
+    for s in table.sleeves:  # each sleeve's subtotal follows its funds, as in the flash
+        rows += [line(f) for f in s.funds] + [line(s.subtotal, True)]
     if (tot := table.other(c.TOTAL_ROW)) is not None:
         rows.append(line(tot, True))
     for r in extra:  # e.g. the benchmark row: show only the figures it actually has

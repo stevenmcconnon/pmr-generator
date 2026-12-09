@@ -102,4 +102,4 @@ market_note = "Market figures above are drawn from the house-view deck's exhibit
 contribution_note = "Contribution is computed from the flash's unrounded amounts and then rounded to the dollar, so it can differ by a dollar from the sum of the rounded components shown."
 ltv_note = "Leverage is reported using the value-weighted loan-to-value subtotals for each sleeve, not an average of individual fund ratios."
 ex_us_note = "Look-through Ex-US property exposure was {look_through}. The compliance test below uses the separate fund-level Ex-US classification, {fund_level}; the two measure different things — one looks through to where the underlying assets sit, the other classifies the vehicle."
-appendix_intro = "The exhibits below reproduce the {quarter} quarterly flash, the source for the portfolio's reported financial figures."
+appendix_intro = "The exhibits below rebuild the {quarter} quarterly flash in report format; the flash is the source for the portfolio's reported financial figures."
