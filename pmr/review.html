@@ -41,7 +41,7 @@
   input, textarea { width:100%; padding:7px 8px; border:1px solid var(--rule); border-radius:4px; font:inherit; margin-bottom:6px; }
   button { background:var(--navy); color:#fff; border:0; border-radius:4px; padding:7px 12px; font:inherit; cursor:pointer; }
   button.quiet { background:#fff; color:var(--navy); border:1px solid var(--rule); padding:3px 8px; font-size:12px; }
-  button:disabled { background:#aab1bf; cursor:not-allowed; }
+  button:disabled { background:#e1e5ec; color:#4b5565; cursor:not-allowed; }
   .nav a { display:block; padding:6px 8px; color:inherit; text-decoration:none; font-size:13px; border-radius:4px; overflow-wrap:anywhere; }
   .nav a:hover, .nav a[aria-current] { background:var(--stripe); }
   .section-state { display:block; font-size:11px; color:var(--green); }
@@ -54,7 +54,7 @@
   .files-table th:first-child { width:52%; }
   .doc h3 { color:var(--navy); border-bottom:1px solid #8A94A6; padding-bottom:4px; margin:26px 0 10px; font-size:18px; }
   .doc h3.l2 { font-size:14px; border:0; margin-top:16px; }
-  .blk { position:relative; padding:5px 96px 5px 6px; border-radius:4px; margin:2px 0; }
+  .blk { position:relative; padding:5px 132px 5px 6px; border-radius:4px; margin:2px 0; }
   .blk:hover { background:#fafbfc; }
   .blk.off { font-style:italic; color:#555; }
   .blk.h2 { font-weight:bold; color:var(--navy); } .blk.note { font-size:12px; color:#555; } .blk.lead { font-weight:bold; }
@@ -98,7 +98,8 @@
   .msg { margin:7px 0; font-size:13px; white-space:pre-wrap; } .msg.you { color:var(--navy); font-weight:bold; }
   .prop { border:1px solid var(--rule); border-radius:4px; padding:8px; margin:6px 0; font-size:12.5px; background:#fbfaf5; }
   .muted { color:#666; font-size:12.5px; }
-  #suggested { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
+  #suggested { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; } #suggested button { text-align:left; }
+  .review-top { position:sticky; top:-14px; margin-top:-14px; padding-top:14px; z-index:2; background:#fff; padding-bottom:8px; border-bottom:1px solid var(--rule); }  /* the gate stays in view down a long issue list */
 </style>
 </head>
 <body>
@@ -122,13 +123,13 @@
     <div id="doc"><p class="muted">This page generates and reviews a Performance Measurement Report (PMR).</p><ol class="muted"><li>Enter a client and a quarter and choose Generate draft, or open an earlier run.</li><li>Hover any underlined figure or statement for its source; click it for the file, cell, page or slide. Select any text to ask about it or reword it.</li><li>Work through Issues: fix blockers at the source, and confirm the items that ask for a named check.</li><li>Enter your name and finalize the report.</li></ol></div>
   </section>
   <aside>
-    <h2>Review</h2>
+    <div class="review-top"><h2>Review</h2>
     <input id="by" placeholder="Your name (recorded with every action)">
     <div class="tiles" id="tiles"></div>
-    <div class="gate" id="gate">No run open.</div>
+    <div class="gate" id="gate">No run open. Generate a draft, or choose an earlier run on the left.</div>
     <button id="final" disabled>Finalize report</button>
     <div class="tools"><button class="quiet" id="undo" disabled title="Ctrl+Z">Undo</button><button class="quiet" id="redo" disabled title="Ctrl+Shift+Z">Redo</button></div>
-    <details id="changes"><summary>Change history</summary><div id="change-list"></div></details>
+    <details id="changes"><summary>Change history</summary><div id="change-list"></div></details></div>
     <h2>Issues</h2><div id="issues"></div>
     <div id="chat">
       <h2>Ask about this run</h2>
@@ -356,7 +357,7 @@ document.addEventListener("mouseup", e => {
   picked = {block: blk.id.slice(4), words};
   $("sel-ai").hidden = $("sel-edit").hidden = !blk.querySelector("[data-edit]");
   const box = s.getRangeAt(0).getBoundingClientRect();
-  bar.style.left = Math.max(8, box.left) + "px"; bar.style.top = (box.top > 48 ? box.top - 42 : box.bottom + 8) + "px";
+  bar.style.left = Math.min(innerWidth - bar.offsetWidth - 8, Math.max(8, box.left)) + "px"; bar.style.top = (box.top > 48 ? box.top - 42 : box.bottom + 8) + "px";
 });
 $("seltools").onmousedown = e => e.preventDefault();  // keep the selection while a choice is made
 $("seltools").onclick = e => {
@@ -366,11 +367,15 @@ $("seltools").onclick = e => {
     : `Explain this part of the report and where it comes from: "${picked.words}"`;
   $("ask").click();
 };
-document.addEventListener("keydown", e => {
-  if (e.target.matches(".fig") && ["Enter", " "].includes(e.key)) {
+document.addEventListener("keydown", e => {  // Enter or Space on a focused figure or chart legend entry acts like a click
+  if (e.target.matches(".fig, .plot .key") && ["Enter", " "].includes(e.key)) {
     e.preventDefault();
-    inspect(e.target.dataset.c);
+    e.target.matches(".fig") ? inspect(e.target.dataset.c) : e.target.dispatchEvent(new MouseEvent("click", {bubbles: true}));
   }
+});
+document.addEventListener("focusin", e => {  // a chart mark reached by Tab shows its value, as hovering does
+  const m = e.target.closest?.(".plot [data-tip]"), t = $("tip"); if (!m) return;
+  const box = m.getBoundingClientRect(); t.textContent = m.dataset.tip; t.style.display = "block"; t.style.left = box.right + 6 + "px"; t.style.top = box.top + "px";
 });
 $("setup").onsubmit = async e => {
   e.preventDefault();
@@ -427,7 +432,7 @@ function plot(id) {
   const d = charts[id], off = hidden[id] ||= new Set(), W = 720, H = d.type === "hbars" ? 40 + 24 * d.categories.length : 260;
   const colors = charts.colors, show = d.series.map((s, i) => ({...s, color: colors[i % colors.length]})).filter(s => !off.has(s.name));
   const fmt = v => v.toLocaleString(undefined, {maximumFractionDigits: 1, minimumFractionDigits: 1});
-  const tip = (s, c, v) => `data-tip="${attr((d.series.length > 1 ? s + " · " : "") + c + ": " + fmt(v))}"`;
+  const tip = (s, c, v) => { const label = attr((d.series.length > 1 ? s + " · " : "") + c + ": " + fmt(v)); return `data-tip="${label}" tabindex="0" role="img" aria-label="${label}"`; };
   let marks = "", keys = d.series.map((s, i) => [s.name, colors[i % colors.length]]);
   if (d.type === "pie") {
     const vals = d.series[0].values, sum = vals.reduce((a, b) => a + b, 0), cx = 130, cy = 140, r = 105; let a = -Math.PI / 2;
@@ -460,14 +465,14 @@ function plot(id) {
     });
   }
   const legend = keys.map(([name, color], i) => d.type === "pie"
-    ? `<g class="key ${off.has(name) ? "off" : ""}" data-key="${attr(name)}"><rect x="290" y="${40 + 22 * i}" width="12" height="12" fill="${color}"/><text x="308" y="${51 + 22 * i}">${text(name)}</text></g>`
-    : `<g class="key ${off.has(name) ? "off" : ""}" data-key="${attr(name)}"><rect x="${50 + 190 * i}" y="${H - 22}" width="12" height="12" fill="${color}"/><text x="${68 + 190 * i}" y="${H - 11}">${text(name)}</text></g>`).join("");
+    ? `<g class="key ${off.has(name) ? "off" : ""}" data-key="${attr(name)}" tabindex="0" role="button" aria-pressed="${!off.has(name)}"><rect x="290" y="${40 + 22 * i}" width="12" height="12" fill="${color}"/><text x="308" y="${51 + 22 * i}">${text(name)}</text></g>`
+    : `<g class="key ${off.has(name) ? "off" : ""}" data-key="${attr(name)}" tabindex="0" role="button" aria-pressed="${!off.has(name)}"><rect x="${50 + 190 * i}" y="${H - 22}" width="12" height="12" fill="${color}"/><text x="${68 + 190 * i}" y="${H - 11}">${text(name)}</text></g>`).join("");
   document.querySelector(`[data-plot="${id}"]`).innerHTML = `<b>${text(d.title)}</b><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${attr(d.title)}">${marks}${legend}</svg>`;
 }
 document.addEventListener("mousemove", e => {
   const m = e.target.closest && e.target.closest("[data-tip],.fig"), t = $("tip");
   t.style.display = m ? "block" : "none";
-  if (m) { t.textContent = m.dataset.tip || (data?.claims[m.dataset.c]?.sources.join("; ") || "Source") + " (click for detail)"; t.style.left = e.clientX + 14 + "px"; t.style.top = e.clientY + 14 + "px"; }
+  if (m) { t.textContent = m.dataset.tip || (data?.claims[m.dataset.c]?.sources.join("; ") || "Source") + " (click for detail)"; t.style.left = Math.min(innerWidth - t.offsetWidth - 8, e.clientX + 14) + "px"; t.style.top = Math.min(innerHeight - t.offsetHeight - 8, e.clientY + 14) + "px"; }
 });
 document.addEventListener("click", e => {
   const k = e.target.closest && e.target.closest(".plot .key"); if (!k) return;
