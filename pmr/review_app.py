@@ -30,7 +30,7 @@ ORIGIN = {"data": "Data", "prior": "Prior report", "template": "Fixed wording", 
 
 def _html(text: str) -> str:
     safe = escape(text, quote=False).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>").replace("\n\n", "<br><br>")
-    return MARKER.sub(r'<span class="fig" role="button" tabindex="0" title="Show where this figure comes from" data-c="\1">\2</span>', safe)
+    return MARKER.sub(r'<span class="fig" role="button" tabindex="0" data-c="\1">\2</span>', safe)
 
 
 def view(out: Path) -> dict:

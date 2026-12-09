@@ -68,6 +68,10 @@
   table { border-collapse:collapse; width:100%; font-size:12px; } th { background:var(--navy); color:#fff; text-align:left; padding:4px 6px; }
   td { padding:3px 6px; border-bottom:1px solid var(--rule); } tr:nth-child(even) td { background:var(--stripe); }
   .fig { border-bottom:1px dotted var(--navy); cursor:pointer; } .fig:hover, .fig:focus-visible, .hl { background:#fff3c4 !important; }
+  #doc { counter-reset:src; }  /* each sourced figure or statement in the prose carries a numbered source chip */
+  .blk:not(.table) .fig::after { counter-increment:src; content:counter(src); font-size:9px; vertical-align:super; margin-left:2px; padding:0 4px; border-radius:7px; background:var(--navy); color:#fff; }
+  #seltools { position:fixed; z-index:40; display:none; gap:4px; background:#fff; border:1px solid var(--rule); border-radius:6px; padding:4px; box-shadow:0 4px 14px #1b2a4a33; }
+  .editor textarea { width:100%; min-height:110px; font:inherit; padding:6px; }
   #evidence { position:fixed; inset:0 0 0 auto; margin:0; width:min(430px,100vw); height:100dvh;
               max-height:none; max-width:none; border:0; border-left:1px solid var(--rule); padding:22px; color:inherit; }
   #evidence::backdrop { background:#1b2a4a32; }
@@ -113,7 +117,7 @@
   </aside>
   <section class="doc" id="reader">
     <details id="files" hidden><summary id="file-summary">Input files</summary><div id="file-list"></div></details>
-    <div id="doc"><p class="muted">This page generates and reviews a Performance Measurement Report (PMR).</p><ol class="muted"><li>Enter a client and a quarter and choose Generate draft, or open an earlier run.</li><li>Click any underlined figure to see the file, cell, page or slide it came from.</li><li>Work through Issues: fix blockers at the source, and confirm the items that ask for a named check.</li><li>Enter your name and finalize the report.</li></ol></div>
+    <div id="doc"><p class="muted">This page generates and reviews a Performance Measurement Report (PMR).</p><ol class="muted"><li>Enter a client and a quarter and choose Generate draft, or open an earlier run.</li><li>Hover any underlined figure or statement for its source; click it for the file, cell, page or slide. Select any text to ask about it or reword it.</li><li>Work through Issues: fix blockers at the source, and confirm the items that ask for a named check.</li><li>Enter your name and finalize the report.</li></ol></div>
   </section>
   <aside>
     <h2>Review</h2>
@@ -132,6 +136,7 @@
   </aside>
 </main>
 <div id="tip" role="status"></div>
+<div id="seltools"><button class="quiet" id="sel-ask">Ask about this</button><button class="quiet" id="sel-ai">Reword with AI</button><button class="quiet" id="sel-edit">Edit</button></div>
 <dialog id="evidence" aria-labelledby="evidence-title">
   <div class="drawer-top"><h2 id="evidence-title">Source evidence</h2><form method="dialog"><button class="quiet">Close</button></form></div>
   <div id="claim-detail"></div>
@@ -290,7 +295,7 @@ async function act(action) {
 }
 
 document.addEventListener("click", async e => {
-  const t = e.target.closest("[data-run],[data-section],[data-ack],[data-reject],[data-edit],[data-apply],[data-c],[data-q],[data-suggest]");
+  const t = e.target.closest("[data-run],[data-section],[data-ack],[data-reject],[data-edit],[data-apply],[data-c],[data-q],[data-suggest],[data-save],[data-cancel]");
   if (!t) return;
   if (t.dataset.run) {
     e.preventDefault();
@@ -311,14 +316,41 @@ document.addEventListener("click", async e => {
     $("q").value = `Propose clearer, tighter wording for paragraph ${t.dataset.suggest}, using only what its sources state.`; $("ask").click();
   }
   else if (t.dataset.reject) act({action: "reject", block: t.dataset.reject});
-  else if (t.dataset.edit) {
-    const el = $("blk-" + t.dataset.edit).cloneNode(true); el.querySelectorAll(".badge,.tools").forEach(x => x.remove());
-    const now = el.textContent, next = prompt("Reword the paragraph. A figure or name its sources do not state will be refused:", now);
-    if (next && next.trim()) act({action: "edit", block: t.dataset.edit, text: next});
-  }
+  else if (t.dataset.edit) edit(t.dataset.edit);
+  else if (t.dataset.save) { const next = $("blk-" + t.dataset.save).querySelector("textarea").value.trim(); if (next) act({action: "edit", block: t.dataset.save, text: next}); }
+  else if (t.dataset.cancel !== undefined) draw(data);
   else if (t.dataset.apply) { const p = JSON.parse(t.dataset.apply); act({action: "edit", block: p.block, text: p.text}); }
   else if (t.dataset.c) inspect(t.dataset.c);
 });
+// The paragraph becomes a text box in place; the server refuses an edit that adds what the sources do not state.
+function edit(id, find = "") {
+  const blk = $("blk-" + id), copy = blk.cloneNode(true); copy.querySelectorAll(".badge,.tools").forEach(x => x.remove());
+  const now = copy.textContent.trim();
+  blk.innerHTML = `<div class="editor"><textarea aria-label="Paragraph wording">${text(now)}</textarea><div class="tools"><button data-save="${id}">Save my edit</button><button class="quiet" data-cancel>Cancel</button></div><span class="muted">A figure or name the paragraph's sources do not state will be refused.</span></div>`;
+  const box = blk.querySelector("textarea"), at = find ? now.indexOf(find) : -1; box.focus();
+  if (at >= 0) box.setSelectionRange(at, at + find.length);
+}
+// Select any text in the report to ask about it or, in a draft's editable paragraph, reword or edit it.
+let picked = null;
+document.addEventListener("mouseup", e => {
+  if (e.target.closest("#seltools,textarea")) return;
+  const s = getSelection(), words = s.toString().trim(), node = s.anchorNode?.nodeType === 1 ? s.anchorNode : s.anchorNode?.parentElement;
+  const blk = words && node?.closest("#doc .blk"), bar = $("seltools");
+  bar.style.display = blk ? "flex" : "none";
+  if (!blk) return;
+  picked = {block: blk.id.slice(4), words};
+  $("sel-ai").hidden = $("sel-edit").hidden = !blk.querySelector("[data-edit]");
+  const box = s.getRangeAt(0).getBoundingClientRect();
+  bar.style.left = Math.max(8, box.left) + "px"; bar.style.top = (box.top > 48 ? box.top - 42 : box.bottom + 8) + "px";
+});
+$("seltools").onmousedown = e => e.preventDefault();  // keep the selection while a choice is made
+$("seltools").onclick = e => {
+  $("seltools").style.display = "none";
+  if (e.target.id === "sel-edit") return edit(picked.block, picked.words);
+  $("q").value = e.target.id === "sel-ai" ? `Propose clearer wording for paragraph ${picked.block}, changing only this part: "${picked.words}". Use only what its sources state.`
+    : `Explain this part of the report and where it comes from: "${picked.words}"`;
+  $("ask").click();
+};
 document.addEventListener("keydown", e => {
   if (e.target.matches(".fig") && ["Enter", " "].includes(e.key)) {
     e.preventDefault();
@@ -411,9 +443,9 @@ function plot(id) {
   document.querySelector(`[data-plot="${id}"]`).innerHTML = `<b>${text(d.title)}</b><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${attr(d.title)}">${marks}${legend}</svg>`;
 }
 document.addEventListener("mousemove", e => {
-  const m = e.target.closest && e.target.closest("[data-tip]"), t = $("tip");
+  const m = e.target.closest && e.target.closest("[data-tip],.fig"), t = $("tip");
   t.style.display = m ? "block" : "none";
-  if (m) { t.textContent = m.dataset.tip; t.style.left = e.clientX + 14 + "px"; t.style.top = e.clientY + 14 + "px"; }
+  if (m) { t.textContent = m.dataset.tip || (data?.claims[m.dataset.c]?.sources.join("; ") || "Source") + " (click for detail)"; t.style.left = e.clientX + 14 + "px"; t.style.top = e.clientY + 14 + "px"; }
 });
 document.addEventListener("click", e => {
   const k = e.target.closest && e.target.closest(".plot .key"); if (!k) return;
