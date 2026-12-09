@@ -83,23 +83,23 @@
   "log": [
    {
     "purpose": "read chart, slide 4",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "d19ae0ee77fb",
-    "cached": true
-   },
-   {
-    "purpose": "read chart, slide 4",
     "provider": "anthropic",
     "model": "claude-opus-5-5",
     "request": "13afcf598418",
     "cached": true
    },
    {
-    "purpose": "read chart, slide 5",
+    "purpose": "read chart, slide 4",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "d19ae0ee77fb",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 6",
     "provider": "anthropic",
     "model": "claude-opus-5-5",
-    "request": "82e96c700c7e",
+    "request": "d654e034d678",
     "cached": true
    },
    {
@@ -111,16 +111,16 @@
    },
    {
     "purpose": "read chart, slide 6",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "d654e034d678",
-    "cached": true
-   },
-   {
-    "purpose": "read chart, slide 6",
     "provider": "openai",
     "model": "gpt-5.5",
     "request": "053cdc125e33",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 5",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "82e96c700c7e",
     "cached": true
    },
    {
@@ -145,17 +145,17 @@
     "cached": true
    },
    {
-    "purpose": "read chart, slide 8",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "2ed57b7c3551",
-    "cached": true
-   },
-   {
     "purpose": "read chart, slide 9",
     "provider": "anthropic",
     "model": "claude-opus-5-5",
     "request": "f15d7b87d00b",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 9",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "bea3e9ecc02f",
     "cached": true
    },
    {
@@ -166,10 +166,10 @@
     "cached": true
    },
    {
-    "purpose": "read chart, slide 9",
+    "purpose": "read chart, slide 8",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "bea3e9ecc02f",
+    "request": "2ed57b7c3551",
     "cached": true
    },
    {
@@ -201,13 +201,6 @@
     "cached": true
    },
    {
-    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "525313ea1c88",
-    "cached": true
-   },
-   {
     "purpose": "Strategy description, Northgate Logistics Partners: write",
     "provider": "anthropic",
     "model": "claude-opus-5-5",
@@ -215,10 +208,31 @@
     "cached": true
    },
    {
+    "purpose": "Manager commentary, Redwood Logistics Trust: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "e19efe7fe6ed",
+    "cached": true
+   },
+   {
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "525313ea1c88",
+    "cached": true
+   },
+   {
     "purpose": "Strategy description, Ridgeline Value Fund IV: write",
     "provider": "anthropic",
     "model": "claude-opus-5-5",
     "request": "591c61843b5a",
+    "cached": true
+   },
+   {
+    "purpose": "Manager commentary, Ironwood Value-Add Fund III: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "065acf03f0a2",
     "cached": true
    },
    {
@@ -236,10 +250,10 @@
     "cached": true
    },
    {
-    "purpose": "Manager commentary, Redwood Logistics Trust: judge",
+    "purpose": "Strategy description, Ridgeline Value Fund IV: judge",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "e19efe7fe6ed",
+    "request": "1727a2e26b46",
     "cached": true
    },
    {
@@ -247,20 +261,6 @@
     "provider": "openai",
     "model": "gpt-5.5",
     "request": "e7566bb149c2",
-    "cached": true
-   },
-   {
-    "purpose": "Manager commentary, Ironwood Value-Add Fund III: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "065acf03f0a2",
-    "cached": true
-   },
-   {
-    "purpose": "Strategy description, Ridgeline Value Fund IV: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "1727a2e26b46",
     "cached": true
    }
   ]

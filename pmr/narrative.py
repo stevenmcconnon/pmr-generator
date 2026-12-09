@@ -481,7 +481,12 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
     headline = [e for e in points if e.headline]
 
     def standing(block, key: str, status: str, **kw) -> None:
-        block.text, block.status, block.origin = text[key].format(**kw), status, "template"
+        # A statement that something is absent or was not written is a claim too: it points at the document on
+        # file, or at the run's inventory of the inputs folder when no document was found.
+        cid, said = f"c{len(draft.claims) + 1}", text[key].format(**kw)
+        source = Source(kw["source"]) if kw.get("source") else Source("inventory.json", note="the run's record of every file found; none matched")
+        draft.claims.append(Claim(cid, section_of[block.id], "template", key.replace("_", " "), None, [source], verified=True, display=said))
+        block.text, block.status, block.origin = mark(cid, said), status, "template"
 
     if not llm.primary():
         issues.append(Issue("warning", "no_model", "No API key is set (ANTHROPIC_API_KEY or OPENAI_API_KEY), so the manager "

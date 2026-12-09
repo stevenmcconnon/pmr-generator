@@ -110,6 +110,14 @@ class Ledger:
         self.claims.append(Claim(cid, self.section, kind, what, None, [fig.source], verified=True, display=str(fig.value)))
         return mark(cid, str(fig.value))
 
+    def stated(self, text: str, what: str, sources: list[Source]) -> str:
+        """A standing statement about the report's own figures or inputs, traceable like any other claim."""
+        if not sources:
+            return text
+        cid = f"c{len(self.claims) + 1}"
+        self.claims.append(Claim(cid, self.section, "template", what, None, list(dict.fromkeys(sources)), verified=True, display=text))
+        return mark(cid, text)
+
     def block(self, kind: str, text: str = "", **kw) -> Block:
         self._blocks += 1
         return Block(kind, text, id=f"b{self._blocks}", **kw)
@@ -281,9 +289,8 @@ def _performance(L: Ledger, P, facts: Facts, featured_n: int, template: dict) ->
           f"of gross income and {L.cite(app, fmt.usd_m(app.value), app_word)} of {app_word} during the Quarter, "
           f"resulting in a total gross return of {L.cite(n['qtr_gross'], fmt.pct(n['qtr_gross'].value), 'quarter gross return')} "
           f"({L.cite(n['qtr_net'], fmt.pct(n['qtr_net'].value), 'quarter net return')} net of all fees). The NAV of the "
-          f"Portfolio was {L.cite(n['nav'], fmt.usd_m(n['nav'].value), 'NAV')} at Quarter-end, compared with "
-          f"{L.cite(n['begin_nav'], fmt.usd_m(n['begin_nav'].value), 'NAV at the start of the Quarter')} at the start "
-          f"of the Quarter.")
+          f"Portfolio was {L.cite(n['nav'], fmt.usd_m(n['nav'].value), 'NAV')} at Quarter-end, compared with a "
+          f"beginning market value of {L.cite(n['begin_nav'], fmt.usd_m(n['begin_nav'].value), 'beginning market value')}.")
     featured = list(dict.fromkeys(f.name for f in facts.contributors + facts.detractors + facts.positions))
     by_name = {f.name: f for f in facts.funds}
     rows = [["Fund", "Role", "Income", "Apprec.", "Fees", "Contribution"]]
@@ -297,7 +304,8 @@ def _performance(L: Ledger, P, facts: Facts, featured_n: int, template: dict) ->
                      L.cite(f.contribution, fmt.plain(f.contribution.value), f"{f.name} contribution")])
     out = [P(p1), L.block("h2", "Attribution — Quarterly Dollar Contribution"),
            L.block("table", rows=rows, data={"align": "llrrrr", "widths": [0.25, 0.29, 0.11, 0.12, 0.09, 0.14]}),
-           L.block("note", template["text"]["contribution_note"], origin="template"),
+           L.block("note", L.stated(template["text"]["contribution_note"], "how contributions are rounded",
+                                    [s for x in featured for s in by_name[x].contribution.sources]), origin="template"),
            P(" ".join(_role_sentence(L, by_name[x]) for x in featured))]
     if facts.n_negative < featured_n:  # SPEC §1.4 edge case: say so when fewer funds detracted than the report features
         ranked = [f for f in facts.funds if f.contribution.value is not None and f not in facts.detractors]
@@ -389,8 +397,9 @@ def _market(L: Ledger, P, facts: Facts, inp: Inputs, template: dict) -> list[Blo
            for k, v in sorted(facts.property_mix, key=lambda kv: -(kv[1].value or 0)) if v.value][:2]
     if inp.deck and top:  # ties the market view to the holdings, as the prior report does, with figures from the flash
         out.append(P(template["text"]["market_exposure"].format(sectors=" and ".join(top)), origin="template"))
-    if facts.benchmark_label:
-        out.append(L.block("note", template["text"]["market_note"].format(benchmark=facts.benchmark_label), origin="template"))
+    if inp.deck and facts.benchmark_label:
+        out.append(L.block("note", L.stated(template["text"]["market_note"].format(benchmark=facts.benchmark_label),
+                                            "market figures are not the client benchmark", [Source(inp.deck)]), origin="template"))
     return out
 
 
@@ -458,7 +467,8 @@ def _compliance(L: Ledger, facts: Facts, template: dict) -> list[Block]:
         limit = L.quote(Fig(r.limit_text, r.limit_sources[0]), f"limit for {r.name}")
         rows.append([r.name, limit, actual, r.status])
     return [L.block("table", rows=rows, data={"align": "llll", "widths": [0.3, 0.2, 0.3, 0.2]}),
-            L.block("note", template["text"]["ltv_note"], origin="template")]
+            L.block("note", L.stated(template["text"]["ltv_note"], "how leverage is reported", [
+                s for r in facts.compliance if r.kind == "ltv" for a in r.actual for s in a.sources]), origin="template")]
 
 
 # ---------- appendix: the flash itself, table by table ----------
