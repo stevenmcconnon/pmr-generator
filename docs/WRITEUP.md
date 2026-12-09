@@ -13,11 +13,12 @@ then a model judges whether they support the sentence. With both keys, Claude wr
 judges. Unsupported wording is retried twice, then withheld. Without keys, the portfolio report still
 runs and says which narrative is unavailable.
 
-Chart values exist only in pixels. Both models read each chart and code keeps a value only when they
-agree. Code, not the model, chooses which readings the Market Update states: the latest point of each
+Chart values exist only in pixels. With both keys, both models read each chart and code keeps a value
+only when they agree. Code, not the model, chooses which readings the Market Update states: the latest point of each
 series over time, or the first series across categories. The writer places each one by reference and
 code prints the value, so the prose reads like the prior report's and still states the same figures
-on every run. All readings are listed in a source-linked exhibit, and each waits for a named reviewer.
+on every run. Each stated reading is a claim with its slide and waits for a named reviewer; the other
+readings stay in `chart-evidence.json` and never reach the report.
 
 ## Verification and repeatability
 
@@ -36,7 +37,7 @@ run used a 32-fund flash rebuilt from a public pension board packet.
 Two no-key runs produce byte-identical PDFs and manifests. Model answers are cached by request, so
 a re-run repeats its wording. With an empty cache the wording can differ, but not the figures. Eight
 fresh readings of every chart gave the same 38 values; one unit label varied, and code now reduces a
-unit to its symbol. Two fresh two-provider runs in empty folders then matched on all 583 figures,
+unit to its symbol. Two fresh two-provider runs in empty folders then matched on every figure,
 including the 19 in the market prose. Such a run takes one to two minutes and costs under $0.50.
 
 ## Human review
@@ -80,8 +81,8 @@ compliance guideline requires code.
   beside the deck's market return. §1.10 warns that deck indices and the client benchmark are distinct
   series, so this report keeps market and portfolio returns apart: a cautious reading, not a rule the
   SPEC states. The sample rounds fund dollars to thousands; this report prints exact dollars.
-- **Judgment calls.** The Market Update gains one exhibit the sample lacks, a table of every chart
-  reading, so each value has a locator and a confirmation (§1.16). A blank cash movement counts as zero
+- **Judgment calls.** If the market prose cannot be verified, code still states the chosen chart
+  readings in one plain sentence, so the figures do not depend on the model. A blank cash movement counts as zero
   only when the row still reconciles. Competing decks, manager reports, or allocation histories are
   withheld and flagged, never chosen silently.
 - **Beyond the sample.** Three small readers handle inputs the sample lacks, each ending in a named

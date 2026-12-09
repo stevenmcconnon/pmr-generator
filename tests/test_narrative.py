@@ -1,3 +1,4 @@
+from types import SimpleNamespace
 """The writer-judge loop and the chart cross-check, driven by a scripted stand-in for the model."""
 
 from pmr import narrative
@@ -101,6 +102,8 @@ def test_market_prose_places_chart_readings_by_id_and_never_types_a_figure():
         assert "types a figure" in check(typed)
     assert "not a required chart reading" in check("Office cap rates were [[e1]].")  # deck text is not a confirmed reading
     assert check("Office cap rates were [[e2]].") is None and check("Office cap rates were elevated.") is None
+    reading.point = SimpleNamespace(label="25Q4", series="Office")  # a placed reading's own label may be copied to name its period
+    assert check("Office cap rates were [[e2]] (25Q4).") is None and "types a figure" in check("Office cap rates were [[e2]] (24Q4).")
 
 
 def test_chart_selection_never_substitutes_an_interior_point_for_a_missing_endpoint(tmp_path):

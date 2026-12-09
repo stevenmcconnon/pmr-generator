@@ -139,7 +139,7 @@ def build(facts: Facts, inp: Inputs, flash: Flash, prior: Prior | None, template
         "managers": lambda: [L.block("line", re.sub(r"^(\{\{c\d+\|)?([^,]+),", r"\1<b>\2</b>,", L.quote(m, "portfolio manager")), origin="prior")
                              for m in (prior.managers if prior else [])],
         "twr": lambda: _twr(L, P, facts),
-        "performance": lambda: _performance(L, P, facts, template["rules"]["featured_per_category"]),
+        "performance": lambda: _performance(L, P, facts, template["rules"]["featured_per_category"], template),
         "activity": lambda: _activity(L, P, facts, code),
         "market": lambda: _market(L, P, facts, inp, template),
         "allocation": lambda: _allocation(L, P, facts),
@@ -273,7 +273,7 @@ def _role_sentence(L: Ledger, f: FundFacts) -> str:
     return f"<b>{f.name}</b> " + ", and it ".join(parts) + "."
 
 
-def _performance(L: Ledger, P, facts: Facts, featured_n: int) -> list[Block]:
+def _performance(L: Ledger, P, facts: Facts, featured_n: int, template: dict) -> list[Block]:
     n = facts.nums
     app = n["appreciation"]
     app_word = "depreciation" if (app.value or 0) < 0 else "appreciation"
@@ -297,6 +297,7 @@ def _performance(L: Ledger, P, facts: Facts, featured_n: int) -> list[Block]:
                      L.cite(f.contribution, fmt.plain(f.contribution.value), f"{f.name} contribution")])
     out = [P(p1), L.block("h2", "Attribution — Quarterly Dollar Contribution"),
            L.block("table", rows=rows, data={"align": "llrrrr", "widths": [0.25, 0.29, 0.11, 0.12, 0.09, 0.14]}),
+           L.block("note", template["text"]["contribution_note"], origin="template"),
            P(" ".join(_role_sentence(L, by_name[x]) for x in featured))]
     if facts.n_negative < featured_n:  # SPEC §1.4 edge case: say so when fewer funds detracted than the report features
         ranked = [f for f in facts.funds if f.contribution.value is not None and f not in facts.detractors]

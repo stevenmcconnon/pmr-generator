@@ -462,7 +462,7 @@ def test_a_deck_exported_to_pdf_has_its_vector_charts_read_from_the_rendered_pag
     prose = next(s for s in draft["sections"] if s["key"] == "market")["blocks"][0]["text"]
     latest = next(c for c in chart if c["text"].endswith("25Q4"))
     assert prose.endswith("The deck's exhibits also show Office, 25Q4, at ~{{%s|7.7%%}}." % latest["id"])
-    assert len([c for c in chart if "{{%s|" % c["id"] in prose]) == 1  # the earlier point stays in the table only
+    assert len([c for c in chart if "{{%s|" % c["id"] in prose]) == 1  # the earlier point is not stated
     from pmr.review_app import create_app
     image = create_app(package, out.parent).test_client().get(f"/chart-image?run=CPERS_4Q25&claim={chart[0]['id']}")
     assert image.status_code == 200 and image.data.startswith(b"\x89PNG")
@@ -510,7 +510,7 @@ def test_native_charts_are_read_from_their_own_data_and_grouped_pictures_are_fou
     monkey = pytest.MonkeyPatch()
     monkey.delenv("ANTHROPIC_API_KEY", raising=False)
     monkey.delenv("OPENAI_API_KEY", raising=False)
-    try:  # no model at all: the stored numbers still reach the market table, each awaiting a named confirmation
+    try:  # no model at all: the stored numbers are still stated in the Market Update, each awaiting a named confirmation
         review = pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
     finally:
         monkey.undo()

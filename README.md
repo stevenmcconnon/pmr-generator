@@ -35,8 +35,8 @@ Client-specific report values and file selections are resolved at runtime.
 | both | Claude writes; charts are read by both models and only agreed values are used; the OpenAI model judges what Claude wrote; passage search adds embeddings. |
 
 The Market Update states chart figures inline, as the prior report does. Code chooses which readings
-are stated and prints their values; the model only places them. Every reading is also listed in a
-Market Exhibit Readings table.
+are stated and prints their values; the model only places them. Readings that are not stated stay in
+`chart-evidence.json` and do not reach the report.
 
 No docling is used, so nothing is downloaded on first run. A scanned manager report (no text layer) is
 reported and skipped.

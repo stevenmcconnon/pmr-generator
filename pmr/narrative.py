@@ -77,7 +77,7 @@ class Evidence:
     source: Source
     kind: str  # manager_report | deck | chart | prior_report
     point: ChartPoint | None = None
-    cid: str = ""  # for a chart reading printed in the market table: its claim, and the figure exactly as printed
+    cid: str = ""  # for a chart reading the Market Update states: its claim, and the figure exactly as printed
     shown: str = ""
     headline: bool = False  # code chose this reading for the market prose
 
@@ -262,38 +262,44 @@ def replay_charts(snapshot: dict, deck: str, deck_hash: str, slides: list[Slide]
     return points
 
 
-def _add_market_figures(draft: Draft, section: Section, readings: list[Evidence], heading: str) -> list[Issue]:
-    rows, issues = [["Market exhibit", "Selected readings"]], []
+def stated(readings: list[tuple[str, bool, str]], also: bool = False) -> str:
+    """The plain sentence that states chart readings when no model-written prose carries them."""
+    return f"The deck's exhibits {'also ' if also else ''}show " + "; ".join(
+        f"{what}, at {'~' * estimated}{marker}" for what, estimated, marker in readings) + "."
+
+
+def _plain(readings: list[Evidence], also: bool = False) -> str:
+    return stated([(f"{e.point.series}, {e.point.label}", e.point.estimated, mark(e.cid, e.shown.lstrip("~")))
+                   for e in readings], also)
+
+
+def _chart_claims(draft: Draft, section: Section, readings: list[Evidence]) -> list[Issue]:
+    """Choose the readings the Market Update states, give each a claim, and ask for one confirmation per exhibit.
+    Readings that are not stated stay in chart-evidence.json and never reach the report."""
+    issues = []
     for src in dict.fromkeys(e.source for e in readings):
         group = [e for e in readings if e.source == src and e.point is not None]
         if not group:
             continue
-        # The figures the prose states are chosen here, by rule, so two runs state the same ones: along a time axis
-        # the latest reading of each series; across categories every selected reading of the first series.
+        # Chosen by rule, so two runs state the same figures: along a time axis the latest reading of each series;
+        # across categories every selected reading of the first series.
         over_time = all(PERIOD.fullmatch(e.point.label.strip()) for e in group)
         last = {e.point.series: e for e in group}
+        decimal = any(not float(e.point.value).is_integer() for e in group)
+        reviewed = {}  # per series, so its name is printed once
         for e in group:
             e.headline = last[e.point.series] is e if over_time else e.point.series == group[0].point.series
-        cells, reviewed = {}, {}  # per series, so its name is printed once
-        decimal = any(not float(e.point.value).is_integer() for e in group)
-        for e in group:
+            if not e.headline:
+                continue
             point = e.point
             display = _display(point.value, point.unit, decimal)
-            cid = f"c{len(draft.claims) + 1}"
-            draft.claims.append(Claim(cid, section.title, "chart", f"{point.title}: {point.series}, {point.label}",
+            e.cid, e.shown = f"c{len(draft.claims) + 1}", ("~" if point.estimated else "") + display
+            draft.claims.append(Claim(e.cid, section.title, "chart", f"{point.title}: {point.series}, {point.label}",
                                       point.value, [src], display=display))
-            approx = "approx. " if point.estimated else ""
-            e.cid, e.shown = cid, ("~" if point.estimated else "") + display
-            cells.setdefault(point.series, []).append(f"{point.label} {approx}{mark(cid, display)}")
-            reviewed.setdefault(point.series, []).append(f"{point.label} {approx}{display}")
-        rows.append([group[0].point.title, "; ".join(f"{s}: " + ", ".join(v) for s, v in cells.items())])
-        reviewed = [f"{s}: " + ", ".join(v) for s, v in reviewed.items()]
+            reviewed.setdefault(point.series, []).append(f"{point.label} {'approx. ' if point.estimated else ''}{display}")
         issues.append(Issue("warning", "chart_value", f"Confirm against slide {src.slide} of the deck ({src.note}): "
-                            + "; ".join(reviewed) + ".", section.title, needs_ack=True, sources=[src]))
-    if len(rows) > 1:
-        # After the prose and its note, as the audit list of every reading; kept whole so it never straddles a page.
-        section.blocks.append(Block("table", rows=rows, origin="chart", id="market-figures",
-                                    data={"widths": [0.32, 0.68], "align": "ll", "small": True, "keep": True, "heading": heading}))
+                            + "; ".join(f"{s}: " + ", ".join(v) for s, v in reviewed.items()) + ".",
+                            section.title, needs_ack=True, sources=[src]))
     return issues
 
 
@@ -319,11 +325,14 @@ def code_problem(sentence: dict, evidence: dict[str, Evidence], names: str, qual
     if not cited or len(cited) != len(sentence["evidence"]):
         return "it cites no evidence, or an id that does not exist"
     if qualitative:
-        # Market prose never types a figure. It places a chart reading by id, and code prints the confirmed value,
-        # so the figures in the prose are always figures of the market table.
+        # Market prose never types a figure. It places a chart reading by id and code prints the confirmed value.
+        # It may copy the label of a reading it places ("3-Yr", "25Q4"), so the reader can tell the period.
         if bad := [i for i in FIGURE_REF.findall(sentence["text"]) if i not in evidence or not evidence[i].headline]:
             return f"{', '.join(bad)} is not a required chart reading; only those can be placed as [[id]]"
-        if MARKET_FIGURE.search(FIGURE_REF.sub("", sentence["text"])):
+        bare = FIGURE_REF.sub("", sentence["text"])
+        for point in (evidence[i].point for i in FIGURE_REF.findall(sentence["text"]) if evidence[i].point):
+            bare = bare.replace(point.label, "").replace(point.series, "")
+        if MARKET_FIGURE.search(bare):
             return "it types a figure; place a chart reading as [[id]] or describe the point in words without figures"
         sentence = sentence | {"text": FIGURE_REF.sub("", sentence["text"])}
     support = " ".join(e.text for e in cited)
@@ -335,7 +344,7 @@ def code_problem(sentence: dict, evidence: dict[str, Evidence], names: str, qual
     unknown = [w for w in words if w.lower() not in known]
     if unknown:
         return f"the name(s) {', '.join(unknown)} do not appear in the cited passages"
-    if any("estimated from the axis" in e.text for e in cited) and _numbers(sentence["text"]) and \
+    if not qualitative and any("estimated from the axis" in e.text for e in cited) and _numbers(sentence["text"]) and \
             "approximately" not in sentence["text"].lower():
         return "it uses a value estimated from a chart axis without saying 'approximately'"
     return None
@@ -453,7 +462,11 @@ def _market_task(facts: Facts) -> str:
             "neither a unit nor \"approximately\". The chart readings in the evidence are the required readings: place "
             "every one of them, each exactly once, and place nothing else this way. Do not compare market indices with the "
             "client's portfolio or benchmark. Capitalization rates and values move inversely. Keep sentences short: at "
-            "most two chart readings in a sentence. Close with one sentence on the risks the deck names.")
+            "most two chart readings in a sentence. Where a passage gives returns over several horizons, name each "
+            "horizon by copying that reading's label exactly as the evidence gives it, in brackets after the reading, for "
+            "example \"[[e41]] (3-Yr)\". Use brackets for nothing else: name a series or category in plain words, and "
+            "give a latest reading no label. Say nothing about the client's own holdings. Close with one sentence on "
+            "the risks the deck names.")
 
 
 def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], deck: str | None, prior: Prior | None,
@@ -464,7 +477,8 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
     section_of = {b.id: s.title for s in draft.sections for b in s.blocks}
     if points:
         section = next(s for s in draft.sections if s.key == "market")
-        issues += _add_market_figures(draft, section, points, text["market_readings_title"])
+        issues += _chart_claims(draft, section, points)
+    headline = [e for e in points if e.headline]
 
     def standing(block, key: str, status: str, **kw) -> None:
         block.text, block.status, block.origin = text[key].format(**kw), status, "template"
@@ -487,6 +501,8 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
                                     "and gives no narrative detail for it.", section_of[block.id]))
         elif not llm.primary():
             standing(block, no_model, "unavailable", source=source)
+            if kind == "market" and headline:  # readings that need no model (stored chart data, a replay) are still stated
+                block.text += " " + _plain(headline)
         elif kind == "fund_commentary":
             evidence, method = _passages(doc, f"{subject} {FUND_QUERY}", llm)
             roles = next(f.roles for f in facts.funds if f.name == subject)
@@ -498,7 +514,7 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
         else:
             lines = [Evidence("", f"Slide {s.number} “{s.title}”: {line.lstrip('• ').strip()}", Source(deck, slide=s.number), "deck")
                      for s in slides for line in s.text.splitlines() if line.strip() and line.strip() != s.title]
-            jobs.append(Job(block, "Market Update", _market_task(facts), lines + [e for e in points if e.headline],
+            jobs.append(Job(block, "Market Update", _market_task(facts), lines + headline,
                             "all deck text and agreed chart readings", source, True))
 
     # 2. Write them side by side: each paragraph is an independent write-check-judge loop.
@@ -520,6 +536,8 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
             standing(block, "narrative_withheld", "withheld", source=job.source)
             issues.append(Issue("warning", "narrative_withheld", f"{job.purpose}: no drafted sentence passed verification, so "
                                 "the paragraph is withheld.", section))
+            if job.qualitative and headline:  # the figures are stated whatever became of the prose
+                block.text += " " + _plain(headline)
             continue
         by_id, parts = {e.id: e for e in job.evidence}, []
         for s in sentences:
@@ -537,8 +555,6 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
         # same figures whatever the model wrote.
         used = {i for s in sentences for i in FIGURE_REF.findall(s["text"])}
         if left := [e for e in job.evidence if e.headline and e.id not in used]:
-            parts.append(" The deck's exhibits also show " + "; ".join(
-                f"{e.point.series}, {e.point.label}, at " + "~" * e.point.estimated + mark(e.cid, e.shown.lstrip("~"))
-                for e in left) + ".")
+            parts.append(" " + _plain(left, also=True))
         block.text, block.status = "".join(parts), "ok"
     return issues, record

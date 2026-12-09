@@ -28,10 +28,10 @@
    "ack": null
   },
   {
-   "id": "i448297a4",
+   "id": "i35c29f6b",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 5 of the deck (exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance): NPI Val-Wtd Cap Rate: 24Q1 approx. 4.7%, 25Q4 approx. 4.6%; 10-Yr Treasury Yield: 24Q1 approx. 4.2%, 25Q4 approx. 4.2%.",
+   "message": "Confirm against slide 5 of the deck (exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance): NPI Val-Wtd Cap Rate: 25Q4 approx. 4.6%; 10-Yr Treasury Yield: 25Q4 approx. 4.2%.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [
@@ -47,10 +47,10 @@
    "ack": null
   },
   {
-   "id": "i34bad0c9",
+   "id": "i85931c05",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 6 of the deck (exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance): 2025: Residential approx. 2.2%, Industrial approx. 1.7%, Office approx. 0.6%, Retail approx. 0.2%; 2026–27 (p.a.): Residential approx. 1.4%, Industrial approx. 1.3%, Office approx. 0.4%, Retail approx. 0.2%; 2028–30 (p.a.): Residential approx. 1.3%, Industrial approx. 1.8%, Office approx. 0.4%, Retail approx. 0.1%.",
+   "message": "Confirm against slide 6 of the deck (exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance): 2025: Residential approx. 2.2%, Industrial approx. 1.7%, Office approx. 0.6%, Retail approx. 0.2%.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [
@@ -66,10 +66,10 @@
    "ack": null
   },
   {
-   "id": "i3243451e",
+   "id": "i2924644e",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 7 of the deck (exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance): NPI-Industrial: 1-Yr 4.4%, 3-Yr 1.6%, 5-Yr 10.2%; Industrial: Specialized: 1-Yr 5.5%, 3-Yr 4.0%, 5-Yr 11.8%.",
+   "message": "Confirm against slide 7 of the deck (exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance): NPI-Industrial: 1-Yr 4.4%, 3-Yr 1.6%, 5-Yr 10.2%.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [
@@ -85,10 +85,10 @@
    "ack": null
   },
   {
-   "id": "ibbf9fa1d",
+   "id": "ie3a0bd29",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 8 of the deck (exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance): Cost to Own: 4Q21 $2,350, 4Q25 $3,400; Cost to Rent: 4Q21 $2,150, 4Q25 $2,500.",
+   "message": "Confirm against slide 8 of the deck (exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance): Cost to Own: 4Q25 $3,400; Cost to Rent: 4Q25 $2,500.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [
@@ -104,10 +104,10 @@
    "ack": null
   },
   {
-   "id": "i88e0931d",
+   "id": "i4f2a4fac",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 9 of the deck (exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance): Appraisal Cap Rate: 22Q1 approx. 4.1%, 25Q4 approx. 5.6%; Transaction Cap Rate: 22Q1 approx. 4.7%, 25Q4 approx. 7.7%.",
+   "message": "Confirm against slide 9 of the deck (exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance): Appraisal Cap Rate: 25Q4 approx. 5.6%; Transaction Cap Rate: 25Q4 approx. 7.7%.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [
@@ -123,10 +123,10 @@
    "ack": null
   },
   {
-   "id": "i4e9e3aef",
+   "id": "i72ee4027",
    "level": "warning",
    "code": "chart_value",
-   "message": "Confirm against slide 10 of the deck (exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance): Population Growth: Austin approx. 65%, LA approx. 0%; Retail Inventory Growth: Austin approx. 30%, LA approx. 3%.",
+   "message": "Confirm against slide 10 of the deck (exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance): Population Growth: Austin approx. 65%, LA approx. 0%.",
    "section": "Market Update",
    "needs_ack": true,
    "sources": [

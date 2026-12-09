@@ -314,13 +314,13 @@ def chart_image(state: State, claim: Claim) -> tuple[bytes, str]:
     return blob, media_type
 
 
-def _drop_claims(draft: Draft, block) -> None:
-    """Remove the claims of a paragraph that is being replaced, keeping any that another block also prints
-    (a chart reading placed in the market prose is also a row of the market table)."""
-    kept = {cid for b in draft.blocks() if b is not block
+def _drop_claims(draft: Draft, block, text: str = "") -> None:
+    """Replace a paragraph's text and remove the claims that are then printed nowhere."""
+    was = {cid for cid, _ in MARKER.findall(block.text)}
+    block.text = text
+    kept = {cid for b in draft.blocks()
             for cell in [b.text] + [x for row in (b.rows or []) for x in row] for cid, _ in MARKER.findall(cell)}
-    gone = {cid for cid, _ in MARKER.findall(block.text)} - kept
-    draft.claims = [c for c in draft.claims if c.id not in gone]
+    draft.claims = [c for c in draft.claims if c.id not in was - kept]
 
 
 def _correct_chart(state: State, draft: Draft, action: dict, by: str) -> dict:
@@ -345,24 +345,17 @@ def _correct_chart(state: State, draft: Draft, action: dict, by: str) -> dict:
     display = narrative._display(value, unit, "." in claim.display)
     before = {"value": claim.value, "display": claim.display}
     source = claim.sources[0]
-    found = False
-    for block in draft.blocks():
-        if block.id == "market-figures":
-            for row in block.rows or []:
-                for i, cell in enumerate(row):
-                    if (marker := report.mark(claim.id, claim.display)) in cell:
-                        row[i] = cell.replace(marker, report.mark(claim.id, display))
-                        found = True
-    if not found:
-        raise ValueError("the chart reading is not present in the market table")
+    marker = report.mark(claim.id, claim.display)
+    block = next((b for b in draft.blocks() if b.slot and b.slot.get("type") == "market" and marker in b.text), None)
+    if block is None:
+        raise ValueError("the chart reading is not printed in the Market Update")
+    # Prose written around the old value no longer stands, so the paragraph becomes the plain statement of its readings.
+    printed = [(c, "~" + report.mark(c.id, c.display) in block.text) for c in draft.claims
+               if c.kind == "chart" and report.mark(c.id, c.display) in block.text]
     claim.value, claim.display = value, display
-
-    dependent = {c.id for c in draft.claims if c.kind == "deck" and source in c.sources}
-    for block in draft.blocks():
-        if block.slot and block.slot.get("type") == "market" and dependent & {cid for cid, _ in MARKER.findall(block.text)}:
-            _drop_claims(draft, block)
-            block.text = "Market commentary was withheld after a chart correction. The reviewed readings are listed in the table that follows."
-            block.status, block.origin = "withheld", "template"
+    _drop_claims(draft, block, "Market commentary was withheld after a chart correction. " + narrative.stated(
+        [(c.text, estimated, report.mark(c.id, c.display)) for c, estimated in printed]))
+    block.status, block.origin = "withheld", "template"
 
     issues, acks = [], state.get("acks", {}).copy()
     for issue in state["issues"]:

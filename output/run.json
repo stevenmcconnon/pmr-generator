@@ -3,7 +3,7 @@
  "quarter": "4Q25",
  "narrative": [
   {
-   "block": "b17",
+   "block": "b18",
    "paragraph": "Manager commentary, Cornerstone Core Property Fund",
    "passages": 14,
    "selection": "all passages (document is short)",
@@ -13,7 +13,7 @@
    ]
   },
   {
-   "block": "b24",
+   "block": "b25",
    "paragraph": "Manager commentary, Redwood Logistics Trust",
    "passages": 14,
    "selection": "all passages (document is short)",
@@ -23,7 +23,7 @@
    ]
   },
   {
-   "block": "b29",
+   "block": "b30",
    "paragraph": "Manager commentary, Ironwood Value-Add Fund III",
    "passages": 13,
    "selection": "all passages (document is short)",
@@ -33,7 +33,7 @@
    ]
   },
   {
-   "block": "b35",
+   "block": "b36",
    "paragraph": "Strategy description, Northgate Logistics Partners",
    "passages": 10,
    "selection": "all passages (document is short)",
@@ -43,7 +43,7 @@
    ]
   },
   {
-   "block": "b37",
+   "block": "b38",
    "paragraph": "Strategy description, Ridgeline Value Fund IV",
    "passages": 10,
    "selection": "all passages (document is short)",
@@ -53,14 +53,13 @@
    ]
   },
   {
-   "block": "b40",
+   "block": "b41",
    "paragraph": "Market Update",
    "passages": 52,
    "selection": "all deck text and agreed chart readings",
    "accepted": 13,
    "trail": [
-    "draft 1: 13 sentence(s), 3 rejected; [10] the judge found it unsupported: The cap-rate figures and underweight stance are supported, but the passage does not say office “remains” underweight or otherwise establish continuity from a prior stance.; [12] the judge found it unsupported: The deck lists those risk themes, but it specifies refinancing of 2020–2021 vintage debt, not generally “older vintage debt.”; [13] each required chart reading must be placed exactly once: [[e49]] is placed 0 times; [[e50]] is placed 0 times",
-    "draft 2: 13 sentence(s), 0 rejected"
+    "draft 1: 13 sentence(s), 0 rejected"
    ]
   }
  ],
@@ -74,13 +73,13 @@
    "anthropic": true,
    "openai": true
   },
-  "calls": 28,
-  "from_cache": 20,
-  "live_calls": 8,
-  "input_tokens": 16830,
-  "output_tokens": 9115,
-  "estimated_usd": 0.1405,
-  "seconds": 108.9,
+  "calls": 26,
+  "from_cache": 26,
+  "live_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "estimated_usd": 0,
+  "seconds": 0,
   "log": [
    {
     "purpose": "read chart, slide 4",
@@ -118,17 +117,17 @@
     "cached": true
    },
    {
-    "purpose": "read chart, slide 6",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "053cdc125e33",
-    "cached": true
-   },
-   {
     "purpose": "read chart, slide 7",
     "provider": "anthropic",
     "model": "claude-opus-5-5",
     "request": "b78127b4ecf0",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 6",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "053cdc125e33",
     "cached": true
    },
    {
@@ -168,16 +167,16 @@
    },
    {
     "purpose": "read chart, slide 10",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "06c6fa4116a2",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "0699647497cf",
     "cached": true
    },
    {
     "purpose": "read chart, slide 10",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "0699647497cf",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "06c6fa4116a2",
     "cached": true
    },
    {
@@ -185,6 +184,13 @@
     "provider": "anthropic",
     "model": "claude-opus-5-5",
     "request": "8b17a27ec61b",
+    "cached": true
+   },
+   {
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "efccf8c3c4ff",
     "cached": true
    },
    {
@@ -199,16 +205,6 @@
     "provider": "anthropic",
     "model": "claude-opus-5-5",
     "request": "889ec9301d9f",
-    "input_tokens": 1289,
-    "output_tokens": 161,
-    "seconds": 3.09,
-    "usd": 0.0084
-   },
-   {
-    "purpose": "Manager commentary, Cornerstone Core Property Fund: write",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "efccf8c3c4ff",
     "cached": true
    },
    {
@@ -216,33 +212,6 @@
     "provider": "anthropic",
     "model": "claude-opus-5-5",
     "request": "591c61843b5a",
-    "input_tokens": 1322,
-    "output_tokens": 486,
-    "seconds": 9.02,
-    "usd": 0.015
-   },
-   {
-    "purpose": "Market Update: write",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "6606f3cdfb0e",
-    "input_tokens": 4061,
-    "output_tokens": 2499,
-    "seconds": 24.5,
-    "usd": 0.0662
-   },
-   {
-    "purpose": "Manager commentary, Ironwood Value-Add Fund III: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "065acf03f0a2",
-    "cached": true
-   },
-   {
-    "purpose": "Manager commentary, Redwood Logistics Trust: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "e19efe7fe6ed",
     "cached": true
    },
    {
@@ -257,50 +226,46 @@
     "provider": "openai",
     "model": "gpt-5.5",
     "request": "6e5667722af6",
-    "input_tokens": 402,
-    "output_tokens": 148,
-    "seconds": 4.15
+    "cached": true
+   },
+   {
+    "purpose": "Market Update: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "fafb3183759a",
+    "cached": true
    },
    {
     "purpose": "Strategy description, Ridgeline Value Fund IV: judge",
     "provider": "openai",
     "model": "gpt-5.5",
     "request": "1727a2e26b46",
-    "input_tokens": 482,
-    "output_tokens": 172,
-    "seconds": 3.43
+    "cached": true
+   },
+   {
+    "purpose": "Manager commentary, Ironwood Value-Add Fund III: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "065acf03f0a2",
+    "cached": true
    },
    {
     "purpose": "Market Update: judge",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "895544cf3a18",
-    "input_tokens": 2141,
-    "output_tokens": 2686,
-    "seconds": 36.07
+    "request": "e7566bb149c2",
+    "cached": true
    },
    {
-    "purpose": "Market Update: write",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "ecf7baca654f",
-    "input_tokens": 4927,
-    "output_tokens": 1558,
-    "seconds": 12.88,
-    "usd": 0.0509
-   },
-   {
-    "purpose": "Market Update: judge",
+    "purpose": "Manager commentary, Redwood Logistics Trust: judge",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "d393dc7679ed",
-    "input_tokens": 2206,
-    "output_tokens": 1405,
-    "seconds": 15.72
+    "request": "e19efe7fe6ed",
+    "cached": true
    }
   ]
  },
- "seconds": 90.3,
+ "seconds": 1.1,
  "inputs_sha256": {
   "allocation_history.xlsx": "55c36017ab81730d48785e4344b0e2d5cdf933c06c3e2bd83f40b794e5f6cc3d",
   "flash_3Q25.xlsx": "5558132c748c382f8afcbe1764356588fc2069a00f1e30404fbfb153ce0663f4",
