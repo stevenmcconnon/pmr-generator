@@ -5,7 +5,7 @@ a client and a quarter. It locates the inputs, computes the portfolio figures in
 report in the prior quarter's style, and pauses for review. Models summarize cited passages and
 read market chart images. A reviewer confirms those chart readings before approval.
 
-Start with the [4Q25 CPERS review draft](output/CPERS_4Q25_PMR_DRAFT.pdf), its
+Start with the [final 4Q25 CPERS report](output/CPERS_4Q25_PMR.pdf), its
 [review status](output/review.json), and the [source manifest](output/manifest.json).
 The [engineering write-up](docs/WRITEUP.md) covers the design and verification.
 

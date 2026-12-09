@@ -1,12 +1,12 @@
 {
- "status": "draft",
+ "status": "final",
  "client": "CPERS",
  "quarter": "4Q25",
- "pdf": "CPERS_4Q25_PMR_DRAFT.pdf",
+ "pdf": "CPERS_4Q25_PMR.pdf",
  "can_finalize": false,
  "blockers": 0,
  "warnings": 8,
- "awaiting_confirmation": 7,
+ "awaiting_confirmation": 0,
  "issues": [
   {
    "id": "ic6d93b9c",
@@ -25,7 +25,10 @@
      "note": "exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by two models within tolerance"
     }
    ],
-   "ack": null
+   "ack": {
+    "by": "Steven McConnon",
+    "at": "2026-12-09T09:22:21+00:00"
+   }
   },
   {
    "id": "i35c29f6b",
@@ -44,7 +47,10 @@
      "note": "exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance"
     }
    ],
-   "ack": null
+   "ack": {
+    "by": "Steven McConnon",
+    "at": "2026-12-09T09:22:23+00:00"
+   }
   },
   {
    "id": "i85931c05",
@@ -63,7 +69,10 @@
      "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
     }
    ],
-   "ack": null
+   "ack": {
+    "by": "Steven McConnon",
+    "at": "2026-12-09T09:22:24+00:00"
+   }
   },
   {
    "id": "i2924644e",
@@ -82,7 +91,10 @@
      "note": "exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance"
     }
    ],
-   "ack": null
+   "ack": {
+    "by": "Steven McConnon",
+    "at": "2026-12-09T09:22:25+00:00"
+   }
   },
   {
    "id": "ie3a0bd29",
@@ -101,7 +113,10 @@
      "note": "exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance"
     }
    ],
-   "ack": null
+   "ack": {
+    "by": "Steven McConnon",
+    "at": "2026-12-09T09:22:27+00:00"
+   }
   },
   {
    "id": "i4f2a4fac",
@@ -120,7 +135,10 @@
      "note": "exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance"
     }
    ],
-   "ack": null
+   "ack": {
+    "by": "Steven McConnon",
+    "at": "2026-12-09T09:22:28+00:00"
+   }
   },
   {
    "id": "i72ee4027",
@@ -139,7 +157,10 @@
      "note": "exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance"
     }
    ],
-   "ack": null
+   "ack": {
+    "by": "Steven McConnon",
+    "at": "2026-12-09T09:22:30+00:00"
+   }
   },
   {
    "id": "icfb93fcd",
@@ -152,5 +173,61 @@
    "ack": null
   }
  ],
- "history": []
+ "history": [
+  {
+   "at": "2026-12-09T09:22:21+00:00",
+   "action": "ack",
+   "issue": "ic6d93b9c",
+   "by": "Steven McConnon",
+   "result": "acknowledged"
+  },
+  {
+   "at": "2026-12-09T09:22:23+00:00",
+   "action": "ack",
+   "issue": "i35c29f6b",
+   "by": "Steven McConnon",
+   "result": "acknowledged"
+  },
+  {
+   "at": "2026-12-09T09:22:24+00:00",
+   "action": "ack",
+   "issue": "i85931c05",
+   "by": "Steven McConnon",
+   "result": "acknowledged"
+  },
+  {
+   "at": "2026-12-09T09:22:25+00:00",
+   "action": "ack",
+   "issue": "i2924644e",
+   "by": "Steven McConnon",
+   "result": "acknowledged"
+  },
+  {
+   "at": "2026-12-09T09:22:27+00:00",
+   "action": "ack",
+   "issue": "ie3a0bd29",
+   "by": "Steven McConnon",
+   "result": "acknowledged"
+  },
+  {
+   "at": "2026-12-09T09:22:28+00:00",
+   "action": "ack",
+   "issue": "i4f2a4fac",
+   "by": "Steven McConnon",
+   "result": "acknowledged"
+  },
+  {
+   "at": "2026-12-09T09:22:30+00:00",
+   "action": "ack",
+   "issue": "i72ee4027",
+   "by": "Steven McConnon",
+   "result": "acknowledged"
+  },
+  {
+   "at": "2026-12-09T09:22:31+00:00",
+   "action": "finalize",
+   "by": "Steven McConnon",
+   "result": "approved"
+  }
+ ]
 }
