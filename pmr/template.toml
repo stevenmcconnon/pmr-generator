@@ -91,6 +91,8 @@ page = true
 [text]
 no_manager_report = "No manager report was supplied for this Fund for the Quarter. Commentary is therefore limited to the flash-derived role, market value, return and dollar contribution above; no asset-level drivers are reported for the Fund this Quarter."
 no_model_commentary = "Manager commentary for this Fund was not generated in this run because no language model was available. The manager report is on file ({source}); the figures above are complete."
+allocation_unavailable = "The allocation-over-time exhibit is not shown this Quarter: no allocation history that could be used was found in the inputs. The gap is flagged for the reviewer."
+allocation_differs = "The history's closing figures differ from the flash's; the difference is flagged for the reviewer's confirmation."
 narrative_withheld = "This paragraph is withheld: the drafted text could not be verified against its source ({source}). The figures in this report are not affected."
 narrative_rejected = "This paragraph was removed by the reviewer."
 no_deck = "No market outlook deck was supplied for the Quarter, so no market commentary is given."

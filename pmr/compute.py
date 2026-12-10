@@ -335,16 +335,17 @@ def compute(flash: Flash, prior: Prior | None, activity: Activity | None, alloca
 
     twr = [(n, num_at(port_a, f"{n} Year|Net"), num_at(bench_a, f"{n} Year|Net")) for n in horizons]
     twr = [t for t in twr if t[1].value is not None and t[2].value is not None]
+    if absent := [f"{n}-year" for n in horizons if n not in [t[0] for t in twr]]:
+        issues.append(Issue("warning", "twr_horizon_missing", f"The flash has no {' or '.join(absent)} net return for both the "
+                            "Portfolio and the benchmark, so the Annualized Time-Weighted Return exhibit leaves it out.",
+                            "Annualized Time-Weighted Return"))
 
     allocation: list[tuple[str, Num, Num]] = []
-    matched_allocations = []
-    for series in allocations:
-        last = series[-1] if series else None
-        # History is commonly rounded to whole millions. Match both closing figures, including zero.
-        if last and last[0] == quarter.code and nav.value is not None and target.value is not None and (
-            abs(last[2].value - nav.value) <= 500_000 and abs(last[1].value - target.value) <= 500_000
-        ):
-            matched_allocations.append(series)
+    # History is commonly rounded to whole millions, so a closing figure "differs" beyond half a million.
+    differs = lambda mine, flash_num: flash_num.value is None or abs(mine.value - flash_num.value) > 500_000  # noqa: E731
+    reaching = [s for s in allocations if s and s[-1][0] == quarter.code]
+    matched_allocations = [s for s in reaching if not differs(s[-1][1], target) and not differs(s[-1][2], nav)]
+    distinct = {tuple((q, t.value, n.value) for q, t, n in s): s for s in reaching}
     if matched_allocations:
         signatures = {tuple((q, t.value, n.value) for q, t, n in series) for series in matched_allocations}
         if len(signatures) == 1:
@@ -354,6 +355,18 @@ def compute(flash: Flash, prior: Prior | None, activity: Activity | None, alloca
             issues.append(Issue("warning", "allocation_ambiguous", "Multiple allocation histories match the closing "
                                 "NAV and target but disagree on earlier figures. The exhibit is omitted.",
                                 "Allocation Over Time", needs_ack=True, sources=sources))
+    elif len(distinct) == 1:
+        # One history, and it disagrees with the flash. The matching rule exists to choose between competing files; with
+        # nothing to choose between, a disagreement is flagged for a named confirmation, not settled by dropping the exhibit.
+        allocation = reaching[0]
+        last = allocation[-1]
+        gaps = [f"{what} of ${mine.value / 1e6:,.1f}M where the flash has ${flash_num.value / 1e6:,.1f}M"
+                for what, mine, flash_num in (("target allocation", last[1], target), ("net asset value", last[2], nav))
+                if flash_num.value is not None and differs(mine, flash_num)]
+        issues.append(Issue("warning", "allocation_mismatch", f"The allocation history gives a {quarter.code} "
+                            f"{' and a '.join(gaps) or 'closing figure the flash does not report'}. The exhibit is drawn from "
+                            "the history as supplied and says so; confirm which source is right.", "Allocation Over Time",
+                            needs_ack=True, sources=[*last[1].sources, *target.sources, *last[2].sources, *nav.sources]))
     elif allocations:
         issues.append(Issue("warning", "allocation_mismatch", "No allocation history series matches the reporting quarter, "
                             "closing NAV and target allocation. The exhibit is omitted.", "Allocation Over Time"))

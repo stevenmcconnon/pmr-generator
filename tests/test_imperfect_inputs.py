@@ -132,6 +132,29 @@ def test_allocation_requires_both_closing_figures_and_withholds_a_tie(package, t
     assert not any(c["text"].startswith("allocation history:") for c in _manifest(out)["claims"])
 
 
+def test_a_lone_allocation_history_that_disagrees_with_the_flash_is_shown_and_flagged(package, tmp_path):
+    """From the 1Q26 rerun: v1 dropped the exhibit, and its section, when the only history's closing target differed."""
+    source = package / "allocation_history.xlsx"
+
+    def change(wb):
+        ws = wb.active
+        ws.cell(ws.max_row, 2).value += 25
+
+    _edit(source, change)
+    review = pipeline.start("CPERS", "4Q25", package, tmp_path / "runs")
+    out = pipeline.run_dir(tmp_path / "runs", "CPERS", "4Q25")
+    issue = next(i for i in review["issues"] if i["code"] == "allocation_mismatch")
+    assert issue["needs_ack"] and "target allocation of $521.0M where the flash has $495.6M" in issue["message"]
+    assert _decisions(out)[source.name].startswith("used as allocation: the only history")
+    text = " ".join(_pdf_text(out, review).split())
+    assert "Allocation Over Time" in text and "closing figures differ from the flash" in text
+
+    source.unlink()  # no history at all: the section stays and says so
+    review = pipeline.start("CPERS", "4Q25", package, tmp_path / "none")
+    text = " ".join(_pdf_text(pipeline.run_dir(tmp_path / "none", "CPERS", "4Q25"), review).split())
+    assert "Allocation Over Time" in text and "exhibit is not shown this Quarter" in text
+
+
 def test_two_hundred_irrelevant_files_change_nothing(golden, package, tmp_path):
     review, folder, _ = golden
     for i in range(70):

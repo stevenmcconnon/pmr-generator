@@ -1,0 +1,19 @@
+
+CPERS 1Q26 — DRAFT — ../v1_output/CPERS_1Q26/CPERS_1Q26_PMR_DRAFT.pdf
+2 blocker(s), 10 warning(s), 7 awaiting confirmation
+  i06fc54a9  warning  No allocation history series matches the reporting quarter, closing NAV and target allocation. The exhibit is omitted.
+  idf4482b8  BLOCKER  since-inception net IRR could not be read from the inputs and is printed as n/a.
+  i125b98cd  BLOCKER  net equity multiple could not be read from the inputs and is printed as n/a.
+  i98e38727  warning  Slide 6, “Forecast NOI Growth by Sector (% per year)”: 8 selected chart value(s) were left out because they could not be corroborated or fell outside the chart's axis.
+  ic6d93b9c  confirm  Confirm against slide 4 of the deck (exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by two models within tolerance): Fund Total Return (net): Latest Qtr 1.0%, 1-Yr 3.3%, 3-Yr -2.4%, 5-Yr 3.3%.
+  i35c29f6b  confirm  Confirm against slide 5 of the deck (exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance): NPI Val-Wtd Cap Rate: 25Q4 approx. 4.6%; 10-Yr Treasury Yield: 25Q4 approx. 4.2%.
+  i85931c05  confirm  Confirm against slide 6 of the deck (exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance): 2025: Residential approx. 2.2%, Industrial approx. 1.7%, Office approx. 0.6%, Retail approx. 0.2%.
+  i2924644e  confirm  Confirm against slide 7 of the deck (exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance): NPI-Industrial: 1-Yr 4.4%, 3-Yr 1.6%, 5-Yr 10.2%.
+  ie3a0bd29  confirm  Confirm against slide 8 of the deck (exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance): Cost to Own: 4Q25 $3,400; Cost to Rent: 4Q25 $2,500.
+  i4f2a4fac  confirm  Confirm against slide 9 of the deck (exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance): Appraisal Cap Rate: 25Q4 approx. 5.6%; Transaction Cap Rate: 25Q4 approx. 7.7%.
+  i72ee4027  confirm  Confirm against slide 10 of the deck (exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance): Population Growth: Austin approx. 65%, LA approx. 0%.
+  iad4a984e  warning  No manager report was found for Kestrel U.S. Real Estate Fund; the report says so and gives no narrative detail for it.
+
+Cannot be finalized yet: clear the blockers and confirm the items marked 'confirm'.
+Run folder: ../v1_output/CPERS_1Q26
+.venv/bin/python -m pmr CPERS 1Q26 --inputs ../package/inputs --out   4.90s user 0.80s system 8% cpu 1:07.06 total

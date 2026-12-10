@@ -1,0 +1,505 @@
+{
+ "version": 1,
+ "deck_sha256": "8db4c4cecd1bc56adb1afbe914042dc1473341b6147d0b063c4ae7245f4b9aac",
+ "models": {
+  "anthropic": "claude-opus-5-5",
+  "openai": "gpt-5.5",
+  "embedding": "text-embedding-3-small"
+ },
+ "readings": [
+  {
+   "slide": 4,
+   "point": {
+    "title": "U.S. Private Real Estate — Fund Total Return (net)",
+    "series": "Fund Total Return (net)",
+    "label": "Latest Qtr",
+    "value": 1.0,
+    "unit": "%",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 4,
+   "point": {
+    "title": "U.S. Private Real Estate — Fund Total Return (net)",
+    "series": "Fund Total Return (net)",
+    "label": "1-Yr",
+    "value": 3.3,
+    "unit": "%",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 4,
+   "point": {
+    "title": "U.S. Private Real Estate — Fund Total Return (net)",
+    "series": "Fund Total Return (net)",
+    "label": "3-Yr",
+    "value": -2.4,
+    "unit": "%",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 4,
+   "point": {
+    "title": "U.S. Private Real Estate — Fund Total Return (net)",
+    "series": "Fund Total Return (net)",
+    "label": "5-Yr",
+    "value": 3.3,
+    "unit": "%",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 5,
+   "point": {
+    "title": "NPI Cap Rate vs. 10-Year Treasury",
+    "series": "NPI Val-Wtd Cap Rate",
+    "label": "24Q1",
+    "value": 4.7,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 5,
+   "point": {
+    "title": "NPI Cap Rate vs. 10-Year Treasury",
+    "series": "NPI Val-Wtd Cap Rate",
+    "label": "25Q4",
+    "value": 4.6,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 5,
+   "point": {
+    "title": "NPI Cap Rate vs. 10-Year Treasury",
+    "series": "10-Yr Treasury Yield",
+    "label": "24Q1",
+    "value": 4.2,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 5,
+   "point": {
+    "title": "NPI Cap Rate vs. 10-Year Treasury",
+    "series": "10-Yr Treasury Yield",
+    "label": "25Q4",
+    "value": 4.2,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 6,
+   "point": {
+    "title": "Forecast NOI Growth by Sector (% per year)",
+    "series": "2025",
+    "label": "Residential",
+    "value": 2.2,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 6,
+   "point": {
+    "title": "Forecast NOI Growth by Sector (% per year)",
+    "series": "2025",
+    "label": "Industrial",
+    "value": 1.7,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 6,
+   "point": {
+    "title": "Forecast NOI Growth by Sector (% per year)",
+    "series": "2025",
+    "label": "Office",
+    "value": 0.6,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 6,
+   "point": {
+    "title": "Forecast NOI Growth by Sector (% per year)",
+    "series": "2025",
+    "label": "Retail",
+    "value": 0.2,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 6,
+   "point": {
+    "title": "Forecast NOI Growth by Sector (% per year)",
+    "series": "2026–27 (p.a.)",
+    "label": "Residential",
+    "value": 1.4,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 6,
+   "point": {
+    "title": "Forecast NOI Growth by Sector (% per year)",
+    "series": "2026–27 (p.a.)",
+    "label": "Industrial",
+    "value": 1.3,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 6,
+   "point": {
+    "title": "Forecast NOI Growth by Sector (% per year)",
+    "series": "2026–27 (p.a.)",
+    "label": "Office",
+    "value": 0.4,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 6,
+   "point": {
+    "title": "Forecast NOI Growth by Sector (% per year)",
+    "series": "2026–27 (p.a.)",
+    "label": "Retail",
+    "value": 0.2,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 6,
+   "point": {
+    "title": "Forecast NOI Growth by Sector (% per year)",
+    "series": "2028–30 (p.a.)",
+    "label": "Residential",
+    "value": 1.3,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 6,
+   "point": {
+    "title": "Forecast NOI Growth by Sector (% per year)",
+    "series": "2028–30 (p.a.)",
+    "label": "Industrial",
+    "value": 1.8,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 6,
+   "point": {
+    "title": "Forecast NOI Growth by Sector (% per year)",
+    "series": "2028–30 (p.a.)",
+    "label": "Office",
+    "value": 0.4,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 6,
+   "point": {
+    "title": "Forecast NOI Growth by Sector (% per year)",
+    "series": "2028–30 (p.a.)",
+    "label": "Retail",
+    "value": 0.1,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 7,
+   "point": {
+    "title": "U.S. Industrial — Total Return (net, % annualized)",
+    "series": "NPI-Industrial",
+    "label": "1-Yr",
+    "value": 4.4,
+    "unit": "%",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 7,
+   "point": {
+    "title": "U.S. Industrial — Total Return (net, % annualized)",
+    "series": "NPI-Industrial",
+    "label": "3-Yr",
+    "value": 1.6,
+    "unit": "%",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 7,
+   "point": {
+    "title": "U.S. Industrial — Total Return (net, % annualized)",
+    "series": "NPI-Industrial",
+    "label": "5-Yr",
+    "value": 10.2,
+    "unit": "%",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 7,
+   "point": {
+    "title": "U.S. Industrial — Total Return (net, % annualized)",
+    "series": "Industrial: Specialized",
+    "label": "1-Yr",
+    "value": 5.5,
+    "unit": "%",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 7,
+   "point": {
+    "title": "U.S. Industrial — Total Return (net, % annualized)",
+    "series": "Industrial: Specialized",
+    "label": "3-Yr",
+    "value": 4.0,
+    "unit": "%",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 7,
+   "point": {
+    "title": "U.S. Industrial — Total Return (net, % annualized)",
+    "series": "Industrial: Specialized",
+    "label": "5-Yr",
+    "value": 11.8,
+    "unit": "%",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 8,
+   "point": {
+    "title": "U.S. Residential — Monthly Cost to Own vs. Rent",
+    "series": "Cost to Own",
+    "label": "4Q21",
+    "value": 2350,
+    "unit": "$",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 8,
+   "point": {
+    "title": "U.S. Residential — Monthly Cost to Own vs. Rent",
+    "series": "Cost to Own",
+    "label": "4Q25",
+    "value": 3400,
+    "unit": "$",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 8,
+   "point": {
+    "title": "U.S. Residential — Monthly Cost to Own vs. Rent",
+    "series": "Cost to Rent",
+    "label": "4Q21",
+    "value": 2150,
+    "unit": "$",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 8,
+   "point": {
+    "title": "U.S. Residential — Monthly Cost to Own vs. Rent",
+    "series": "Cost to Rent",
+    "label": "4Q25",
+    "value": 2500,
+    "unit": "$",
+    "estimated": false,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 9,
+   "point": {
+    "title": "U.S. Office — Appraisal vs. Transaction Cap Rate",
+    "series": "Appraisal Cap Rate",
+    "label": "22Q1",
+    "value": 4.1,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 9,
+   "point": {
+    "title": "U.S. Office — Appraisal vs. Transaction Cap Rate",
+    "series": "Appraisal Cap Rate",
+    "label": "25Q4",
+    "value": 5.6,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 9,
+   "point": {
+    "title": "U.S. Office — Appraisal vs. Transaction Cap Rate",
+    "series": "Transaction Cap Rate",
+    "label": "22Q1",
+    "value": 4.7,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 9,
+   "point": {
+    "title": "U.S. Office — Appraisal vs. Transaction Cap Rate",
+    "series": "Transaction Cap Rate",
+    "label": "25Q4",
+    "value": 7.7,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 10,
+   "point": {
+    "title": "Retail: Population vs. Inventory Growth, 2007–2025 (%)",
+    "series": "Population Growth",
+    "label": "Austin",
+    "value": 65.0,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 10,
+   "point": {
+    "title": "Retail: Population vs. Inventory Growth, 2007–2025 (%)",
+    "series": "Population Growth",
+    "label": "LA",
+    "value": 0.0,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 10,
+   "point": {
+    "title": "Retail: Population vs. Inventory Growth, 2007–2025 (%)",
+    "series": "Retail Inventory Growth",
+    "label": "Austin",
+    "value": 30.0,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  },
+  {
+   "slide": 10,
+   "point": {
+    "title": "Retail: Population vs. Inventory Growth, 2007–2025 (%)",
+    "series": "Retail Inventory Growth",
+    "label": "LA",
+    "value": 3.0,
+    "unit": "%",
+    "estimated": true,
+    "exhibit": 1,
+    "readers": 2
+   }
+  }
+ ]
+}

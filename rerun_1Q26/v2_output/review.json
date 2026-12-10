@@ -1,0 +1,221 @@
+{
+ "status": "draft",
+ "client": "CPERS",
+ "quarter": "1Q26",
+ "pdf": "CPERS_1Q26_PMR_DRAFT.pdf",
+ "can_finalize": false,
+ "blockers": 2,
+ "warnings": 9,
+ "awaiting_confirmation": 8,
+ "issues": [
+  {
+   "id": "if503a6e3",
+   "level": "warning",
+   "code": "allocation_mismatch",
+   "message": "The allocation history gives a 1Q26 target allocation of $515.0M where the flash has $501.2M. The exhibit is drawn from the history as supplied and says so; confirm which source is right.",
+   "section": "Allocation Over Time",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "allocation_history.xlsx",
+     "sheet": "Allocation History",
+     "cell": "B10",
+     "page": null,
+     "slide": null,
+     "note": null
+    },
+    {
+     "file": "flash_1Q26.xlsx",
+     "sheet": "FundingStatus(Agg)",
+     "cell": "B5",
+     "page": null,
+     "slide": null,
+     "note": null
+    },
+    {
+     "file": "allocation_history.xlsx",
+     "sheet": "Allocation History",
+     "cell": "C10",
+     "page": null,
+     "slide": null,
+     "note": null
+    },
+    {
+     "file": "flash_1Q26.xlsx",
+     "sheet": "FundingStatus(Agg)",
+     "cell": "G35",
+     "page": null,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "idf4482b8",
+   "level": "blocker",
+   "code": "figure_missing",
+   "message": "since-inception net IRR could not be read from the inputs and is printed as n/a.",
+   "section": "Portfolio Overview",
+   "needs_ack": false,
+   "sources": [],
+   "ack": null
+  },
+  {
+   "id": "i125b98cd",
+   "level": "blocker",
+   "code": "figure_missing",
+   "message": "net equity multiple could not be read from the inputs and is printed as n/a.",
+   "section": "Portfolio Overview",
+   "needs_ack": false,
+   "sources": [],
+   "ack": null
+  },
+  {
+   "id": "ic6d93b9c",
+   "level": "warning",
+   "code": "chart_value",
+   "message": "Confirm against slide 4 of the deck (exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by two models within tolerance): Fund Total Return (net): Latest Qtr 1.0%, 1-Yr 3.3%, 3-Yr -2.4%, 5-Yr 3.3%.",
+   "section": "Market Update",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 4,
+     "note": "exhibit 1: U.S. Private Real Estate — Fund Total Return (net); read from the image by two models within tolerance"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "i35c29f6b",
+   "level": "warning",
+   "code": "chart_value",
+   "message": "Confirm against slide 5 of the deck (exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance): NPI Val-Wtd Cap Rate: 25Q4 approx. 4.6%; 10-Yr Treasury Yield: 25Q4 approx. 4.2%.",
+   "section": "Market Update",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 5,
+     "note": "exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "i85931c05",
+   "level": "warning",
+   "code": "chart_value",
+   "message": "Confirm against slide 6 of the deck (exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance): 2025: Residential approx. 2.2%, Industrial approx. 1.7%, Office approx. 0.6%, Retail approx. 0.2%.",
+   "section": "Market Update",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 6,
+     "note": "exhibit 1: Forecast NOI Growth by Sector (% per year); read from the image by two models within tolerance"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "i2924644e",
+   "level": "warning",
+   "code": "chart_value",
+   "message": "Confirm against slide 7 of the deck (exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance): NPI-Industrial: 1-Yr 4.4%, 3-Yr 1.6%, 5-Yr 10.2%.",
+   "section": "Market Update",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 7,
+     "note": "exhibit 1: U.S. Industrial — Total Return (net, % annualized); read from the image by two models within tolerance"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "ie3a0bd29",
+   "level": "warning",
+   "code": "chart_value",
+   "message": "Confirm against slide 8 of the deck (exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance): Cost to Own: 4Q25 $3,400; Cost to Rent: 4Q25 $2,500.",
+   "section": "Market Update",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 8,
+     "note": "exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "i4f2a4fac",
+   "level": "warning",
+   "code": "chart_value",
+   "message": "Confirm against slide 9 of the deck (exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance): Appraisal Cap Rate: 25Q4 approx. 5.6%; Transaction Cap Rate: 25Q4 approx. 7.7%.",
+   "section": "Market Update",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 9,
+     "note": "exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "i72ee4027",
+   "level": "warning",
+   "code": "chart_value",
+   "message": "Confirm against slide 10 of the deck (exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance): Population Growth: Austin approx. 65%, LA approx. 0%.",
+   "section": "Market Update",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 10,
+     "note": "exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "iad4a984e",
+   "level": "warning",
+   "code": "document_missing",
+   "message": "No manager report was found for Kestrel U.S. Real Estate Fund; the report says so and gives no narrative detail for it.",
+   "section": "Strategic Portfolio",
+   "needs_ack": false,
+   "sources": [],
+   "ack": null
+  }
+ ],
+ "can_undo": false,
+ "can_redo": false,
+ "history": []
+}

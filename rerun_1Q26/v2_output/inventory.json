@@ -1,0 +1,118 @@
+{
+ "client_requested": "CPERS",
+ "client_resolved": "Cascadia Public Employees' Retirement System",
+ "client_code": "CPERS",
+ "client_evidence": [
+  "prior_pmr_4Q25.pdf defines (\"CPERS\") for this name",
+  "flash_1Q26.xlsx has a row labelled 'CPERS Custom Benchmark'",
+  "initials of the name in flash_1Q26.xlsx"
+ ],
+ "quarter": "1Q26",
+ "files": [
+  {
+   "file": "allocation_history.xlsx",
+   "kind": "allocation",
+   "client": null,
+   "quarter": null,
+   "decision": "used as allocation: the only history; its closing figures differ from the flash (flagged)"
+  },
+  {
+   "file": "flash_1Q26.pdf",
+   "kind": "flash_pdf",
+   "client": null,
+   "quarter": "1Q26",
+   "decision": "used as flash pdf"
+  },
+  {
+   "file": "flash_1Q26.xlsx",
+   "kind": "flash",
+   "client": "Cascadia Public Employees' Retirement System",
+   "quarter": "1Q26",
+   "decision": "used as flash"
+  },
+  {
+   "file": "ic_log_2026.xlsx",
+   "kind": "ic_log",
+   "client": null,
+   "quarter": null,
+   "decision": "used as ic log"
+  },
+  {
+   "file": "manager_reports/auburn_ridge_residential_fund_ii_1Q26.pdf",
+   "kind": "manager_report",
+   "client": null,
+   "quarter": "1Q26",
+   "decision": "used as manager report"
+  },
+  {
+   "file": "manager_reports/beacon_hill_medical_office_fund_1Q26.pdf",
+   "kind": "manager_report",
+   "client": null,
+   "quarter": "1Q26",
+   "decision": "used as manager report"
+  },
+  {
+   "file": "manager_reports/blackford_special_situations_fund_ii_1Q26.pdf",
+   "kind": "manager_report",
+   "client": null,
+   "quarter": "1Q26",
+   "decision": "used as manager report"
+  },
+  {
+   "file": "manager_reports/calder_grove_industrial_partners_1Q26.pdf",
+   "kind": "manager_report",
+   "client": null,
+   "quarter": "1Q26",
+   "decision": "used as manager report"
+  },
+  {
+   "file": "manager_reports/cornerstone_core_property_fund_1Q26.pdf",
+   "kind": "manager_report",
+   "client": null,
+   "quarter": "1Q26",
+   "decision": "used as manager report"
+  },
+  {
+   "file": "manager_reports/ironwood_value_add_fund_3_1Q26.pdf",
+   "kind": "manager_report",
+   "client": null,
+   "quarter": "1Q26",
+   "decision": "used as manager report"
+  },
+  {
+   "file": "manager_reports/redwood_logistics_trust_1Q26.pdf",
+   "kind": "manager_report",
+   "client": null,
+   "quarter": "1Q26",
+   "decision": "used as manager report"
+  },
+  {
+   "file": "manager_reports/silverline_core_plus_fund_1Q26.pdf",
+   "kind": "manager_report",
+   "client": null,
+   "quarter": "1Q26",
+   "decision": "used as manager report"
+  },
+  {
+   "file": "manager_reports/tidewater_distressed_realty_fund_1Q26.pdf",
+   "kind": "manager_report",
+   "client": null,
+   "quarter": "1Q26",
+   "decision": "used as manager report"
+  },
+  {
+   "file": "market_outlook_1Q26.pptx",
+   "kind": "deck",
+   "client": null,
+   "quarter": "1Q26",
+   "decision": "used as deck"
+  },
+  {
+   "file": "prior_pmr_4Q25.pdf",
+   "kind": "prior_pmr",
+   "client": "Cascadia Public Employees' Retirement System",
+   "quarter": "4Q25",
+   "decision": "used as prior pmr"
+  }
+ ]
+}

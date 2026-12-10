@@ -1,0 +1,452 @@
+{
+ "client": "CPERS",
+ "quarter": "1Q26",
+ "narrative": [
+  {
+   "block": "b18",
+   "paragraph": "Manager commentary, Cornerstone Core Property Fund",
+   "passages": 12,
+   "selection": "all passages (document is short)",
+   "accepted": 3,
+   "trail": [
+    "draft 1: 3 sentence(s), 1 rejected; [0] the judge found it unsupported: The passage supports that the manager reported two assets drove the result, but it does not state that this was the Fund's result or that it was in the Quarter.",
+    "draft 2: 3 sentence(s), 0 rejected"
+   ]
+  },
+  {
+   "block": "b23",
+   "paragraph": "Manager commentary, Silverline Core-Plus Fund",
+   "passages": 11,
+   "selection": "all passages (document is short)",
+   "accepted": 3,
+   "trail": [
+    "draft 1: 3 sentence(s), 0 rejected"
+   ]
+  },
+  {
+   "block": "b27",
+   "paragraph": "Manager commentary, Redwood Logistics Trust",
+   "passages": 13,
+   "selection": "all passages (document is short)",
+   "accepted": 4,
+   "trail": [
+    "draft 1: 4 sentence(s), 1 rejected; [0] the judge found it unsupported: The passage says the markdown was concentrated in two assets, but it does not state that this occurred during the Quarter or explicitly call it the Fund's valuation markdown.",
+    "draft 2: 4 sentence(s), 0 rejected"
+   ]
+  },
+  {
+   "block": "b38",
+   "paragraph": "Strategy description, Calder Grove Industrial Partners",
+   "passages": 10,
+   "selection": "all passages (document is short)",
+   "accepted": 2,
+   "trail": [
+    "draft 1: 2 sentence(s), 0 rejected"
+   ]
+  },
+  {
+   "block": "b40",
+   "paragraph": "Strategy description, Beacon Hill Medical Office Fund",
+   "passages": 10,
+   "selection": "all passages (document is short)",
+   "accepted": 2,
+   "trail": [
+    "draft 1: 2 sentence(s), 0 rejected"
+   ]
+  },
+  {
+   "block": "b42",
+   "paragraph": "Strategy description, Auburn Ridge Residential Fund II",
+   "passages": 10,
+   "selection": "all passages (document is short)",
+   "accepted": 2,
+   "trail": [
+    "draft 1: 2 sentence(s), 0 rejected"
+   ]
+  },
+  {
+   "block": "b43",
+   "paragraph": "Market Update",
+   "passages": 52,
+   "selection": "all deck text and agreed chart readings",
+   "accepted": 13,
+   "trail": [
+    "draft 1: 13 sentence(s), 0 rejected"
+   ]
+  }
+ ],
+ "models": {
+  "models": {
+   "anthropic": "claude-opus-5-5",
+   "openai": "gpt-5.5",
+   "embedding": "text-embedding-3-small"
+  },
+  "keys": {
+   "anthropic": true,
+   "openai": true
+  },
+  "calls": 32,
+  "from_cache": 0,
+  "live_calls": 32,
+  "input_tokens": 44758,
+  "output_tokens": 17531,
+  "estimated_usd": 0.3219,
+  "seconds": 187.9,
+  "log": [
+   {
+    "purpose": "read chart, slide 4",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "13afcf598418",
+    "input_tokens": 1755,
+    "output_tokens": 182,
+    "seconds": 2.68,
+    "usd": 0.0107
+   },
+   {
+    "purpose": "read chart, slide 4",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "d19ae0ee77fb",
+    "input_tokens": 1172,
+    "output_tokens": 245,
+    "seconds": 3.9
+   },
+   {
+    "purpose": "read chart, slide 5",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "82e96c700c7e",
+    "input_tokens": 1803,
+    "output_tokens": 470,
+    "seconds": 4.53,
+    "usd": 0.0166
+   },
+   {
+    "purpose": "read chart, slide 5",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "6a590492cc7b",
+    "input_tokens": 1222,
+    "output_tokens": 523,
+    "seconds": 7.09
+   },
+   {
+    "purpose": "read chart, slide 6",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "d654e034d678",
+    "input_tokens": 1803,
+    "output_tokens": 591,
+    "seconds": 5.62,
+    "usd": 0.019
+   },
+   {
+    "purpose": "read chart, slide 6",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "053cdc125e33",
+    "input_tokens": 1222,
+    "output_tokens": 417,
+    "seconds": 5.16
+   },
+   {
+    "purpose": "read chart, slide 7",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "b78127b4ecf0",
+    "input_tokens": 1755,
+    "output_tokens": 241,
+    "seconds": 2.8,
+    "usd": 0.0118
+   },
+   {
+    "purpose": "read chart, slide 7",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "bb7725a02364",
+    "input_tokens": 1172,
+    "output_tokens": 299,
+    "seconds": 3.13
+   },
+   {
+    "purpose": "read chart, slide 8",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "8c2f19e9f909",
+    "input_tokens": 1755,
+    "output_tokens": 317,
+    "seconds": 3.36,
+    "usd": 0.0134
+   },
+   {
+    "purpose": "read chart, slide 8",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "2ed57b7c3551",
+    "input_tokens": 1172,
+    "output_tokens": 335,
+    "seconds": 3.84
+   },
+   {
+    "purpose": "read chart, slide 9",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "f15d7b87d00b",
+    "input_tokens": 1803,
+    "output_tokens": 732,
+    "seconds": 6.13,
+    "usd": 0.0219
+   },
+   {
+    "purpose": "read chart, slide 9",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "bea3e9ecc02f",
+    "input_tokens": 1222,
+    "output_tokens": 1261,
+    "seconds": 12.3
+   },
+   {
+    "purpose": "read chart, slide 10",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "06c6fa4116a2",
+    "input_tokens": 1803,
+    "output_tokens": 865,
+    "seconds": 7.39,
+    "usd": 0.0245
+   },
+   {
+    "purpose": "read chart, slide 10",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "0699647497cf",
+    "input_tokens": 1222,
+    "output_tokens": 496,
+    "seconds": 5.52
+   },
+   {
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "48328e49405d",
+    "input_tokens": 1793,
+    "output_tokens": 586,
+    "seconds": 5.47,
+    "usd": 0.0189
+   },
+   {
+    "purpose": "Manager commentary, Silverline Core-Plus Fund: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "5267ae88c19c",
+    "input_tokens": 1429,
+    "output_tokens": 767,
+    "seconds": 7.26,
+    "usd": 0.0211
+   },
+   {
+    "purpose": "Manager commentary, Redwood Logistics Trust: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "8525149639ae",
+    "input_tokens": 1844,
+    "output_tokens": 644,
+    "seconds": 5.82,
+    "usd": 0.0203
+   },
+   {
+    "purpose": "Strategy description, Calder Grove Industrial Partners: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "5ae230412ac5",
+    "input_tokens": 1298,
+    "output_tokens": 367,
+    "seconds": 3.96,
+    "usd": 0.0125
+   },
+   {
+    "purpose": "Strategy description, Beacon Hill Medical Office Fund: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "9db2f12bf1b4",
+    "input_tokens": 1282,
+    "output_tokens": 489,
+    "seconds": 5.15,
+    "usd": 0.0149
+   },
+   {
+    "purpose": "Strategy description, Auburn Ridge Residential Fund II: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "84d442273e52",
+    "input_tokens": 1283,
+    "output_tokens": 314,
+    "seconds": 3.67,
+    "usd": 0.0114
+   },
+   {
+    "purpose": "Strategy description, Auburn Ridge Residential Fund II: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "ea3dbd08ba13",
+    "input_tokens": 469,
+    "output_tokens": 182,
+    "seconds": 3.21
+   },
+   {
+    "purpose": "Strategy description, Calder Grove Industrial Partners: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "8e7012a7c6a8",
+    "input_tokens": 446,
+    "output_tokens": 245,
+    "seconds": 3.81
+   },
+   {
+    "purpose": "Strategy description, Beacon Hill Medical Office Fund: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "1c2f1e90ab97",
+    "input_tokens": 434,
+    "output_tokens": 214,
+    "seconds": 3.91
+   },
+   {
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "101a36ccbf42",
+    "input_tokens": 513,
+    "output_tokens": 329,
+    "seconds": 4.7
+   },
+   {
+    "purpose": "Manager commentary, Redwood Logistics Trust: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "d1c9e5654081",
+    "input_tokens": 651,
+    "output_tokens": 639,
+    "seconds": 8.77
+   },
+   {
+    "purpose": "Market Update: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "0c3da2572c2c",
+    "input_tokens": 4163,
+    "output_tokens": 2602,
+    "seconds": 22.52,
+    "usd": 0.0687
+   },
+   {
+    "purpose": "Manager commentary, Silverline Core-Plus Fund: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "8226cdcec525",
+    "input_tokens": 654,
+    "output_tokens": 276,
+    "seconds": 4.19
+   },
+   {
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "75852681f0b0",
+    "input_tokens": 2025,
+    "output_tokens": 362,
+    "seconds": 4.1,
+    "usd": 0.0153
+   },
+   {
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "88a3c8a44e34",
+    "input_tokens": 508,
+    "output_tokens": 180,
+    "seconds": 2.85
+   },
+   {
+    "purpose": "Manager commentary, Redwood Logistics Trust: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "80de396d797f",
+    "input_tokens": 2118,
+    "output_tokens": 622,
+    "seconds": 6.08,
+    "usd": 0.0209
+   },
+   {
+    "purpose": "Manager commentary, Redwood Logistics Trust: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "f85e0dff275a",
+    "input_tokens": 704,
+    "output_tokens": 221,
+    "seconds": 3.06
+   },
+   {
+    "purpose": "Market Update: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "c13578bfbbe1",
+    "input_tokens": 2263,
+    "output_tokens": 1518,
+    "seconds": 15.93
+   }
+  ]
+ },
+ "seconds": 64.2,
+ "inputs_sha256": {
+  "allocation_history.xlsx": "076a12726b442d44a218e8be9bbe18cf2cfdcca245d5a0081940b20c89ebfe41",
+  "flash_1Q26.pdf": "df357807f15ab295f5f64f5d8145052670fa3fab452d18b4d756427809510a10",
+  "flash_1Q26.xlsx": "d8f6e97c34094ae85c62e2a3efdaed479fea25e43923c0613a8e3cb4229ae33d",
+  "ic_log_2026.xlsx": "604787b4805f3074375398cf9e40ff37071809b430bc98c799ca5971da1df4b5",
+  "manager_reports/auburn_ridge_residential_fund_ii_1Q26.pdf": "269d8fb9ef7ee274ba7b6c1b91fca3ef285b43b0c7c78b515d8db1dba2f47de2",
+  "manager_reports/beacon_hill_medical_office_fund_1Q26.pdf": "43d64e1126daf714c486099f5d364713e322aa8df932fcb2bad05f119c7c5126",
+  "manager_reports/blackford_special_situations_fund_ii_1Q26.pdf": "2bc4a409b9005a80868366a1e5a975fb8f330f3ff5e70b8c48bfd0c339a628ef",
+  "manager_reports/calder_grove_industrial_partners_1Q26.pdf": "1432b7b6eefe2263b5647e7cf3e5b9531888966d42f49bf11afb02c69a94a824",
+  "manager_reports/cornerstone_core_property_fund_1Q26.pdf": "e7f71c00bd7175993d1288968a7e8fb6ecc978a170ac33c63d289db08f44cf40",
+  "manager_reports/ironwood_value_add_fund_3_1Q26.pdf": "256f0adfc7cac3465bafd9614bbd2f5aef688d3ec1648817bb6b638c7e21e165",
+  "manager_reports/redwood_logistics_trust_1Q26.pdf": "80c18ce563c9498109314f5ec1de33ab100a47dba4109e215789c8ecb1f0b840",
+  "manager_reports/silverline_core_plus_fund_1Q26.pdf": "f9cd3a3695c9e945ac987c50bfc1f20453184bb12ed99c31a2c7b3764df0adfd",
+  "manager_reports/tidewater_distressed_realty_fund_1Q26.pdf": "844657d9edb2b4049f5f5682a0e6112a9e9e92e8677a618d480fddb247636aa3",
+  "market_outlook_1Q26.pptx": "8db4c4cecd1bc56adb1afbe914042dc1473341b6147d0b063c4ae7245f4b9aac",
+  "prior_pmr_4Q25.pdf": "7667a068e10435408a4ad000e701bc4915bc0b677780a230611251cb26b86f06"
+ },
+ "chart_evidence": {
+  "mode": "extracted"
+ },
+ "selected_inputs": [
+  "flash_1Q26.pdf",
+  "flash_1Q26.xlsx",
+  "ic_log_2026.xlsx",
+  "manager_reports/auburn_ridge_residential_fund_ii_1Q26.pdf",
+  "manager_reports/beacon_hill_medical_office_fund_1Q26.pdf",
+  "manager_reports/blackford_special_situations_fund_ii_1Q26.pdf",
+  "manager_reports/calder_grove_industrial_partners_1Q26.pdf",
+  "manager_reports/cornerstone_core_property_fund_1Q26.pdf",
+  "manager_reports/ironwood_value_add_fund_3_1Q26.pdf",
+  "manager_reports/redwood_logistics_trust_1Q26.pdf",
+  "manager_reports/silverline_core_plus_fund_1Q26.pdf",
+  "manager_reports/tidewater_distressed_realty_fund_1Q26.pdf",
+  "market_outlook_1Q26.pptx",
+  "prior_pmr_4Q25.pdf"
+ ],
+ "environment": {
+  "python": "3.12.9",
+  "platform": "Darwin",
+  "packages": {
+   "openpyxl": "3.1.5",
+   "pymupdf": "2.2",
+   "python-pptx": "1.0.2",
+   "reportlab": "5.1.3",
+   "langgraph": "1.2.25",
+   "anthropic": "2.17.0",
+   "openai": "3.65.0"
+  }
+ }
+}

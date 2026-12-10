@@ -148,6 +148,9 @@ def _load(state: State) -> State:
             reports_by_fund.setdefault(doc.fund, []).append(doc)
         else:
             inventory[rel].decision = "ignored: no unique match to a holding or commitment"
+            if match.status != "ambiguous":  # a report left unused must reach the reviewer, not only the inventory
+                issues.append(Issue("warning", "report_unmatched", f"{rel} was not tied to any holding or commitment and was "
+                                    "not used.", sources=[Source(rel)]))
     for fund, docs in reports_by_fund.items():
         if len(docs) == 1 or len({hashlib.sha256(inp.path(d.rel).read_bytes()).digest() for d in docs}) == 1:
             run.docs.append(docs[0])
@@ -180,7 +183,9 @@ def _compute(state: State) -> State:
         if info.rel not in inp.allocation:
             continue
         if info.rel == selected:
-            info.decision = "used as allocation: closing NAV and target match the flash"
+            info.decision = "used as allocation: the only history; its closing figures differ from the flash (flagged)" \
+                if any(i.code == "allocation_mismatch" for i in run.facts.issues) else \
+                "used as allocation: closing NAV and target match the flash"
         elif info.rel in conflicts:
             info.decision = "ignored: conflicting history with matching closing figures"
         else:

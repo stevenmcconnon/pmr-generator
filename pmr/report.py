@@ -150,7 +150,7 @@ def build(facts: Facts, inp: Inputs, flash: Flash, prior: Prior | None, template
         "performance": lambda: _performance(L, P, facts, template["rules"]["featured_per_category"], template),
         "activity": lambda: _activity(L, P, facts, code),
         "market": lambda: _market(L, P, facts, inp, template),
-        "allocation": lambda: _allocation(L, P, facts),
+        "allocation": lambda: _allocation(L, P, facts, template),
         "diversification": lambda: _diversification(L, facts, template),
         "compliance": lambda: _compliance(L, facts, template),
         "disclosure": lambda: [P(L.quote(prior.disclosure, "disclosure statement"), origin="prior")]
@@ -322,6 +322,9 @@ def _fund_line(L: Ledger, f: FundFacts) -> str:
     ltv = f"{L.cite(f.ltv, fmt.pct(f.ltv.value, 1), f'{f.name} LTV')} LTV" if f.ltv.value is not None else "no LTV reported"
     has_return = f.net_qtr.value is not None
     net = L.cite(f.net_qtr, fmt.pct(f.net_qtr.value), f"{f.name} quarter net return") if has_return else ""
+    if not f.roles and f.mv.value == 0:  # a fund wound down to a zero balance is not described as a holding
+        tail = f"; the flash reports a {net} net return for the Quarter on its residual balance" if has_return else ""
+        return f"<b>{f.name}</b> had no market value remaining at Quarter-end ({mv}){tail}."
     if not f.roles and not has_return:
         return (f"<b>{f.name}</b> had a market value of {mv} at Quarter-end and {ltv}; the flash reports no quarterly "
                 "return for the Fund.")
@@ -406,9 +409,9 @@ def _market(L: Ledger, P, facts: Facts, inp: Inputs, template: dict) -> list[Blo
     return out
 
 
-def _allocation(L: Ledger, P, facts: Facts) -> list[Block]:
-    if not facts.allocation:
-        return []
+def _allocation(L: Ledger, P, facts: Facts, template: dict) -> list[Block]:
+    if not facts.allocation:  # the section stays, so a missing exhibit is visible in the report and not only in the review
+        return [P(template["text"]["allocation_unavailable"], origin="template", status="unavailable")]
     n = facts.nums
     first, last = facts.allocation[0], facts.allocation[-1]
     m = lambda num, what: L.cite(num, fmt.usd_m(num.value, 0), what)  # noqa: E731
@@ -417,6 +420,8 @@ def _allocation(L: Ledger, P, facts: Facts) -> list[Block]:
             f"{m(first[1], f'target {first[0]}')} to {m(last[1], f'target {last[0]}')}. At Quarter-end the flash reports a "
             f"net asset value of {L.cite(n['nav'], fmt.usd_m(n['nav'].value), 'NAV')} against a target of "
             f"{L.cite(n['target'], fmt.usd_m(n['target'].value), 'target allocation')}.")
+    if any(i.code == "allocation_mismatch" for i in facts.issues):
+        text += " " + template["text"]["allocation_differs"]
     for code, target, nav in facts.allocation:  # the plotted points, so the chart is traceable too
         L.cite(target, fmt.usd_m(target.value, 0), f"allocation history: target {code}")
         L.cite(nav, fmt.usd_m(nav.value, 0), f"allocation history: NAV {code}")
