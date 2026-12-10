@@ -1,6 +1,6 @@
 # v2: what changed, and what else has the same shape
 
-v2 is branch `v2`, started from tag `v1`. Its output from the same inputs is in `v2_output/`. 81 tests pass.
+v2 is branch `v2`, started from tag `v1`. Its output from the same inputs is in `v2_output/`. 82 tests pass.
 
 ## The fix
 
@@ -70,4 +70,4 @@ committee log has a note on that fund for the quarter, the report quotes it.
 
 `compute.py` (allocation rule, restatement check, horizon warning), `report.py` (`_allocation`, `_fund_line`),
 `narrative.py` (`_date_exhibits`), `prior_report.py` (allocation table), `ic_log.py` (committee notes), `pipeline.py` (unmatched report warning),
-`template.toml` (four sentences), and three new tests. The committee-note quotation is checked by the 1Q26 run only; it has no test of its own yet.
+`template.toml` (four sentences), and four new tests.

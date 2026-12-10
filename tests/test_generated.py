@@ -113,3 +113,25 @@ def test_evidence_gaps_are_reported(run):
     assert expected["bystander"] not in text.split("Appendix A")[0].split("Performance Update")[1].split("Portfolio")[0]
     if expected["nav_disagrees"]:
         assert re.search(rf"check failed — {re.escape(expected['nav_disagrees'])}", messages)
+
+
+def test_a_wound_down_fund_carries_the_committee_logs_note(tmp_path, monkeypatch):
+    """From the 1Q26 rerun: a fund at a zero balance was worded as a holding, with no word that it had been terminated."""
+    import openpyxl
+    from pmr.contracts import Quarter
+
+    make_package.build("cedar", tmp_path / "inputs")
+    expected = json.loads((tmp_path / "inputs" / "expected.json").read_text(encoding="utf-8"))
+    fund, quarter = expected["zero_nav"][0], Quarter.parse(expected["quarter"])
+    log = next((tmp_path / "inputs").glob(f"ic_log_{quarter.year}.xlsx"))
+    wb = openpyxl.load_workbook(log)
+    ws = wb.active
+    ws.append([9999, quarter.end, "AC", "Monitoring", expected["code"], fund, "Note final wind-down of the Fund", None, "A. B.", "approved", None])
+    wb.save(log)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    review = pipeline.start(expected["code"], expected["quarter"], tmp_path / "inputs", tmp_path / "runs")
+    with pymupdf.open(pipeline.run_dir(tmp_path / "runs", expected["code"], expected["quarter"]) / review["pdf"]) as doc:
+        text = " ".join(" ".join(pg.get_text().split()) for pg in doc)
+    assert f"{fund} had no market value remaining at Quarter-end" in text
+    assert 'records: "Note final wind-down of the Fund"' in text
