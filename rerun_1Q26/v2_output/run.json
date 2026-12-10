@@ -138,23 +138,23 @@
    },
    {
     "purpose": "read chart, slide 7",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "bb7725a02364",
-    "cached": true
-   },
-   {
-    "purpose": "read chart, slide 7",
     "provider": "anthropic",
     "model": "claude-opus-5-5",
     "request": "b78127b4ecf0",
     "cached": true
    },
    {
-    "purpose": "read chart, slide 9",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "f15d7b87d00b",
+    "purpose": "read chart, slide 7",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "bb7725a02364",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 8",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "2ed57b7c3551",
     "cached": true
    },
    {
@@ -165,10 +165,10 @@
     "cached": true
    },
    {
-    "purpose": "read chart, slide 8",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "2ed57b7c3551",
+    "purpose": "read chart, slide 9",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "f15d7b87d00b",
     "cached": true
    },
    {
@@ -228,10 +228,10 @@
     "cached": true
    },
    {
-    "purpose": "Manager commentary, Redwood Logistics Trust: judge",
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "6591888ffafb",
+    "request": "7e981a58ab67",
     "cached": true
    },
    {
@@ -256,10 +256,10 @@
     "cached": true
    },
    {
-    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
+    "purpose": "Manager commentary, Redwood Logistics Trust: judge",
     "provider": "openai",
     "model": "gpt-5.5",
-    "request": "7e981a58ab67",
+    "request": "6591888ffafb",
     "cached": true
    },
    {
@@ -270,10 +270,24 @@
     "cached": true
    },
    {
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "a6bd11d3320a",
+    "cached": true
+   },
+   {
     "purpose": "Market Update: write",
     "provider": "anthropic",
     "model": "claude-opus-5-5",
     "request": "0c3da2572c2c",
+    "cached": true
+   },
+   {
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "91803fd7c389",
     "cached": true
    },
    {
@@ -291,20 +305,6 @@
     "cached": true
    },
    {
-    "purpose": "Market Update: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "94570f122727",
-    "cached": true
-   },
-   {
-    "purpose": "Manager commentary, Cornerstone Core Property Fund: write",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "a6bd11d3320a",
-    "cached": true
-   },
-   {
     "purpose": "Manager commentary, Redwood Logistics Trust: judge",
     "provider": "openai",
     "model": "gpt-5.5",
@@ -312,17 +312,17 @@
     "cached": true
    },
    {
+    "purpose": "Market Update: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "94570f122727",
+    "cached": true
+   },
+   {
     "purpose": "Market Update: write",
     "provider": "anthropic",
     "model": "claude-opus-5-5",
     "request": "bc84bf976fff",
-    "cached": true
-   },
-   {
-    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "91803fd7c389",
     "cached": true
    },
    {

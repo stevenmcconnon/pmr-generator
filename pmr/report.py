@@ -187,13 +187,19 @@ def _overview(L: Ledger, P, facts: Facts, prior: Prior | None, code: str) -> lis
         when = "approved during the Quarter" if new_open == n_open else \
             f"approved by the Investment Committee ({_word(new_open)} of them during the Quarter)"
         split = f"{funded} funded and carried in the flash, plus {opened} {when} that had not closed by Quarter-end"
+    irr = L.cite(n["irr"], fmt.pct(n["irr"].value, 1), "since-inception net IRR")
+    multiple = L.cite(n["multiple"], fmt.mult(n["multiple"].value), "net equity multiple")
+    absent = [what for what, num in (("since-inception net IRR", n["irr"]), ("net equity multiple", n["multiple"])) if num.value is None]
+    # A figure the flash does not carry is named as unreported, not printed mid-sentence as "n/a".
+    since = (f"The flash for the Quarter does not report the {' or the '.join(absent)}; "
+             f"{'it is' if len(absent) == 1 else 'they are'} shown as {fmt.MISSING} below and flagged for the reviewer."
+             if absent else
+             f"The funded investments have generated a since-inception net IRR of {irr} and a {multiple} net equity multiple.")
     p1 = (f"{intro} Since inception, approximately "
           f"{L.cite(n['committed_or_approved'], fmt.usd_bn(n['committed_or_approved'].value), 'committed or approved')} "
           f"has been committed or approved for commitment across "
           f"{L.cite(n['n_positions'], fmt.count(n['n_positions'].value), 'individual investment positions')} individual "
-          f"investment positions — {split}. The funded investments have generated a since-inception net IRR of "
-          f"{L.cite(n['irr'], fmt.pct(n['irr'].value, 1), 'since-inception net IRR')} and a "
-          f"{L.cite(n['multiple'], fmt.mult(n['multiple'].value), 'net equity multiple')} net equity multiple.").strip()
+          f"investment positions — {split}. {since}").strip()
 
     share = n["target_share"]
     share_pct = Num(share.value * 100 if share.value is not None else None, share.sources, "allocation share × 100")

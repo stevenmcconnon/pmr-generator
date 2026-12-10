@@ -26,6 +26,8 @@ histories are still withheld. Where no usable history exists, the section stays 
 - Tidewater's line now reads "had no market value remaining at Quarter-end ($0.0M); the flash reports a 5.25% net
   return for the Quarter on its residual balance. The Investment Committee log for the Quarter records: 'Note
   completion of final wind-down and termination of the Fund'." The quotation is a claim tied to its log cell.
+- The overview no longer reads "a since-inception net IRR of n/a". It says the flash does not report the two figures,
+  that they are shown as n/a below, and that they are flagged for the reviewer.
 - Review: 9 items to confirm (v1 had 7) and one new warning for the dated exhibits.
 - Every other figure is identical: same funds, roles, totals, compliance results and 19 chart values. The two blockers
   for the IRR and the multiple remain, correctly, so v2 is also held at draft. Narrative wording differs, as it does
