@@ -138,9 +138,23 @@
    },
    {
     "purpose": "read chart, slide 7",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "bb7725a02364",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 7",
     "provider": "anthropic",
     "model": "claude-opus-5-5",
     "request": "b78127b4ecf0",
+    "cached": true
+   },
+   {
+    "purpose": "read chart, slide 9",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "f15d7b87d00b",
     "cached": true
    },
    {
@@ -151,24 +165,10 @@
     "cached": true
    },
    {
-    "purpose": "read chart, slide 7",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "bb7725a02364",
-    "cached": true
-   },
-   {
     "purpose": "read chart, slide 8",
     "provider": "openai",
     "model": "gpt-5.5",
     "request": "2ed57b7c3551",
-    "cached": true
-   },
-   {
-    "purpose": "read chart, slide 9",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "f15d7b87d00b",
     "cached": true
    },
    {
@@ -228,31 +228,10 @@
     "cached": true
    },
    {
-    "purpose": "Manager commentary, Silverline Core-Plus Fund: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "0e7751f75905",
-    "cached": true
-   },
-   {
-    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "7e981a58ab67",
-    "cached": true
-   },
-   {
     "purpose": "Manager commentary, Redwood Logistics Trust: judge",
     "provider": "openai",
     "model": "gpt-5.5",
     "request": "6591888ffafb",
-    "cached": true
-   },
-   {
-    "purpose": "Strategy description, Calder Grove Industrial Partners: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "18c56db1ee3b",
     "cached": true
    },
    {
@@ -270,17 +249,24 @@
     "cached": true
    },
    {
-    "purpose": "Manager commentary, Redwood Logistics Trust: write",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "c11486e7da0a",
+    "purpose": "Manager commentary, Silverline Core-Plus Fund: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "0e7751f75905",
     "cached": true
    },
    {
-    "purpose": "Manager commentary, Cornerstone Core Property Fund: write",
-    "provider": "anthropic",
-    "model": "claude-opus-5-5",
-    "request": "a6bd11d3320a",
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "7e981a58ab67",
+    "cached": true
+   },
+   {
+    "purpose": "Strategy description, Calder Grove Industrial Partners: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "18c56db1ee3b",
     "cached": true
    },
    {
@@ -291,24 +277,17 @@
     "cached": true
    },
    {
+    "purpose": "Manager commentary, Redwood Logistics Trust: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "c11486e7da0a",
+    "cached": true
+   },
+   {
     "purpose": "Strategy description, Auburn Ridge Residential Fund II: judge",
     "provider": "openai",
     "model": "gpt-5.5",
     "request": "a00c82b86067",
-    "cached": true
-   },
-   {
-    "purpose": "Manager commentary, Redwood Logistics Trust: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "8bf573d0e4eb",
-    "cached": true
-   },
-   {
-    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
-    "provider": "openai",
-    "model": "gpt-5.5",
-    "request": "91803fd7c389",
     "cached": true
    },
    {
@@ -319,10 +298,31 @@
     "cached": true
    },
    {
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: write",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "request": "a6bd11d3320a",
+    "cached": true
+   },
+   {
+    "purpose": "Manager commentary, Redwood Logistics Trust: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "8bf573d0e4eb",
+    "cached": true
+   },
+   {
     "purpose": "Market Update: write",
     "provider": "anthropic",
     "model": "claude-opus-5-5",
     "request": "bc84bf976fff",
+    "cached": true
+   },
+   {
+    "purpose": "Manager commentary, Cornerstone Core Property Fund: judge",
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "request": "91803fd7c389",
     "cached": true
    },
    {

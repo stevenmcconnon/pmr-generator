@@ -12,7 +12,7 @@
   the two CPERS approvals dated after quarter-end: $539.8M across 17 positions (14 in the flash plus 3).
 - **Selection and figures.** I recomputed the roles by hand: Cornerstone +$1,825,000 (largest contributor and
   position), Kestrel +$1,147,000, Redwood −$950,000 (also second-largest position), Silverline −$316,000. All 92
-  footing checks and 9 cross-document checks pass; all 600 claims carry a source.
+  footing checks and 9 cross-document checks pass and all 600 claims carry a source (`manifest.json`).
 - **Missing evidence.** Kestrel is featured and has no manager report; the report says so and invents nothing.
 - **Charts.** The deck's seven images are byte-identical to 4Q25's, and the 19 values v1 stated equal the 19 it stated in its own 4Q25 run.
 

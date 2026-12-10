@@ -3222,6 +3222,28 @@
   {
    "id": "c110",
    "section": "Tactical and Special Situations Portfolio",
+   "kind": "ic_log",
+   "text": "Tidewater Distressed Realty Fund: committee log note",
+   "value": null,
+   "sources": [
+    {
+     "file": "ic_log_2026.xlsx",
+     "sheet": "Log ",
+     "cell": "G7",
+     "page": null,
+     "slide": null,
+     "note": null,
+     "locator": "ic_log_2026.xlsx · Log !G7"
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "Note completion of final wind-down and termination of the Fund",
+   "page": 6
+  },
+  {
+   "id": "c111",
+   "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III market value",
    "value": 11315969.0,
@@ -3242,7 +3264,7 @@
    "page": 6
   },
   {
-   "id": "c111",
+   "id": "c112",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III LTV",
@@ -3264,7 +3286,7 @@
    "page": 6
   },
   {
-   "id": "c112",
+   "id": "c113",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III quarter net return",
@@ -3286,7 +3308,7 @@
    "page": 6
   },
   {
-   "id": "c113",
+   "id": "c114",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V market value",
@@ -3308,7 +3330,7 @@
    "page": 6
   },
   {
-   "id": "c114",
+   "id": "c115",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V LTV",
@@ -3330,7 +3352,7 @@
    "page": 6
   },
   {
-   "id": "c115",
+   "id": "c116",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V quarter net return",
@@ -3352,7 +3374,7 @@
    "page": 6
   },
   {
-   "id": "c116",
+   "id": "c117",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II market value",
@@ -3374,7 +3396,7 @@
    "page": 6
   },
   {
-   "id": "c117",
+   "id": "c118",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II LTV",
@@ -3396,7 +3418,7 @@
    "page": 6
   },
   {
-   "id": "c118",
+   "id": "c119",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II quarter net return",
@@ -3418,7 +3440,7 @@
    "page": 6
   },
   {
-   "id": "c119",
+   "id": "c120",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Northgate Logistics Partners market value",
@@ -3440,7 +3462,7 @@
    "page": 6
   },
   {
-   "id": "c120",
+   "id": "c121",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Northgate Logistics Partners LTV",
@@ -3462,7 +3484,7 @@
    "page": 6
   },
   {
-   "id": "c121",
+   "id": "c122",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Northgate Logistics Partners quarter net return",
@@ -3484,7 +3506,7 @@
    "page": 6
   },
   {
-   "id": "c122",
+   "id": "c123",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV market value",
@@ -3506,7 +3528,7 @@
    "page": 6
   },
   {
-   "id": "c123",
+   "id": "c124",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV LTV",
@@ -3528,7 +3550,7 @@
    "page": 6
   },
   {
-   "id": "c124",
+   "id": "c125",
    "section": "Tactical and Special Situations Portfolio",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV quarter net return",
@@ -3550,7 +3572,7 @@
    "page": 6
   },
   {
-   "id": "c125",
+   "id": "c126",
    "section": "Recent Investment Activity",
    "kind": "template",
    "text": "whether the new commitments are carried in the flash",
@@ -3716,7 +3738,7 @@
    "page": 7
   },
   {
-   "id": "c126",
+   "id": "c127",
    "section": "Recent Investment Activity",
    "kind": "ic_log",
    "text": "new commitments",
@@ -3756,7 +3778,7 @@
    "page": 7
   },
   {
-   "id": "c127",
+   "id": "c128",
    "section": "Recent Investment Activity",
    "kind": "ic_log",
    "text": "Calder Grove Industrial Partners commitment",
@@ -3778,7 +3800,7 @@
    "page": 7
   },
   {
-   "id": "c128",
+   "id": "c129",
    "section": "Recent Investment Activity",
    "kind": "ic_log",
    "text": "Calder Grove Industrial Partners approval date 2026-01-20",
@@ -3800,7 +3822,7 @@
    "page": 7
   },
   {
-   "id": "c129",
+   "id": "c130",
    "section": "Recent Investment Activity",
    "kind": "ic_log",
    "text": "Beacon Hill Medical Office Fund commitment",
@@ -3822,7 +3844,7 @@
    "page": 7
   },
   {
-   "id": "c130",
+   "id": "c131",
    "section": "Recent Investment Activity",
    "kind": "ic_log",
    "text": "Beacon Hill Medical Office Fund approval date 2026-02-17",
@@ -3844,7 +3866,7 @@
    "page": 7
   },
   {
-   "id": "c131",
+   "id": "c132",
    "section": "Recent Investment Activity",
    "kind": "ic_log",
    "text": "Auburn Ridge Residential Fund II commitment",
@@ -3866,7 +3888,7 @@
    "page": 7
   },
   {
-   "id": "c132",
+   "id": "c133",
    "section": "Recent Investment Activity",
    "kind": "ic_log",
    "text": "Auburn Ridge Residential Fund II approval date 2026-03-10",
@@ -3888,7 +3910,7 @@
    "page": 7
   },
   {
-   "id": "c133",
+   "id": "c134",
    "section": "Market Update",
    "kind": "flash",
    "text": "Industrial share",
@@ -3910,7 +3932,7 @@
    "page": 7
   },
   {
-   "id": "c134",
+   "id": "c135",
    "section": "Market Update",
    "kind": "flash",
    "text": "Apartment share",
@@ -3932,7 +3954,7 @@
    "page": 7
   },
   {
-   "id": "c135",
+   "id": "c136",
    "section": "Market Update",
    "kind": "flash",
    "text": "Other share",
@@ -3954,7 +3976,7 @@
    "page": null
   },
   {
-   "id": "c136",
+   "id": "c137",
    "section": "Market Update",
    "kind": "flash",
    "text": "Retail share",
@@ -3976,7 +3998,7 @@
    "page": null
   },
   {
-   "id": "c137",
+   "id": "c138",
    "section": "Market Update",
    "kind": "flash",
    "text": "Office share",
@@ -3998,7 +4020,7 @@
    "page": null
   },
   {
-   "id": "c138",
+   "id": "c139",
    "section": "Market Update",
    "kind": "flash",
    "text": "Hotel share",
@@ -4020,7 +4042,7 @@
    "page": null
   },
   {
-   "id": "c139",
+   "id": "c140",
    "section": "Market Update",
    "kind": "template",
    "text": "market figures are not the client benchmark",
@@ -4042,7 +4064,7 @@
    "page": 7
   },
   {
-   "id": "c140",
+   "id": "c141",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "NAV 1Q24",
@@ -4064,7 +4086,7 @@
    "page": 8
   },
   {
-   "id": "c141",
+   "id": "c142",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "NAV 1Q26",
@@ -4086,7 +4108,7 @@
    "page": 8
   },
   {
-   "id": "c142",
+   "id": "c143",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "target 1Q24",
@@ -4108,7 +4130,7 @@
    "page": 8
   },
   {
-   "id": "c143",
+   "id": "c144",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "target 1Q26",
@@ -4130,7 +4152,7 @@
    "page": 8
   },
   {
-   "id": "c144",
+   "id": "c145",
    "section": "Allocation Over Time",
    "kind": "flash",
    "text": "NAV",
@@ -4152,7 +4174,7 @@
    "page": 8
   },
   {
-   "id": "c145",
+   "id": "c146",
    "section": "Allocation Over Time",
    "kind": "flash",
    "text": "target allocation",
@@ -4174,7 +4196,7 @@
    "page": 8
   },
   {
-   "id": "c146",
+   "id": "c147",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: target 1Q24",
@@ -4196,7 +4218,7 @@
    "page": null
   },
   {
-   "id": "c147",
+   "id": "c148",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: NAV 1Q24",
@@ -4218,7 +4240,7 @@
    "page": null
   },
   {
-   "id": "c148",
+   "id": "c149",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: target 2Q24",
@@ -4240,7 +4262,7 @@
    "page": null
   },
   {
-   "id": "c149",
+   "id": "c150",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: NAV 2Q24",
@@ -4262,7 +4284,7 @@
    "page": null
   },
   {
-   "id": "c150",
+   "id": "c151",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: target 3Q24",
@@ -4284,7 +4306,7 @@
    "page": null
   },
   {
-   "id": "c151",
+   "id": "c152",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: NAV 3Q24",
@@ -4306,7 +4328,7 @@
    "page": null
   },
   {
-   "id": "c152",
+   "id": "c153",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: target 4Q24",
@@ -4328,7 +4350,7 @@
    "page": null
   },
   {
-   "id": "c153",
+   "id": "c154",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: NAV 4Q24",
@@ -4350,7 +4372,7 @@
    "page": null
   },
   {
-   "id": "c154",
+   "id": "c155",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: target 1Q25",
@@ -4372,7 +4394,7 @@
    "page": null
   },
   {
-   "id": "c155",
+   "id": "c156",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: NAV 1Q25",
@@ -4394,7 +4416,7 @@
    "page": null
   },
   {
-   "id": "c156",
+   "id": "c157",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: target 2Q25",
@@ -4416,7 +4438,7 @@
    "page": null
   },
   {
-   "id": "c157",
+   "id": "c158",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: NAV 2Q25",
@@ -4438,7 +4460,7 @@
    "page": null
   },
   {
-   "id": "c158",
+   "id": "c159",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: target 3Q25",
@@ -4460,7 +4482,7 @@
    "page": null
   },
   {
-   "id": "c159",
+   "id": "c160",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: NAV 3Q25",
@@ -4482,7 +4504,7 @@
    "page": null
   },
   {
-   "id": "c160",
+   "id": "c161",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: target 4Q25",
@@ -4504,7 +4526,7 @@
    "page": null
   },
   {
-   "id": "c161",
+   "id": "c162",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: NAV 4Q25",
@@ -4526,7 +4548,7 @@
    "page": null
   },
   {
-   "id": "c162",
+   "id": "c163",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: target 1Q26",
@@ -4548,7 +4570,7 @@
    "page": null
   },
   {
-   "id": "c163",
+   "id": "c164",
    "section": "Allocation Over Time",
    "kind": "computed",
    "text": "allocation history: NAV 1Q26",
@@ -4570,7 +4592,7 @@
    "page": null
   },
   {
-   "id": "c164",
+   "id": "c165",
    "section": "Diversification",
    "kind": "flash",
    "text": "Apartment share",
@@ -4592,7 +4614,7 @@
    "page": 9
   },
   {
-   "id": "c165",
+   "id": "c166",
    "section": "Diversification",
    "kind": "flash",
    "text": "Office share",
@@ -4614,7 +4636,7 @@
    "page": 9
   },
   {
-   "id": "c166",
+   "id": "c167",
    "section": "Diversification",
    "kind": "flash",
    "text": "Industrial share",
@@ -4636,7 +4658,7 @@
    "page": 9
   },
   {
-   "id": "c167",
+   "id": "c168",
    "section": "Diversification",
    "kind": "flash",
    "text": "Retail share",
@@ -4658,7 +4680,7 @@
    "page": 9
   },
   {
-   "id": "c168",
+   "id": "c169",
    "section": "Diversification",
    "kind": "flash",
    "text": "Hotel share",
@@ -4680,7 +4702,7 @@
    "page": 9
   },
   {
-   "id": "c169",
+   "id": "c170",
    "section": "Diversification",
    "kind": "flash",
    "text": "Other share",
@@ -4702,7 +4724,7 @@
    "page": 9
   },
   {
-   "id": "c170",
+   "id": "c171",
    "section": "Diversification",
    "kind": "flash",
    "text": "Southeast share",
@@ -4724,7 +4746,7 @@
    "page": null
   },
   {
-   "id": "c171",
+   "id": "c172",
    "section": "Diversification",
    "kind": "flash",
    "text": "Pacific share",
@@ -4746,7 +4768,7 @@
    "page": null
   },
   {
-   "id": "c172",
+   "id": "c173",
    "section": "Diversification",
    "kind": "flash",
    "text": "Ex-US share",
@@ -4768,7 +4790,7 @@
    "page": null
   },
   {
-   "id": "c173",
+   "id": "c174",
    "section": "Diversification",
    "kind": "flash",
    "text": "Mideast share",
@@ -4790,7 +4812,7 @@
    "page": null
   },
   {
-   "id": "c174",
+   "id": "c175",
    "section": "Diversification",
    "kind": "flash",
    "text": "Northeast share",
@@ -4812,7 +4834,7 @@
    "page": null
   },
   {
-   "id": "c175",
+   "id": "c176",
    "section": "Diversification",
    "kind": "flash",
    "text": "Mountain share",
@@ -4834,7 +4856,7 @@
    "page": null
   },
   {
-   "id": "c176",
+   "id": "c177",
    "section": "Diversification",
    "kind": "flash",
    "text": "Southwest share",
@@ -4856,7 +4878,7 @@
    "page": null
   },
   {
-   "id": "c177",
+   "id": "c178",
    "section": "Diversification",
    "kind": "flash",
    "text": "East North Central share",
@@ -4878,7 +4900,7 @@
    "page": null
   },
   {
-   "id": "c178",
+   "id": "c179",
    "section": "Diversification",
    "kind": "flash",
    "text": "Various-US share",
@@ -4900,7 +4922,7 @@
    "page": null
   },
   {
-   "id": "c179",
+   "id": "c180",
    "section": "Diversification",
    "kind": "flash",
    "text": "West North Central share",
@@ -4922,7 +4944,7 @@
    "page": null
   },
   {
-   "id": "c180",
+   "id": "c181",
    "section": "Diversification",
    "kind": "flash",
    "text": "look-through Ex-US exposure",
@@ -4944,7 +4966,7 @@
    "page": 9
   },
   {
-   "id": "c181",
+   "id": "c182",
    "section": "Diversification",
    "kind": "flash",
    "text": "fund-level Ex-US exposure",
@@ -4966,7 +4988,7 @@
    "page": 9
   },
   {
-   "id": "c182",
+   "id": "c183",
    "section": "Compliance",
    "kind": "flash",
    "text": "largest sector concentration",
@@ -4988,7 +5010,7 @@
    "page": 10
   },
   {
-   "id": "c183",
+   "id": "c184",
    "section": "Compliance",
    "kind": "prior_report",
    "text": "limit for Style / sector concentration",
@@ -5010,7 +5032,7 @@
    "page": 10
   },
   {
-   "id": "c184",
+   "id": "c185",
    "section": "Compliance",
    "kind": "flash",
    "text": "fund-level Ex-US exposure",
@@ -5032,7 +5054,7 @@
    "page": 10
   },
   {
-   "id": "c185",
+   "id": "c186",
    "section": "Compliance",
    "kind": "prior_report",
    "text": "limit for Location diversification",
@@ -5054,7 +5076,7 @@
    "page": 10
   },
   {
-   "id": "c186",
+   "id": "c187",
    "section": "Compliance",
    "kind": "flash",
    "text": "strategic LTV",
@@ -5076,7 +5098,7 @@
    "page": 10
   },
   {
-   "id": "c187",
+   "id": "c188",
    "section": "Compliance",
    "kind": "flash",
    "text": "tactical LTV",
@@ -5098,7 +5120,7 @@
    "page": 10
   },
   {
-   "id": "c188",
+   "id": "c189",
    "section": "Compliance",
    "kind": "prior_report",
    "text": "limit for Leverage (loan-to-value)",
@@ -5120,7 +5142,7 @@
    "page": 10
   },
   {
-   "id": "c189",
+   "id": "c190",
    "section": "Compliance",
    "kind": "flash",
    "text": "one-year net return",
@@ -5142,7 +5164,7 @@
    "page": 10
   },
   {
-   "id": "c190",
+   "id": "c191",
    "section": "Compliance",
    "kind": "flash",
    "text": "benchmark one-year net return",
@@ -5164,7 +5186,7 @@
    "page": 10
   },
   {
-   "id": "c191",
+   "id": "c192",
    "section": "Compliance",
    "kind": "prior_report",
    "text": "limit for Return objective",
@@ -5186,7 +5208,7 @@
    "page": 10
   },
   {
-   "id": "c192",
+   "id": "c193",
    "section": "Compliance",
    "kind": "template",
    "text": "how leverage is reported",
@@ -5217,7 +5239,7 @@
    "page": 10
   },
   {
-   "id": "c193",
+   "id": "c194",
    "section": "Disclosure Statements",
    "kind": "prior_report",
    "text": "disclosure statement",
@@ -5239,7 +5261,7 @@
    "page": 10
   },
   {
-   "id": "c194",
+   "id": "c195",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Total Plan Assets",
@@ -5261,7 +5283,7 @@
    "page": 11
   },
   {
-   "id": "c195",
+   "id": "c196",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Allocation",
@@ -5283,7 +5305,7 @@
    "page": 11
   },
   {
-   "id": "c196",
+   "id": "c197",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Market Value",
@@ -5305,7 +5327,7 @@
    "page": 11
   },
   {
-   "id": "c197",
+   "id": "c198",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Unfunded Commitments",
@@ -5327,7 +5349,7 @@
    "page": 11
   },
   {
-   "id": "c198",
+   "id": "c199",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Remaining Allocation",
@@ -5349,7 +5371,7 @@
    "page": 11
   },
   {
-   "id": "c199",
+   "id": "c200",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "summary Quarter (%)|TGRS",
@@ -5371,7 +5393,7 @@
    "page": 11
   },
   {
-   "id": "c200",
+   "id": "c201",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "summary Quarter (%)|TNET",
@@ -5393,7 +5415,7 @@
    "page": 11
   },
   {
-   "id": "c201",
+   "id": "c202",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "summary 1 Year (%)|TGRS",
@@ -5415,7 +5437,7 @@
    "page": 11
   },
   {
-   "id": "c202",
+   "id": "c203",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "summary 1 Year (%)|TNET",
@@ -5437,7 +5459,7 @@
    "page": 11
   },
   {
-   "id": "c203",
+   "id": "c204",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "summary 3 Year (%)|TGRS",
@@ -5459,7 +5481,7 @@
    "page": 11
   },
   {
-   "id": "c204",
+   "id": "c205",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "summary 3 Year (%)|TNET",
@@ -5481,7 +5503,7 @@
    "page": 11
   },
   {
-   "id": "c205",
+   "id": "c206",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "summary 5 Year (%)|TGRS",
@@ -5503,7 +5525,7 @@
    "page": 11
   },
   {
-   "id": "c206",
+   "id": "c207",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Vintage",
@@ -5525,7 +5547,7 @@
    "page": 11
   },
   {
-   "id": "c207",
+   "id": "c208",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Commitment",
@@ -5547,7 +5569,7 @@
    "page": 11
   },
   {
-   "id": "c208",
+   "id": "c209",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Funded",
@@ -5569,7 +5591,7 @@
    "page": 11
   },
   {
-   "id": "c209",
+   "id": "c210",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Unfunded",
@@ -5591,7 +5613,7 @@
    "page": 11
   },
   {
-   "id": "c210",
+   "id": "c211",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Capital Returned",
@@ -5613,7 +5635,7 @@
    "page": 11
   },
   {
-   "id": "c211",
+   "id": "c212",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Market Value ($)",
@@ -5635,7 +5657,7 @@
    "page": 11
   },
   {
-   "id": "c212",
+   "id": "c213",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Market Value (%)",
@@ -5657,7 +5679,7 @@
    "page": 11
   },
   {
-   "id": "c213",
+   "id": "c214",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Vintage",
@@ -5679,7 +5701,7 @@
    "page": 11
   },
   {
-   "id": "c214",
+   "id": "c215",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Commitment",
@@ -5701,7 +5723,7 @@
    "page": 11
   },
   {
-   "id": "c215",
+   "id": "c216",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Funded",
@@ -5723,7 +5745,7 @@
    "page": 11
   },
   {
-   "id": "c216",
+   "id": "c217",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Unfunded",
@@ -5745,7 +5767,7 @@
    "page": 11
   },
   {
-   "id": "c217",
+   "id": "c218",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Capital Returned",
@@ -5767,7 +5789,7 @@
    "page": 11
   },
   {
-   "id": "c218",
+   "id": "c219",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Market Value ($)",
@@ -5789,7 +5811,7 @@
    "page": 11
   },
   {
-   "id": "c219",
+   "id": "c220",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Market Value (%)",
@@ -5811,7 +5833,7 @@
    "page": 11
   },
   {
-   "id": "c220",
+   "id": "c221",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Vintage",
@@ -5833,7 +5855,7 @@
    "page": 11
   },
   {
-   "id": "c221",
+   "id": "c222",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Commitment",
@@ -5855,7 +5877,7 @@
    "page": 11
   },
   {
-   "id": "c222",
+   "id": "c223",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Funded",
@@ -5877,7 +5899,7 @@
    "page": 11
   },
   {
-   "id": "c223",
+   "id": "c224",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Unfunded",
@@ -5899,7 +5921,7 @@
    "page": 11
   },
   {
-   "id": "c224",
+   "id": "c225",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Capital Returned",
@@ -5921,7 +5943,7 @@
    "page": 11
   },
   {
-   "id": "c225",
+   "id": "c226",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Market Value ($)",
@@ -5943,7 +5965,7 @@
    "page": 11
   },
   {
-   "id": "c226",
+   "id": "c227",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Market Value (%)",
@@ -5965,7 +5987,7 @@
    "page": 11
   },
   {
-   "id": "c227",
+   "id": "c228",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Vintage",
@@ -5987,7 +6009,7 @@
    "page": 11
   },
   {
-   "id": "c228",
+   "id": "c229",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Commitment",
@@ -6009,7 +6031,7 @@
    "page": 11
   },
   {
-   "id": "c229",
+   "id": "c230",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Funded",
@@ -6031,7 +6053,7 @@
    "page": 11
   },
   {
-   "id": "c230",
+   "id": "c231",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Unfunded",
@@ -6053,7 +6075,7 @@
    "page": 11
   },
   {
-   "id": "c231",
+   "id": "c232",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Capital Returned",
@@ -6075,7 +6097,7 @@
    "page": 11
   },
   {
-   "id": "c232",
+   "id": "c233",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Market Value ($)",
@@ -6097,7 +6119,7 @@
    "page": 11
   },
   {
-   "id": "c233",
+   "id": "c234",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Market Value (%)",
@@ -6119,7 +6141,7 @@
    "page": 11
   },
   {
-   "id": "c234",
+   "id": "c235",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Vintage",
@@ -6141,7 +6163,7 @@
    "page": 11
   },
   {
-   "id": "c235",
+   "id": "c236",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Commitment",
@@ -6163,7 +6185,7 @@
    "page": 11
   },
   {
-   "id": "c236",
+   "id": "c237",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Funded",
@@ -6185,7 +6207,7 @@
    "page": 11
   },
   {
-   "id": "c237",
+   "id": "c238",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Unfunded",
@@ -6207,7 +6229,7 @@
    "page": 11
   },
   {
-   "id": "c238",
+   "id": "c239",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Capital Returned",
@@ -6229,7 +6251,7 @@
    "page": 11
   },
   {
-   "id": "c239",
+   "id": "c240",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Market Value ($)",
@@ -6251,7 +6273,7 @@
    "page": 11
   },
   {
-   "id": "c240",
+   "id": "c241",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Market Value (%)",
@@ -6273,7 +6295,7 @@
    "page": 11
   },
   {
-   "id": "c241",
+   "id": "c242",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Vintage",
@@ -6295,7 +6317,7 @@
    "page": 11
   },
   {
-   "id": "c242",
+   "id": "c243",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Commitment",
@@ -6317,7 +6339,7 @@
    "page": 11
   },
   {
-   "id": "c243",
+   "id": "c244",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Funded",
@@ -6339,7 +6361,7 @@
    "page": 11
   },
   {
-   "id": "c244",
+   "id": "c245",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Unfunded",
@@ -6361,7 +6383,7 @@
    "page": 11
   },
   {
-   "id": "c245",
+   "id": "c246",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Capital Returned",
@@ -6383,7 +6405,7 @@
    "page": 11
   },
   {
-   "id": "c246",
+   "id": "c247",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Market Value ($)",
@@ -6405,7 +6427,7 @@
    "page": 11
   },
   {
-   "id": "c247",
+   "id": "c248",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Market Value (%)",
@@ -6427,7 +6449,7 @@
    "page": 11
   },
   {
-   "id": "c248",
+   "id": "c249",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Vintage",
@@ -6449,7 +6471,7 @@
    "page": 11
   },
   {
-   "id": "c249",
+   "id": "c250",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Commitment",
@@ -6471,7 +6493,7 @@
    "page": 11
   },
   {
-   "id": "c250",
+   "id": "c251",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Funded",
@@ -6493,7 +6515,7 @@
    "page": 11
   },
   {
-   "id": "c251",
+   "id": "c252",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Unfunded",
@@ -6515,7 +6537,7 @@
    "page": 11
   },
   {
-   "id": "c252",
+   "id": "c253",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Capital Returned",
@@ -6537,7 +6559,7 @@
    "page": 11
   },
   {
-   "id": "c253",
+   "id": "c254",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Market Value ($)",
@@ -6559,7 +6581,7 @@
    "page": 11
   },
   {
-   "id": "c254",
+   "id": "c255",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Market Value (%)",
@@ -6581,7 +6603,7 @@
    "page": 11
   },
   {
-   "id": "c255",
+   "id": "c256",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Vintage",
@@ -6603,7 +6625,7 @@
    "page": 11
   },
   {
-   "id": "c256",
+   "id": "c257",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Commitment",
@@ -6625,7 +6647,7 @@
    "page": 11
   },
   {
-   "id": "c257",
+   "id": "c258",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Funded",
@@ -6647,7 +6669,7 @@
    "page": 11
   },
   {
-   "id": "c258",
+   "id": "c259",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Unfunded",
@@ -6669,7 +6691,7 @@
    "page": 11
   },
   {
-   "id": "c259",
+   "id": "c260",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Capital Returned",
@@ -6691,7 +6713,7 @@
    "page": 11
   },
   {
-   "id": "c260",
+   "id": "c261",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Market Value ($)",
@@ -6713,7 +6735,7 @@
    "page": 11
   },
   {
-   "id": "c261",
+   "id": "c262",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Market Value (%)",
@@ -6735,7 +6757,7 @@
    "page": 11
   },
   {
-   "id": "c262",
+   "id": "c263",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Commitment",
@@ -6757,7 +6779,7 @@
    "page": 11
   },
   {
-   "id": "c263",
+   "id": "c264",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Funded",
@@ -6779,7 +6801,7 @@
    "page": 11
   },
   {
-   "id": "c264",
+   "id": "c265",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Unfunded",
@@ -6801,7 +6823,7 @@
    "page": 11
   },
   {
-   "id": "c265",
+   "id": "c266",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Capital Returned",
@@ -6823,7 +6845,7 @@
    "page": 11
   },
   {
-   "id": "c266",
+   "id": "c267",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Market Value ($)",
@@ -6845,7 +6867,7 @@
    "page": 11
   },
   {
-   "id": "c267",
+   "id": "c268",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Market Value (%)",
@@ -6867,7 +6889,7 @@
    "page": 11
   },
   {
-   "id": "c268",
+   "id": "c269",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Vintage",
@@ -6889,7 +6911,7 @@
    "page": 11
   },
   {
-   "id": "c269",
+   "id": "c270",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Commitment",
@@ -6911,7 +6933,7 @@
    "page": 11
   },
   {
-   "id": "c270",
+   "id": "c271",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Funded",
@@ -6933,7 +6955,7 @@
    "page": 11
   },
   {
-   "id": "c271",
+   "id": "c272",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Unfunded",
@@ -6955,7 +6977,7 @@
    "page": 11
   },
   {
-   "id": "c272",
+   "id": "c273",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Capital Returned",
@@ -6977,7 +6999,7 @@
    "page": 11
   },
   {
-   "id": "c273",
+   "id": "c274",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Market Value ($)",
@@ -6999,7 +7021,7 @@
    "page": 11
   },
   {
-   "id": "c274",
+   "id": "c275",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Market Value (%)",
@@ -7021,7 +7043,7 @@
    "page": 11
   },
   {
-   "id": "c275",
+   "id": "c276",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Vintage",
@@ -7043,7 +7065,7 @@
    "page": 11
   },
   {
-   "id": "c276",
+   "id": "c277",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Commitment",
@@ -7065,7 +7087,7 @@
    "page": 11
   },
   {
-   "id": "c277",
+   "id": "c278",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Funded",
@@ -7087,7 +7109,7 @@
    "page": 11
   },
   {
-   "id": "c278",
+   "id": "c279",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Unfunded",
@@ -7109,7 +7131,7 @@
    "page": 11
   },
   {
-   "id": "c279",
+   "id": "c280",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Capital Returned",
@@ -7131,7 +7153,7 @@
    "page": 11
   },
   {
-   "id": "c280",
+   "id": "c281",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Market Value ($)",
@@ -7153,7 +7175,7 @@
    "page": 11
   },
   {
-   "id": "c281",
+   "id": "c282",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Market Value (%)",
@@ -7175,7 +7197,7 @@
    "page": 11
   },
   {
-   "id": "c282",
+   "id": "c283",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Vintage",
@@ -7197,7 +7219,7 @@
    "page": 11
   },
   {
-   "id": "c283",
+   "id": "c284",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Commitment",
@@ -7219,7 +7241,7 @@
    "page": 11
   },
   {
-   "id": "c284",
+   "id": "c285",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Funded",
@@ -7241,7 +7263,7 @@
    "page": 11
   },
   {
-   "id": "c285",
+   "id": "c286",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Unfunded",
@@ -7263,7 +7285,7 @@
    "page": 11
   },
   {
-   "id": "c286",
+   "id": "c287",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Capital Returned",
@@ -7285,7 +7307,7 @@
    "page": 11
   },
   {
-   "id": "c287",
+   "id": "c288",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Market Value ($)",
@@ -7307,7 +7329,7 @@
    "page": 11
   },
   {
-   "id": "c288",
+   "id": "c289",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Market Value (%)",
@@ -7329,7 +7351,7 @@
    "page": 11
   },
   {
-   "id": "c289",
+   "id": "c290",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Vintage",
@@ -7351,7 +7373,7 @@
    "page": 11
   },
   {
-   "id": "c290",
+   "id": "c291",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Commitment",
@@ -7373,7 +7395,7 @@
    "page": 11
   },
   {
-   "id": "c291",
+   "id": "c292",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Funded",
@@ -7395,7 +7417,7 @@
    "page": 11
   },
   {
-   "id": "c292",
+   "id": "c293",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Unfunded",
@@ -7417,7 +7439,7 @@
    "page": 11
   },
   {
-   "id": "c293",
+   "id": "c294",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Capital Returned",
@@ -7439,7 +7461,7 @@
    "page": 11
   },
   {
-   "id": "c294",
+   "id": "c295",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Market Value ($)",
@@ -7461,7 +7483,7 @@
    "page": 11
   },
   {
-   "id": "c295",
+   "id": "c296",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Market Value (%)",
@@ -7483,7 +7505,7 @@
    "page": 11
   },
   {
-   "id": "c296",
+   "id": "c297",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Vintage",
@@ -7505,7 +7527,7 @@
    "page": 11
   },
   {
-   "id": "c297",
+   "id": "c298",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Commitment",
@@ -7527,7 +7549,7 @@
    "page": 11
   },
   {
-   "id": "c298",
+   "id": "c299",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Funded",
@@ -7549,7 +7571,7 @@
    "page": 11
   },
   {
-   "id": "c299",
+   "id": "c300",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Unfunded",
@@ -7571,7 +7593,7 @@
    "page": 11
   },
   {
-   "id": "c300",
+   "id": "c301",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Capital Returned",
@@ -7593,7 +7615,7 @@
    "page": 11
   },
   {
-   "id": "c301",
+   "id": "c302",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Market Value ($)",
@@ -7615,7 +7637,7 @@
    "page": 11
   },
   {
-   "id": "c302",
+   "id": "c303",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Market Value (%)",
@@ -7637,7 +7659,7 @@
    "page": 11
   },
   {
-   "id": "c303",
+   "id": "c304",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Vintage",
@@ -7659,7 +7681,7 @@
    "page": 11
   },
   {
-   "id": "c304",
+   "id": "c305",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Commitment",
@@ -7681,7 +7703,7 @@
    "page": 11
   },
   {
-   "id": "c305",
+   "id": "c306",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Funded",
@@ -7703,7 +7725,7 @@
    "page": 11
   },
   {
-   "id": "c306",
+   "id": "c307",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Unfunded",
@@ -7725,7 +7747,7 @@
    "page": 11
   },
   {
-   "id": "c307",
+   "id": "c308",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Capital Returned",
@@ -7747,7 +7769,7 @@
    "page": 11
   },
   {
-   "id": "c308",
+   "id": "c309",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Market Value ($)",
@@ -7769,7 +7791,7 @@
    "page": 11
   },
   {
-   "id": "c309",
+   "id": "c310",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Market Value (%)",
@@ -7791,7 +7813,7 @@
    "page": 11
   },
   {
-   "id": "c310",
+   "id": "c311",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Commitment",
@@ -7813,7 +7835,7 @@
    "page": 11
   },
   {
-   "id": "c311",
+   "id": "c312",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Funded",
@@ -7835,7 +7857,7 @@
    "page": 11
   },
   {
-   "id": "c312",
+   "id": "c313",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Unfunded",
@@ -7857,7 +7879,7 @@
    "page": 11
   },
   {
-   "id": "c313",
+   "id": "c314",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Capital Returned",
@@ -7879,7 +7901,7 @@
    "page": 11
   },
   {
-   "id": "c314",
+   "id": "c315",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Market Value ($)",
@@ -7901,7 +7923,7 @@
    "page": 11
   },
   {
-   "id": "c315",
+   "id": "c316",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Market Value (%)",
@@ -7923,7 +7945,7 @@
    "page": 11
   },
   {
-   "id": "c316",
+   "id": "c317",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Commitment",
@@ -7945,7 +7967,7 @@
    "page": 11
   },
   {
-   "id": "c317",
+   "id": "c318",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Funded",
@@ -7967,7 +7989,7 @@
    "page": 11
   },
   {
-   "id": "c318",
+   "id": "c319",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Unfunded",
@@ -7989,7 +8011,7 @@
    "page": 11
   },
   {
-   "id": "c319",
+   "id": "c320",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Capital Returned",
@@ -8011,7 +8033,7 @@
    "page": 11
   },
   {
-   "id": "c320",
+   "id": "c321",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Market Value ($)",
@@ -8033,7 +8055,7 @@
    "page": 11
   },
   {
-   "id": "c321",
+   "id": "c322",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Market Value (%)",
@@ -8055,7 +8077,7 @@
    "page": 11
   },
   {
-   "id": "c322",
+   "id": "c323",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Beginning MV",
@@ -8077,7 +8099,7 @@
    "page": 11
   },
   {
-   "id": "c323",
+   "id": "c324",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Distrib.",
@@ -8099,7 +8121,7 @@
    "page": 11
   },
   {
-   "id": "c324",
+   "id": "c325",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Withdrawals",
@@ -8121,7 +8143,7 @@
    "page": 11
   },
   {
-   "id": "c325",
+   "id": "c326",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Income",
@@ -8143,7 +8165,7 @@
    "page": 11
   },
   {
-   "id": "c326",
+   "id": "c327",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Fees",
@@ -8165,7 +8187,7 @@
    "page": 11
   },
   {
-   "id": "c327",
+   "id": "c328",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Apprec.",
@@ -8187,7 +8209,7 @@
    "page": 11
   },
   {
-   "id": "c328",
+   "id": "c329",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Ending MV",
@@ -8209,7 +8231,7 @@
    "page": 11
   },
   {
-   "id": "c329",
+   "id": "c330",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund LTV",
@@ -8231,7 +8253,7 @@
    "page": 11
   },
   {
-   "id": "c330",
+   "id": "c331",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Beginning MV",
@@ -8253,7 +8275,7 @@
    "page": 11
   },
   {
-   "id": "c331",
+   "id": "c332",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Contrib.",
@@ -8275,7 +8297,7 @@
    "page": 11
   },
   {
-   "id": "c332",
+   "id": "c333",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Distrib.",
@@ -8297,7 +8319,7 @@
    "page": 11
   },
   {
-   "id": "c333",
+   "id": "c334",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Withdrawals",
@@ -8319,7 +8341,7 @@
    "page": 11
   },
   {
-   "id": "c334",
+   "id": "c335",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Income",
@@ -8341,7 +8363,7 @@
    "page": 11
   },
   {
-   "id": "c335",
+   "id": "c336",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Fees",
@@ -8363,7 +8385,7 @@
    "page": 11
   },
   {
-   "id": "c336",
+   "id": "c337",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Apprec.",
@@ -8385,7 +8407,7 @@
    "page": 11
   },
   {
-   "id": "c337",
+   "id": "c338",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Ending MV",
@@ -8407,7 +8429,7 @@
    "page": 11
   },
   {
-   "id": "c338",
+   "id": "c339",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust LTV",
@@ -8429,7 +8451,7 @@
    "page": 11
   },
   {
-   "id": "c339",
+   "id": "c340",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Beginning MV",
@@ -8451,7 +8473,7 @@
    "page": 11
   },
   {
-   "id": "c340",
+   "id": "c341",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Distrib.",
@@ -8473,7 +8495,7 @@
    "page": 11
   },
   {
-   "id": "c341",
+   "id": "c342",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Withdrawals",
@@ -8495,7 +8517,7 @@
    "page": 11
   },
   {
-   "id": "c342",
+   "id": "c343",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Income",
@@ -8517,7 +8539,7 @@
    "page": 11
   },
   {
-   "id": "c343",
+   "id": "c344",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Fees",
@@ -8539,7 +8561,7 @@
    "page": 11
   },
   {
-   "id": "c344",
+   "id": "c345",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Apprec.",
@@ -8561,7 +8583,7 @@
    "page": 11
   },
   {
-   "id": "c345",
+   "id": "c346",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Ending MV",
@@ -8583,7 +8605,7 @@
    "page": 11
   },
   {
-   "id": "c346",
+   "id": "c347",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners LTV",
@@ -8605,7 +8627,7 @@
    "page": 11
   },
   {
-   "id": "c347",
+   "id": "c348",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Beginning MV",
@@ -8627,7 +8649,7 @@
    "page": 11
   },
   {
-   "id": "c348",
+   "id": "c349",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Distrib.",
@@ -8649,7 +8671,7 @@
    "page": 11
   },
   {
-   "id": "c349",
+   "id": "c350",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Withdrawals",
@@ -8671,7 +8693,7 @@
    "page": 11
   },
   {
-   "id": "c350",
+   "id": "c351",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Income",
@@ -8693,7 +8715,7 @@
    "page": 11
   },
   {
-   "id": "c351",
+   "id": "c352",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Fees",
@@ -8715,7 +8737,7 @@
    "page": 11
   },
   {
-   "id": "c352",
+   "id": "c353",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Apprec.",
@@ -8737,7 +8759,7 @@
    "page": 11
   },
   {
-   "id": "c353",
+   "id": "c354",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Ending MV",
@@ -8759,7 +8781,7 @@
    "page": 11
   },
   {
-   "id": "c354",
+   "id": "c355",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund LTV",
@@ -8781,7 +8803,7 @@
    "page": 11
   },
   {
-   "id": "c355",
+   "id": "c356",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Beginning MV",
@@ -8803,7 +8825,7 @@
    "page": 11
   },
   {
-   "id": "c356",
+   "id": "c357",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Distrib.",
@@ -8825,7 +8847,7 @@
    "page": 11
   },
   {
-   "id": "c357",
+   "id": "c358",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Withdrawals",
@@ -8847,7 +8869,7 @@
    "page": 11
   },
   {
-   "id": "c358",
+   "id": "c359",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Income",
@@ -8869,7 +8891,7 @@
    "page": 11
   },
   {
-   "id": "c359",
+   "id": "c360",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Fees",
@@ -8891,7 +8913,7 @@
    "page": 11
   },
   {
-   "id": "c360",
+   "id": "c361",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Apprec.",
@@ -8913,7 +8935,7 @@
    "page": 11
   },
   {
-   "id": "c361",
+   "id": "c362",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Ending MV",
@@ -8935,7 +8957,7 @@
    "page": 11
   },
   {
-   "id": "c362",
+   "id": "c363",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund LTV",
@@ -8957,7 +8979,7 @@
    "page": 11
   },
   {
-   "id": "c363",
+   "id": "c364",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Beginning MV",
@@ -8979,7 +9001,7 @@
    "page": 11
   },
   {
-   "id": "c364",
+   "id": "c365",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Distrib.",
@@ -9001,7 +9023,7 @@
    "page": 11
   },
   {
-   "id": "c365",
+   "id": "c366",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Withdrawals",
@@ -9023,7 +9045,7 @@
    "page": 11
   },
   {
-   "id": "c366",
+   "id": "c367",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Income",
@@ -9045,7 +9067,7 @@
    "page": 11
   },
   {
-   "id": "c367",
+   "id": "c368",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Fees",
@@ -9067,7 +9089,7 @@
    "page": 11
   },
   {
-   "id": "c368",
+   "id": "c369",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Apprec.",
@@ -9089,7 +9111,7 @@
    "page": 11
   },
   {
-   "id": "c369",
+   "id": "c370",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Ending MV",
@@ -9111,7 +9133,7 @@
    "page": 11
   },
   {
-   "id": "c370",
+   "id": "c371",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund LTV",
@@ -9133,7 +9155,7 @@
    "page": 11
   },
   {
-   "id": "c371",
+   "id": "c372",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Beginning MV",
@@ -9155,7 +9177,7 @@
    "page": 11
   },
   {
-   "id": "c372",
+   "id": "c373",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Distrib.",
@@ -9177,7 +9199,7 @@
    "page": 11
   },
   {
-   "id": "c373",
+   "id": "c374",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Withdrawals",
@@ -9199,7 +9221,7 @@
    "page": 11
   },
   {
-   "id": "c374",
+   "id": "c375",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Income",
@@ -9221,7 +9243,7 @@
    "page": 11
   },
   {
-   "id": "c375",
+   "id": "c376",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Fees",
@@ -9243,7 +9265,7 @@
    "page": 11
   },
   {
-   "id": "c376",
+   "id": "c377",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Apprec.",
@@ -9265,7 +9287,7 @@
    "page": 11
   },
   {
-   "id": "c377",
+   "id": "c378",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Ending MV",
@@ -9287,7 +9309,7 @@
    "page": 11
   },
   {
-   "id": "c378",
+   "id": "c379",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust LTV",
@@ -9309,7 +9331,7 @@
    "page": 11
   },
   {
-   "id": "c379",
+   "id": "c380",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Beginning MV",
@@ -9331,7 +9353,7 @@
    "page": 12
   },
   {
-   "id": "c380",
+   "id": "c381",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Contrib.",
@@ -9353,7 +9375,7 @@
    "page": 12
   },
   {
-   "id": "c381",
+   "id": "c382",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Distrib.",
@@ -9375,7 +9397,7 @@
    "page": 12
   },
   {
-   "id": "c382",
+   "id": "c383",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Withdrawals",
@@ -9397,7 +9419,7 @@
    "page": 12
   },
   {
-   "id": "c383",
+   "id": "c384",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Income",
@@ -9419,7 +9441,7 @@
    "page": 12
   },
   {
-   "id": "c384",
+   "id": "c385",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Fees",
@@ -9441,7 +9463,7 @@
    "page": 12
   },
   {
-   "id": "c385",
+   "id": "c386",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Apprec.",
@@ -9463,7 +9485,7 @@
    "page": 12
   },
   {
-   "id": "c386",
+   "id": "c387",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Ending MV",
@@ -9485,7 +9507,7 @@
    "page": 12
   },
   {
-   "id": "c387",
+   "id": "c388",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund LTV",
@@ -9507,7 +9529,7 @@
    "page": 12
   },
   {
-   "id": "c388",
+   "id": "c389",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Beginning MV",
@@ -9529,7 +9551,7 @@
    "page": 12
   },
   {
-   "id": "c389",
+   "id": "c390",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Contrib.",
@@ -9551,7 +9573,7 @@
    "page": 12
   },
   {
-   "id": "c390",
+   "id": "c391",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Distrib.",
@@ -9573,7 +9595,7 @@
    "page": 12
   },
   {
-   "id": "c391",
+   "id": "c392",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Withdrawals",
@@ -9595,7 +9617,7 @@
    "page": 12
   },
   {
-   "id": "c392",
+   "id": "c393",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Income",
@@ -9617,7 +9639,7 @@
    "page": 12
   },
   {
-   "id": "c393",
+   "id": "c394",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Fees",
@@ -9639,7 +9661,7 @@
    "page": 12
   },
   {
-   "id": "c394",
+   "id": "c395",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Apprec.",
@@ -9661,7 +9683,7 @@
    "page": 12
   },
   {
-   "id": "c395",
+   "id": "c396",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Ending MV",
@@ -9683,7 +9705,7 @@
    "page": 12
   },
   {
-   "id": "c396",
+   "id": "c397",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments LTV",
@@ -9705,7 +9727,7 @@
    "page": 12
   },
   {
-   "id": "c397",
+   "id": "c398",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Beginning MV",
@@ -9727,7 +9749,7 @@
    "page": 12
   },
   {
-   "id": "c398",
+   "id": "c399",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Distrib.",
@@ -9749,7 +9771,7 @@
    "page": 12
   },
   {
-   "id": "c399",
+   "id": "c400",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Withdrawals",
@@ -9771,7 +9793,7 @@
    "page": 12
   },
   {
-   "id": "c400",
+   "id": "c401",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Income",
@@ -9793,7 +9815,7 @@
    "page": 12
   },
   {
-   "id": "c401",
+   "id": "c402",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Fees",
@@ -9815,7 +9837,7 @@
    "page": 12
   },
   {
-   "id": "c402",
+   "id": "c403",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Apprec.",
@@ -9837,7 +9859,7 @@
    "page": 12
   },
   {
-   "id": "c403",
+   "id": "c404",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Ending MV",
@@ -9859,7 +9881,7 @@
    "page": 12
   },
   {
-   "id": "c404",
+   "id": "c405",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund LTV",
@@ -9881,7 +9903,7 @@
    "page": 12
   },
   {
-   "id": "c405",
+   "id": "c406",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Beginning MV",
@@ -9903,7 +9925,7 @@
    "page": 12
   },
   {
-   "id": "c406",
+   "id": "c407",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Distrib.",
@@ -9925,7 +9947,7 @@
    "page": 12
   },
   {
-   "id": "c407",
+   "id": "c408",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Withdrawals",
@@ -9947,7 +9969,7 @@
    "page": 12
   },
   {
-   "id": "c408",
+   "id": "c409",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Income",
@@ -9969,7 +9991,7 @@
    "page": 12
   },
   {
-   "id": "c409",
+   "id": "c410",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Fees",
@@ -9991,7 +10013,7 @@
    "page": 12
   },
   {
-   "id": "c410",
+   "id": "c411",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Apprec.",
@@ -10013,7 +10035,7 @@
    "page": 12
   },
   {
-   "id": "c411",
+   "id": "c412",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Ending MV",
@@ -10035,7 +10057,7 @@
    "page": 12
   },
   {
-   "id": "c412",
+   "id": "c413",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III LTV",
@@ -10057,7 +10079,7 @@
    "page": 12
   },
   {
-   "id": "c413",
+   "id": "c414",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Beginning MV",
@@ -10079,7 +10101,7 @@
    "page": 12
   },
   {
-   "id": "c414",
+   "id": "c415",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Distrib.",
@@ -10101,7 +10123,7 @@
    "page": 12
   },
   {
-   "id": "c415",
+   "id": "c416",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Withdrawals",
@@ -10123,7 +10145,7 @@
    "page": 12
   },
   {
-   "id": "c416",
+   "id": "c417",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Income",
@@ -10145,7 +10167,7 @@
    "page": 12
   },
   {
-   "id": "c417",
+   "id": "c418",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Fees",
@@ -10167,7 +10189,7 @@
    "page": 12
   },
   {
-   "id": "c418",
+   "id": "c419",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Apprec.",
@@ -10189,7 +10211,7 @@
    "page": 12
   },
   {
-   "id": "c419",
+   "id": "c420",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Ending MV",
@@ -10211,7 +10233,7 @@
    "page": 12
   },
   {
-   "id": "c420",
+   "id": "c421",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V LTV",
@@ -10233,7 +10255,7 @@
    "page": 12
   },
   {
-   "id": "c421",
+   "id": "c422",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Beginning MV",
@@ -10255,7 +10277,7 @@
    "page": 12
   },
   {
-   "id": "c422",
+   "id": "c423",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Distrib.",
@@ -10277,7 +10299,7 @@
    "page": 12
   },
   {
-   "id": "c423",
+   "id": "c424",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Withdrawals",
@@ -10299,7 +10321,7 @@
    "page": 12
   },
   {
-   "id": "c424",
+   "id": "c425",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Income",
@@ -10321,7 +10343,7 @@
    "page": 12
   },
   {
-   "id": "c425",
+   "id": "c426",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Fees",
@@ -10343,7 +10365,7 @@
    "page": 12
   },
   {
-   "id": "c426",
+   "id": "c427",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Apprec.",
@@ -10365,7 +10387,7 @@
    "page": 12
   },
   {
-   "id": "c427",
+   "id": "c428",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Ending MV",
@@ -10387,7 +10409,7 @@
    "page": 12
   },
   {
-   "id": "c428",
+   "id": "c429",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II LTV",
@@ -10409,7 +10431,7 @@
    "page": 12
   },
   {
-   "id": "c429",
+   "id": "c430",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Beginning MV",
@@ -10431,7 +10453,7 @@
    "page": 12
   },
   {
-   "id": "c430",
+   "id": "c431",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Contrib.",
@@ -10453,7 +10475,7 @@
    "page": 12
   },
   {
-   "id": "c431",
+   "id": "c432",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Distrib.",
@@ -10475,7 +10497,7 @@
    "page": 12
   },
   {
-   "id": "c432",
+   "id": "c433",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Withdrawals",
@@ -10497,7 +10519,7 @@
    "page": 12
   },
   {
-   "id": "c433",
+   "id": "c434",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Income",
@@ -10519,7 +10541,7 @@
    "page": 12
   },
   {
-   "id": "c434",
+   "id": "c435",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Fees",
@@ -10541,7 +10563,7 @@
    "page": 12
   },
   {
-   "id": "c435",
+   "id": "c436",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Apprec.",
@@ -10563,7 +10585,7 @@
    "page": 12
   },
   {
-   "id": "c436",
+   "id": "c437",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Ending MV",
@@ -10585,7 +10607,7 @@
    "page": 12
   },
   {
-   "id": "c437",
+   "id": "c438",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners LTV",
@@ -10607,7 +10629,7 @@
    "page": 12
   },
   {
-   "id": "c438",
+   "id": "c439",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Beginning MV",
@@ -10629,7 +10651,7 @@
    "page": 12
   },
   {
-   "id": "c439",
+   "id": "c440",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Contrib.",
@@ -10651,7 +10673,7 @@
    "page": 12
   },
   {
-   "id": "c440",
+   "id": "c441",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Distrib.",
@@ -10673,7 +10695,7 @@
    "page": 12
   },
   {
-   "id": "c441",
+   "id": "c442",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Withdrawals",
@@ -10695,7 +10717,7 @@
    "page": 12
   },
   {
-   "id": "c442",
+   "id": "c443",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Income",
@@ -10717,7 +10739,7 @@
    "page": 12
   },
   {
-   "id": "c443",
+   "id": "c444",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Fees",
@@ -10739,7 +10761,7 @@
    "page": 12
   },
   {
-   "id": "c444",
+   "id": "c445",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Apprec.",
@@ -10761,7 +10783,7 @@
    "page": 12
   },
   {
-   "id": "c445",
+   "id": "c446",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Ending MV",
@@ -10783,7 +10805,7 @@
    "page": 12
   },
   {
-   "id": "c446",
+   "id": "c447",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV LTV",
@@ -10805,7 +10827,7 @@
    "page": 12
   },
   {
-   "id": "c447",
+   "id": "c448",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Beginning MV",
@@ -10827,7 +10849,7 @@
    "page": 12
   },
   {
-   "id": "c448",
+   "id": "c449",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Contrib.",
@@ -10849,7 +10871,7 @@
    "page": 12
   },
   {
-   "id": "c449",
+   "id": "c450",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Distrib.",
@@ -10871,7 +10893,7 @@
    "page": 12
   },
   {
-   "id": "c450",
+   "id": "c451",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Withdrawals",
@@ -10893,7 +10915,7 @@
    "page": 12
   },
   {
-   "id": "c451",
+   "id": "c452",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Income",
@@ -10915,7 +10937,7 @@
    "page": 12
   },
   {
-   "id": "c452",
+   "id": "c453",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Fees",
@@ -10937,7 +10959,7 @@
    "page": 12
   },
   {
-   "id": "c453",
+   "id": "c454",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Apprec.",
@@ -10959,7 +10981,7 @@
    "page": 12
   },
   {
-   "id": "c454",
+   "id": "c455",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Ending MV",
@@ -10981,7 +11003,7 @@
    "page": 12
   },
   {
-   "id": "c455",
+   "id": "c456",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments LTV",
@@ -11003,7 +11025,7 @@
    "page": 12
   },
   {
-   "id": "c456",
+   "id": "c457",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Beginning MV",
@@ -11025,7 +11047,7 @@
    "page": 12
   },
   {
-   "id": "c457",
+   "id": "c458",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Contrib.",
@@ -11047,7 +11069,7 @@
    "page": 12
   },
   {
-   "id": "c458",
+   "id": "c459",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Distrib.",
@@ -11069,7 +11091,7 @@
    "page": 12
   },
   {
-   "id": "c459",
+   "id": "c460",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Withdrawals",
@@ -11091,7 +11113,7 @@
    "page": 12
   },
   {
-   "id": "c460",
+   "id": "c461",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Income",
@@ -11113,7 +11135,7 @@
    "page": 12
   },
   {
-   "id": "c461",
+   "id": "c462",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Fees",
@@ -11135,7 +11157,7 @@
    "page": 12
   },
   {
-   "id": "c462",
+   "id": "c463",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Apprec.",
@@ -11157,7 +11179,7 @@
    "page": 12
   },
   {
-   "id": "c463",
+   "id": "c464",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Ending MV",
@@ -11179,7 +11201,7 @@
    "page": 12
   },
   {
-   "id": "c464",
+   "id": "c465",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments LTV",
@@ -11201,7 +11223,7 @@
    "page": 12
   },
   {
-   "id": "c465",
+   "id": "c466",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Qtr INC",
@@ -11223,7 +11245,7 @@
    "page": 12
   },
   {
-   "id": "c466",
+   "id": "c467",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Qtr APP",
@@ -11245,7 +11267,7 @@
    "page": 12
   },
   {
-   "id": "c467",
+   "id": "c468",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Qtr GRS",
@@ -11267,7 +11289,7 @@
    "page": 12
   },
   {
-   "id": "c468",
+   "id": "c469",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Qtr NET",
@@ -11289,7 +11311,7 @@
    "page": 12
   },
   {
-   "id": "c469",
+   "id": "c470",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Cornerstone Core Property Fund Market Value",
@@ -11311,7 +11333,7 @@
    "page": 12
   },
   {
-   "id": "c470",
+   "id": "c471",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Qtr INC",
@@ -11333,7 +11355,7 @@
    "page": 12
   },
   {
-   "id": "c471",
+   "id": "c472",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Qtr APP",
@@ -11355,7 +11377,7 @@
    "page": 12
   },
   {
-   "id": "c472",
+   "id": "c473",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Qtr GRS",
@@ -11377,7 +11399,7 @@
    "page": 12
   },
   {
-   "id": "c473",
+   "id": "c474",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Qtr NET",
@@ -11399,7 +11421,7 @@
    "page": 12
   },
   {
-   "id": "c474",
+   "id": "c475",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Beacon Diversified Property Trust Market Value",
@@ -11421,7 +11443,7 @@
    "page": 12
   },
   {
-   "id": "c475",
+   "id": "c476",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Qtr INC",
@@ -11443,7 +11465,7 @@
    "page": 12
   },
   {
-   "id": "c476",
+   "id": "c477",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Qtr APP",
@@ -11465,7 +11487,7 @@
    "page": 12
   },
   {
-   "id": "c477",
+   "id": "c478",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Qtr GRS",
@@ -11487,7 +11509,7 @@
    "page": 12
   },
   {
-   "id": "c478",
+   "id": "c479",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Qtr NET",
@@ -11509,7 +11531,7 @@
    "page": 12
   },
   {
-   "id": "c479",
+   "id": "c480",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Summit Multifamily Partners Market Value",
@@ -11531,7 +11553,7 @@
    "page": 12
   },
   {
-   "id": "c480",
+   "id": "c481",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Qtr INC",
@@ -11553,7 +11575,7 @@
    "page": 12
   },
   {
-   "id": "c481",
+   "id": "c482",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Qtr APP",
@@ -11575,7 +11597,7 @@
    "page": 12
   },
   {
-   "id": "c482",
+   "id": "c483",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Qtr GRS",
@@ -11597,7 +11619,7 @@
    "page": 12
   },
   {
-   "id": "c483",
+   "id": "c484",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Qtr NET",
@@ -11619,7 +11641,7 @@
    "page": 12
   },
   {
-   "id": "c484",
+   "id": "c485",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Whitfield Diversified Property Fund Market Value",
@@ -11641,7 +11663,7 @@
    "page": 12
   },
   {
-   "id": "c485",
+   "id": "c486",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Qtr INC",
@@ -11663,7 +11685,7 @@
    "page": 12
   },
   {
-   "id": "c486",
+   "id": "c487",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Qtr APP",
@@ -11685,7 +11707,7 @@
    "page": 12
   },
   {
-   "id": "c487",
+   "id": "c488",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Qtr GRS",
@@ -11707,7 +11729,7 @@
    "page": 12
   },
   {
-   "id": "c488",
+   "id": "c489",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Qtr NET",
@@ -11729,7 +11751,7 @@
    "page": 12
   },
   {
-   "id": "c489",
+   "id": "c490",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Silverline Core-Plus Fund Market Value",
@@ -11751,7 +11773,7 @@
    "page": 12
   },
   {
-   "id": "c490",
+   "id": "c491",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Qtr INC",
@@ -11773,7 +11795,7 @@
    "page": 12
   },
   {
-   "id": "c491",
+   "id": "c492",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Qtr APP",
@@ -11795,7 +11817,7 @@
    "page": 12
   },
   {
-   "id": "c492",
+   "id": "c493",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Qtr GRS",
@@ -11817,7 +11839,7 @@
    "page": 12
   },
   {
-   "id": "c493",
+   "id": "c494",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Qtr NET",
@@ -11839,7 +11861,7 @@
    "page": 12
   },
   {
-   "id": "c494",
+   "id": "c495",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Kestrel U.S. Real Estate Fund Market Value",
@@ -11861,7 +11883,7 @@
    "page": 12
   },
   {
-   "id": "c495",
+   "id": "c496",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Qtr INC",
@@ -11883,7 +11905,7 @@
    "page": 12
   },
   {
-   "id": "c496",
+   "id": "c497",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Qtr APP",
@@ -11905,7 +11927,7 @@
    "page": 12
   },
   {
-   "id": "c497",
+   "id": "c498",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Qtr GRS",
@@ -11927,7 +11949,7 @@
    "page": 12
   },
   {
-   "id": "c498",
+   "id": "c499",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Qtr NET",
@@ -11949,7 +11971,7 @@
    "page": 12
   },
   {
-   "id": "c499",
+   "id": "c500",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Redwood Logistics Trust Market Value",
@@ -11971,7 +11993,7 @@
    "page": 12
   },
   {
-   "id": "c500",
+   "id": "c501",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Qtr INC",
@@ -11993,7 +12015,7 @@
    "page": 12
   },
   {
-   "id": "c501",
+   "id": "c502",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Qtr APP",
@@ -12015,7 +12037,7 @@
    "page": 12
   },
   {
-   "id": "c502",
+   "id": "c503",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Qtr GRS",
@@ -12037,7 +12059,7 @@
    "page": 12
   },
   {
-   "id": "c503",
+   "id": "c504",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Qtr NET",
@@ -12059,7 +12081,7 @@
    "page": 12
   },
   {
-   "id": "c504",
+   "id": "c505",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Harborview Industrial Fund Market Value",
@@ -12081,7 +12103,7 @@
    "page": 12
   },
   {
-   "id": "c505",
+   "id": "c506",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Qtr INC",
@@ -12103,7 +12125,7 @@
    "page": 12
   },
   {
-   "id": "c506",
+   "id": "c507",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Qtr APP",
@@ -12125,7 +12147,7 @@
    "page": 12
   },
   {
-   "id": "c507",
+   "id": "c508",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Qtr GRS",
@@ -12147,7 +12169,7 @@
    "page": 12
   },
   {
-   "id": "c508",
+   "id": "c509",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Qtr NET",
@@ -12169,7 +12191,7 @@
    "page": 12
   },
   {
-   "id": "c509",
+   "id": "c510",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Strategic Investments Market Value",
@@ -12191,7 +12213,7 @@
    "page": 12
   },
   {
-   "id": "c510",
+   "id": "c511",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Qtr INC",
@@ -12213,7 +12235,7 @@
    "page": 12
   },
   {
-   "id": "c511",
+   "id": "c512",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Qtr APP",
@@ -12235,7 +12257,7 @@
    "page": 12
   },
   {
-   "id": "c512",
+   "id": "c513",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Qtr GRS",
@@ -12257,7 +12279,7 @@
    "page": 12
   },
   {
-   "id": "c513",
+   "id": "c514",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Qtr NET",
@@ -12279,7 +12301,7 @@
    "page": 12
   },
   {
-   "id": "c514",
+   "id": "c515",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tidewater Distressed Realty Fund Market Value",
@@ -12301,7 +12323,7 @@
    "page": 12
   },
   {
-   "id": "c515",
+   "id": "c516",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Qtr INC",
@@ -12323,7 +12345,7 @@
    "page": 12
   },
   {
-   "id": "c516",
+   "id": "c517",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Qtr APP",
@@ -12345,7 +12367,7 @@
    "page": 12
   },
   {
-   "id": "c517",
+   "id": "c518",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Qtr GRS",
@@ -12367,7 +12389,7 @@
    "page": 12
   },
   {
-   "id": "c518",
+   "id": "c519",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Qtr NET",
@@ -12389,7 +12411,7 @@
    "page": 12
   },
   {
-   "id": "c519",
+   "id": "c520",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ironwood Value-Add Fund III Market Value",
@@ -12411,7 +12433,7 @@
    "page": 12
   },
   {
-   "id": "c520",
+   "id": "c521",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Qtr INC",
@@ -12433,7 +12455,7 @@
    "page": 12
   },
   {
-   "id": "c521",
+   "id": "c522",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Qtr APP",
@@ -12455,7 +12477,7 @@
    "page": 12
   },
   {
-   "id": "c522",
+   "id": "c523",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Qtr GRS",
@@ -12477,7 +12499,7 @@
    "page": 12
   },
   {
-   "id": "c523",
+   "id": "c524",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Qtr NET",
@@ -12499,7 +12521,7 @@
    "page": 12
   },
   {
-   "id": "c524",
+   "id": "c525",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Meridian Opportunity Fund V Market Value",
@@ -12521,7 +12543,7 @@
    "page": 12
   },
   {
-   "id": "c525",
+   "id": "c526",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Qtr INC",
@@ -12543,7 +12565,7 @@
    "page": 12
   },
   {
-   "id": "c526",
+   "id": "c527",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Qtr APP",
@@ -12565,7 +12587,7 @@
    "page": 12
   },
   {
-   "id": "c527",
+   "id": "c528",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Qtr GRS",
@@ -12587,7 +12609,7 @@
    "page": 12
   },
   {
-   "id": "c528",
+   "id": "c529",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Qtr NET",
@@ -12609,7 +12631,7 @@
    "page": 12
   },
   {
-   "id": "c529",
+   "id": "c530",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Blackford Special Situations Fund II Market Value",
@@ -12631,7 +12653,7 @@
    "page": 12
   },
   {
-   "id": "c530",
+   "id": "c531",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Qtr INC",
@@ -12653,7 +12675,7 @@
    "page": 12
   },
   {
-   "id": "c531",
+   "id": "c532",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Qtr APP",
@@ -12675,7 +12697,7 @@
    "page": 12
   },
   {
-   "id": "c532",
+   "id": "c533",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Qtr GRS",
@@ -12697,7 +12719,7 @@
    "page": 12
   },
   {
-   "id": "c533",
+   "id": "c534",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Qtr NET",
@@ -12719,7 +12741,7 @@
    "page": 12
   },
   {
-   "id": "c534",
+   "id": "c535",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northgate Logistics Partners Market Value",
@@ -12741,7 +12763,7 @@
    "page": 12
   },
   {
-   "id": "c535",
+   "id": "c536",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Qtr INC",
@@ -12763,7 +12785,7 @@
    "page": 12
   },
   {
-   "id": "c536",
+   "id": "c537",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Qtr APP",
@@ -12785,7 +12807,7 @@
    "page": 12
   },
   {
-   "id": "c537",
+   "id": "c538",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Qtr GRS",
@@ -12807,7 +12829,7 @@
    "page": 12
   },
   {
-   "id": "c538",
+   "id": "c539",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Qtr NET",
@@ -12829,7 +12851,7 @@
    "page": 12
   },
   {
-   "id": "c539",
+   "id": "c540",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ridgeline Value Fund IV Market Value",
@@ -12851,7 +12873,7 @@
    "page": 12
   },
   {
-   "id": "c540",
+   "id": "c541",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Qtr INC",
@@ -12873,7 +12895,7 @@
    "page": 12
   },
   {
-   "id": "c541",
+   "id": "c542",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Qtr APP",
@@ -12895,7 +12917,7 @@
    "page": 12
   },
   {
-   "id": "c542",
+   "id": "c543",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Qtr GRS",
@@ -12917,7 +12939,7 @@
    "page": 12
   },
   {
-   "id": "c543",
+   "id": "c544",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Qtr NET",
@@ -12939,7 +12961,7 @@
    "page": 12
   },
   {
-   "id": "c544",
+   "id": "c545",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Tactical Investments Market Value",
@@ -12961,7 +12983,7 @@
    "page": 12
   },
   {
-   "id": "c545",
+   "id": "c546",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Qtr INC",
@@ -12983,7 +13005,7 @@
    "page": 12
   },
   {
-   "id": "c546",
+   "id": "c547",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Qtr APP",
@@ -13005,7 +13027,7 @@
    "page": 12
   },
   {
-   "id": "c547",
+   "id": "c548",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Qtr GRS",
@@ -13027,7 +13049,7 @@
    "page": 12
   },
   {
-   "id": "c548",
+   "id": "c549",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Qtr NET",
@@ -13049,7 +13071,7 @@
    "page": 12
   },
   {
-   "id": "c549",
+   "id": "c550",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Vectera Initiated Investments Market Value",
@@ -13071,7 +13093,7 @@
    "page": 12
   },
   {
-   "id": "c550",
+   "id": "c551",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "CPERS Custom Benchmark Qtr NET",
@@ -13093,7 +13115,7 @@
    "page": 12
   },
   {
-   "id": "c551",
+   "id": "c552",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "CPERS Custom Benchmark 1 Year NET",
@@ -13115,7 +13137,7 @@
    "page": 12
   },
   {
-   "id": "c552",
+   "id": "c553",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Apartment share",
@@ -13137,7 +13159,7 @@
    "page": 12
   },
   {
-   "id": "c553",
+   "id": "c554",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Office share",
@@ -13159,7 +13181,7 @@
    "page": 12
   },
   {
-   "id": "c554",
+   "id": "c555",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Industrial share",
@@ -13181,7 +13203,7 @@
    "page": 12
   },
   {
-   "id": "c555",
+   "id": "c556",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Retail share",
@@ -13203,7 +13225,7 @@
    "page": 12
   },
   {
-   "id": "c556",
+   "id": "c557",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Hotel share",
@@ -13225,7 +13247,7 @@
    "page": 12
   },
   {
-   "id": "c557",
+   "id": "c558",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Other share",
@@ -13247,7 +13269,7 @@
    "page": 12
   },
   {
-   "id": "c558",
+   "id": "c559",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Northeast share",
@@ -13269,7 +13291,7 @@
    "page": 12
   },
   {
-   "id": "c559",
+   "id": "c560",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Mideast share",
@@ -13291,7 +13313,7 @@
    "page": 12
   },
   {
-   "id": "c560",
+   "id": "c561",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "East North Central share",
@@ -13313,7 +13335,7 @@
    "page": 12
   },
   {
-   "id": "c561",
+   "id": "c562",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "West North Central share",
@@ -13335,7 +13357,7 @@
    "page": 12
   },
   {
-   "id": "c562",
+   "id": "c563",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Southeast share",
@@ -13357,7 +13379,7 @@
    "page": 12
   },
   {
-   "id": "c563",
+   "id": "c564",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Southwest share",
@@ -13379,7 +13401,7 @@
    "page": 12
   },
   {
-   "id": "c564",
+   "id": "c565",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Mountain share",
@@ -13401,7 +13423,7 @@
    "page": 12
   },
   {
-   "id": "c565",
+   "id": "c566",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Pacific share",
@@ -13423,7 +13445,7 @@
    "page": 12
   },
   {
-   "id": "c566",
+   "id": "c567",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Various-US share",
@@ -13445,7 +13467,7 @@
    "page": 12
   },
   {
-   "id": "c567",
+   "id": "c568",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Ex-US share",
@@ -13467,7 +13489,7 @@
    "page": 12
   },
   {
-   "id": "c568",
+   "id": "c569",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "CPERS Custom Benchmark 1-year net TWR",
@@ -13489,7 +13511,7 @@
    "page": 12
   },
   {
-   "id": "c569",
+   "id": "c570",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "CPERS Custom Benchmark 3-year net TWR",
@@ -13511,7 +13533,7 @@
    "page": 12
   },
   {
-   "id": "c570",
+   "id": "c571",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "CPERS Custom Benchmark 5-year net TWR",
@@ -13533,7 +13555,7 @@
    "page": 12
   },
   {
-   "id": "c571",
+   "id": "c572",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Portfolio 1-year net TWR",
@@ -13555,7 +13577,7 @@
    "page": 12
   },
   {
-   "id": "c572",
+   "id": "c573",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Portfolio 3-year net TWR",
@@ -13577,7 +13599,7 @@
    "page": 12
   },
   {
-   "id": "c573",
+   "id": "c574",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "Portfolio 5-year net TWR",
@@ -13599,7 +13621,7 @@
    "page": 12
   },
   {
-   "id": "c574",
+   "id": "c575",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "fund-level Ex-US exposure",
@@ -13621,7 +13643,7 @@
    "page": 13
   },
   {
-   "id": "c575",
+   "id": "c576",
    "section": "Appendix A: Quarterly Flash Report",
    "kind": "flash",
    "text": "US Portfolio share",
@@ -13643,7 +13665,7 @@
    "page": 13
   },
   {
-   "id": "c576",
+   "id": "c577",
    "section": "Market Update",
    "kind": "chart",
    "text": "U.S. Private Real Estate — Fund Total Return (net): Fund Total Return (net), Latest Qtr",
@@ -13665,7 +13687,7 @@
    "page": 7
   },
   {
-   "id": "c577",
+   "id": "c578",
    "section": "Market Update",
    "kind": "chart",
    "text": "U.S. Private Real Estate — Fund Total Return (net): Fund Total Return (net), 1-Yr",
@@ -13687,7 +13709,7 @@
    "page": 7
   },
   {
-   "id": "c578",
+   "id": "c579",
    "section": "Market Update",
    "kind": "chart",
    "text": "U.S. Private Real Estate — Fund Total Return (net): Fund Total Return (net), 3-Yr",
@@ -13709,7 +13731,7 @@
    "page": 7
   },
   {
-   "id": "c579",
+   "id": "c580",
    "section": "Market Update",
    "kind": "chart",
    "text": "U.S. Private Real Estate — Fund Total Return (net): Fund Total Return (net), 5-Yr",
@@ -13731,7 +13753,7 @@
    "page": 7
   },
   {
-   "id": "c580",
+   "id": "c581",
    "section": "Market Update",
    "kind": "chart",
    "text": "NPI Cap Rate vs. 10-Year Treasury: NPI Val-Wtd Cap Rate, 25Q4",
@@ -13753,7 +13775,7 @@
    "page": 7
   },
   {
-   "id": "c581",
+   "id": "c582",
    "section": "Market Update",
    "kind": "chart",
    "text": "NPI Cap Rate vs. 10-Year Treasury: 10-Yr Treasury Yield, 25Q4",
@@ -13775,7 +13797,7 @@
    "page": 7
   },
   {
-   "id": "c582",
+   "id": "c583",
    "section": "Market Update",
    "kind": "chart",
    "text": "Forecast NOI Growth by Sector (% per year): 2025, Residential",
@@ -13797,7 +13819,7 @@
    "page": 7
   },
   {
-   "id": "c583",
+   "id": "c584",
    "section": "Market Update",
    "kind": "chart",
    "text": "Forecast NOI Growth by Sector (% per year): 2025, Industrial",
@@ -13819,7 +13841,7 @@
    "page": 7
   },
   {
-   "id": "c584",
+   "id": "c585",
    "section": "Market Update",
    "kind": "chart",
    "text": "Forecast NOI Growth by Sector (% per year): 2025, Office",
@@ -13841,7 +13863,7 @@
    "page": 7
   },
   {
-   "id": "c585",
+   "id": "c586",
    "section": "Market Update",
    "kind": "chart",
    "text": "Forecast NOI Growth by Sector (% per year): 2025, Retail",
@@ -13863,7 +13885,7 @@
    "page": 7
   },
   {
-   "id": "c586",
+   "id": "c587",
    "section": "Market Update",
    "kind": "chart",
    "text": "U.S. Industrial — Total Return (net, % annualized): NPI-Industrial, 1-Yr",
@@ -13885,7 +13907,7 @@
    "page": 7
   },
   {
-   "id": "c587",
+   "id": "c588",
    "section": "Market Update",
    "kind": "chart",
    "text": "U.S. Industrial — Total Return (net, % annualized): NPI-Industrial, 3-Yr",
@@ -13907,7 +13929,7 @@
    "page": 7
   },
   {
-   "id": "c588",
+   "id": "c589",
    "section": "Market Update",
    "kind": "chart",
    "text": "U.S. Industrial — Total Return (net, % annualized): NPI-Industrial, 5-Yr",
@@ -13929,7 +13951,7 @@
    "page": 7
   },
   {
-   "id": "c589",
+   "id": "c590",
    "section": "Market Update",
    "kind": "chart",
    "text": "U.S. Residential — Monthly Cost to Own vs. Rent: Cost to Own, 4Q25",
@@ -13951,7 +13973,7 @@
    "page": 7
   },
   {
-   "id": "c590",
+   "id": "c591",
    "section": "Market Update",
    "kind": "chart",
    "text": "U.S. Residential — Monthly Cost to Own vs. Rent: Cost to Rent, 4Q25",
@@ -13973,7 +13995,7 @@
    "page": 7
   },
   {
-   "id": "c591",
+   "id": "c592",
    "section": "Market Update",
    "kind": "chart",
    "text": "U.S. Office — Appraisal vs. Transaction Cap Rate: Appraisal Cap Rate, 25Q4",
@@ -13995,7 +14017,7 @@
    "page": 7
   },
   {
-   "id": "c592",
+   "id": "c593",
    "section": "Market Update",
    "kind": "chart",
    "text": "U.S. Office — Appraisal vs. Transaction Cap Rate: Transaction Cap Rate, 25Q4",
@@ -14017,7 +14039,7 @@
    "page": 7
   },
   {
-   "id": "c593",
+   "id": "c594",
    "section": "Market Update",
    "kind": "chart",
    "text": "Retail: Population vs. Inventory Growth, 2007–2025 (%): Population Growth, Austin",
@@ -14039,7 +14061,7 @@
    "page": 7
   },
   {
-   "id": "c594",
+   "id": "c595",
    "section": "Market Update",
    "kind": "chart",
    "text": "Retail: Population vs. Inventory Growth, 2007–2025 (%): Population Growth, LA",
@@ -14061,7 +14083,7 @@
    "page": 7
   },
   {
-   "id": "c595",
+   "id": "c596",
    "section": "Market Update",
    "kind": "template",
    "text": "dates of the deck's exhibits",
@@ -14101,7 +14123,7 @@
    "page": 7
   },
   {
-   "id": "c596",
+   "id": "c597",
    "section": "Strategic Portfolio",
    "kind": "template",
    "text": "no manager report",
@@ -14123,7 +14145,7 @@
    "page": 5
   },
   {
-   "id": "c597",
+   "id": "c598",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Two assets drove the result. One Financial Plaza (Chicago office) was written back up following a full-floor lease to an investment-grade tenant, reversing part of last year's markdown. Bayfront Apartments (San Diego) appreciated on rent growth as concession burn-off completed. Prairie Logistics (Kansas City) was held flat.",
@@ -14145,7 +14167,7 @@
    "page": 5
   },
   {
-   "id": "c598",
+   "id": "c599",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Two assets drove the result. One Financial Plaza (Chicago office) was written back up following a full-floor lease to an investment-grade tenant, reversing part of last year's markdown. Bayfront Apartments (San Diego) appreciated on rent growth as concession burn-off completed. Prairie Logistics (Kansas City) was held flat.",
@@ -14167,7 +14189,7 @@
    "page": 5
   },
   {
-   "id": "c599",
+   "id": "c600",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: The Fund returned approximately −0.6% net for the quarter. Income of $0.19 million was offset by roughly $0.39 million of depreciation, largely in the office allocation. Net asset value was approximately $49.6 million at quarter-end.",
@@ -14189,7 +14211,7 @@
    "page": 5
   },
   {
-   "id": "c600",
+   "id": "c601",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Two suburban office assets in the Mid-Atlantic were written down on extended lease-up assumptions. The Fund's industrial and residential holdings were broadly stable. Leverage remains elevated at 50.8% LTV, the highest in the Program.",
@@ -14211,7 +14233,7 @@
    "page": 5
   },
   {
-   "id": "c601",
+   "id": "c602",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: The Manager is prioritising deleveraging and has suspended new acquisitions pending two planned dispositions in the second half of 2026.",
@@ -14233,7 +14255,7 @@
    "page": 5
   },
   {
-   "id": "c602",
+   "id": "c603",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: The markdown was concentrated in two assets. Gateway Logistics Center (Dallas) was written down as a large tenant exercised an early-termination option and re-leasing assumptions were extended. Harbor 40 Distribution (Savannah) was marked lower on softening market rents after a wave of competing supply delivered nearby. Cedar Ridge Infill completed its expansion on budget and was held flat.",
@@ -14255,7 +14277,7 @@
    "page": 5
   },
   {
-   "id": "c603",
+   "id": "c604",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: The markdown was concentrated in two assets. Gateway Logistics Center (Dallas) was written down as a large tenant exercised an early-termination option and re-leasing assumptions were extended. Harbor 40 Distribution (Savannah) was marked lower on softening market rents after a wave of competing supply delivered nearby. Cedar Ridge Infill completed its expansion on budget and was held flat.",
@@ -14277,7 +14299,7 @@
    "page": 5
   },
   {
-   "id": "c604",
+   "id": "c605",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: The markdown was concentrated in two assets. Gateway Logistics Center (Dallas) was written down as a large tenant exercised an early-termination option and re-leasing assumptions were extended. Harbor 40 Distribution (Savannah) was marked lower on softening market rents after a wave of competing supply delivered nearby. Cedar Ridge Infill completed its expansion on budget and was held flat.",
@@ -14299,7 +14321,7 @@
    "page": 5
   },
   {
-   "id": "c605",
+   "id": "c606",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: The markdown was concentrated in two assets. Gateway Logistics Center (Dallas) was written down as a large tenant exercised an early-termination option and re-leasing assumptions were extended. Harbor 40 Distribution (Savannah) was marked lower on softening market rents after a wave of competing supply delivered nearby. Cedar Ridge Infill completed its expansion on budget and was held flat.",
@@ -14321,7 +14343,7 @@
    "page": 5
   },
   {
-   "id": "c606",
+   "id": "c607",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Fund Overview & Strategy — First Quarter 2026 Calder Grove Real Estate • Closed-End Value-Add Industrial Fund • Newly Formed ¦ Calder Grove Industrial Partners is a value-add industrial fund targeting shallow-bay and last-mile distribution assets in inland port and intermodal markets. The strategy focuses on acquiring functionally obsolete assets at a discount to replacement cost, repositioning them, and marking below-market rents to market on rollover.",
@@ -14343,7 +14365,7 @@
    "page": 7
   },
   {
-   "id": "c607",
+   "id": "c608",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Calder Grove Industrial Partners is a value-add industrial fund targeting shallow-bay and last-mile distribution assets in inland port and intermodal markets. The strategy focuses on acquiring functionally obsolete assets at a discount to replacement cost, repositioning them, and marking below-market rents to market on rollover.",
@@ -14365,7 +14387,7 @@
    "page": 7
   },
   {
-   "id": "c608",
+   "id": "c609",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Fund Overview & Strategy — First Quarter 2026 Beacon Hill Healthcare Partners • Closed-End Core-Plus Medical Office Fund • Newly Formed ¦ Selected Portfolio Statistics (Quarter-End) | Metric Value | Commitment (this investor) $30,000,000 | Strategy Core-Plus Medical Office | Status Newly committed &mdash; not yet funded | First Close 1Q 2026 | Target Net IRR 9-11%",
@@ -14387,7 +14409,7 @@
    "page": 7
   },
   {
-   "id": "c609",
+   "id": "c610",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Beacon Hill Medical Office Fund acquires on- and near-campus medical office buildings affiliated with investment-grade health systems. The strategy emphasises long-duration leases, high tenant retention, and modest leverage, targeting a return profile weighted toward current income rather than appreciation.",
@@ -14409,7 +14431,7 @@
    "page": 7
   },
   {
-   "id": "c610",
+   "id": "c611",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Fund Overview & Strategy — First Quarter 2026 Auburn Ridge Capital • Closed-End Value-Add Residential Fund • Series II ¦ Auburn Ridge Residential Fund II is the second vintage in Auburn Ridge Capital's residential series, targeting the acquisition and renovation of 1980s and 1990s vintage garden apartments in secondary Sun Belt markets. The strategy emphasises unit-interior renovation, operating-expense reduction, and mark-to-market of below-market rents.",
@@ -14431,7 +14453,7 @@
    "page": 7
   },
   {
-   "id": "c611",
+   "id": "c612",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Auburn Ridge Residential Fund II is the second vintage in Auburn Ridge Capital's residential series, targeting the acquisition and renovation of 1980s and 1990s vintage garden apartments in secondary Sun Belt markets. The strategy emphasises unit-interior renovation, operating-expense reduction, and mark-to-market of below-market rents.",
@@ -14453,7 +14475,7 @@
    "page": 7
   },
   {
-   "id": "c612",
+   "id": "c613",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 2 “Key Themes”: Core real-estate values are stabilizing after the 2023–2024 repricing; U.S. private funds have turned positive over the past year (see exhibits). ¦ Slide 3 “Macro & Capital Markets”: Global macro is stabilizing; core values are recovering following the significant 2023–2024 repricing. ¦ Slide 3 “Macro & Capital Markets”: U.S. private real estate fund returns have moved back into positive territory over the trailing year (exhibit).",
@@ -14484,7 +14506,7 @@
    "page": 7
   },
   {
-   "id": "c613",
+   "id": "c614",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), Latest Qtr: 1% ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 1-Yr: 3.3% ¦ Slide 4 “Return Backdrop — U.S. Private Real Estate”: Trailing 3-year returns still carry the drawdown, but the latest quarter and one-year figures have turned positive.",
@@ -14515,7 +14537,7 @@
    "page": 7
   },
   {
-   "id": "c614",
+   "id": "c615",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 3-Yr: -2.4% ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 5-Yr: 3.3% ¦ Slide 4 “Return Backdrop — U.S. Private Real Estate”: Trailing 3-year returns still carry the drawdown, but the latest quarter and one-year figures have turned positive.",
@@ -14546,7 +14568,7 @@
    "page": 7
   },
   {
-   "id": "c615",
+   "id": "c616",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 5 “Capital Markets — Cap Rates and Rates”: Cap rates have held broadly stable as Treasury yields settled; the spread has re-widened versus the 2024 trough. ¦ Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — NPI Val-Wtd Cap Rate, 25Q4: 4.6% (estimated from the axis) ¦ Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — 10-Yr Treasury Yield, 25Q4: 4.2% (estimated from the axis)",
@@ -14577,7 +14599,7 @@
    "page": 7
   },
   {
-   "id": "c616",
+   "id": "c617",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 3 “Macro & Capital Markets”: Cap rates have largely stabilized while the spread over Treasuries has widened, restoring the real-estate risk premium (exhibit). ¦ Slide 5 “Capital Markets — Cap Rates and Rates”: Cap rates have held broadly stable as Treasury yields settled; the spread has re-widened versus the 2024 trough. ¦ Slide 3 “Macro & Capital Markets”: Transaction activity is rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow.",
@@ -14608,7 +14630,7 @@
    "page": 7
   },
   {
-   "id": "c617",
+   "id": "c618",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 2 “Key Themes”: We favor industrial / logistics and multifamily, remain underweight office, and are selective in retail. ¦ Slide 13 “Positioning Summary”: Tilt toward industrial / logistics and multifamily; underweight office; be selective in retail.",
@@ -14639,7 +14661,7 @@
    "page": 7
   },
   {
-   "id": "c618",
+   "id": "c619",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 6 “Sector Outlook — Forecast NOI Growth”: Residential and industrial lead forecast income growth; office and retail lag across the horizon. ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Residential: 2.2% (estimated from the axis) ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Industrial: 1.7% (estimated from the axis)",
@@ -14670,7 +14692,7 @@
    "page": 7
   },
   {
-   "id": "c619",
+   "id": "c620",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 6 “Sector Outlook — Forecast NOI Growth”: Residential and industrial lead forecast income growth; office and retail lag across the horizon. ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Office: 0.6% (estimated from the axis) ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Retail: 0.2% (estimated from the axis)",
@@ -14701,7 +14723,7 @@
    "page": 7
   },
   {
-   "id": "c620",
+   "id": "c621",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 7 “Industrial & Logistics — Overweight”: Our top overweight: fundamentals remain tight and rent growth is normalizing from double-digit peaks. ¦ Slide 7 “Industrial & Logistics — Overweight”: Vacancy sits well below its long-run average; new supply is moderating after a record delivery wave. ¦ Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 1-Yr: 4.4%",
@@ -14732,7 +14754,7 @@
    "page": 7
   },
   {
-   "id": "c621",
+   "id": "c622",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 3-Yr: 1.6% ¦ Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 5-Yr: 10.2%",
@@ -14754,7 +14776,7 @@
    "page": 7
   },
   {
-   "id": "c622",
+   "id": "c623",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 8 “Residential / Multifamily — Favored”: A widening own-versus-rent affordability gap supports durable rental demand (exhibit). ¦ Slide 8 “Residential / Multifamily — Favored”: Record new deliveries are peaking and set to taper, easing rent pressure. ¦ Slide 8 exhibit “U.S. Residential — Monthly Cost to Own vs. Rent” — Cost to Own, 4Q25: $3,400 ¦ Slide 8 exhibit “U.S. Residential — Monthly Cost to Own vs. Rent” — Cost to Rent, 4Q25: $2,500",
@@ -14785,7 +14807,7 @@
    "page": 7
   },
   {
-   "id": "c623",
+   "id": "c624",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 9 “Office — Underweight”: Transaction cap rates have repriced sharply higher — well above appraisal marks (exhibit). ¦ Slide 9 exhibit “U.S. Office — Appraisal vs. Transaction Cap Rate” — Appraisal Cap Rate, 25Q4: 5.6% (estimated from the axis) ¦ Slide 9 exhibit “U.S. Office — Appraisal vs. Transaction Cap Rate” — Transaction Cap Rate, 25Q4: 7.7% (estimated from the axis)",
@@ -14816,7 +14838,7 @@
    "page": 7
   },
   {
-   "id": "c624",
+   "id": "c625",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 10 “Retail — Selective”: Years of minimal new supply against steady population growth have tightened availability, especially in the Sun Belt (exhibit). ¦ Slide 10 exhibit “Retail: Population vs. Inventory Growth, 2007–2025 (%)” — Population Growth, Austin: 65% (estimated from the axis) ¦ Slide 10 exhibit “Retail: Population vs. Inventory Growth, 2007–2025 (%)” — Population Growth, LA: 0% (estimated from the axis)",
@@ -14847,7 +14869,7 @@
    "page": 7
   },
   {
-   "id": "c625",
+   "id": "c626",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 12 “Risks We Are Monitoring”: A resurgence in rate volatility could re-widen bid-ask spreads and stall the transaction recovery. ¦ Slide 12 “Risks We Are Monitoring”: Refinancing of 2020–2021 vintage debt at higher rates remains a sector-wide overhang, most acute in office. ¦ Slide 12 “Risks We Are Monitoring”: Slower-than-expected supply absorption in select multifamily submarkets.",

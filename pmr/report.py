@@ -16,6 +16,7 @@ from . import contracts as c
 from . import fmt
 from .compute import Facts, FundFacts, Num
 from .contracts import Claim, Fig, Source, norm
+from .entities import canonical
 from .discover import Inputs
 from .flash import Flash
 from .prior_report import Prior
@@ -162,7 +163,7 @@ def build(facts: Facts, inp: Inputs, flash: Flash, prior: Prior | None, template
             for i, s in enumerate(facts.sleeves):
                 title = sleeve_title(s.name, template)
                 L.section = title
-                draft.sections.append(Section(f"sleeve_{i}", title, 1, True, _sleeve(L, P, s, title)))
+                draft.sections.append(Section(f"sleeve_{i}", title, 1, True, _sleeve(L, P, s, title, facts.activity.notes if facts.activity else {})))
             continue
         L.section = spec["title"]
         blocks = builders[spec["key"]]()
@@ -317,14 +318,18 @@ def _performance(L: Ledger, P, facts: Facts, featured_n: int, template: dict) ->
     return out
 
 
-def _fund_line(L: Ledger, f: FundFacts) -> str:
+def _fund_line(L: Ledger, f: FundFacts, note=None) -> str:
     mv = L.cite(f.mv, fmt.usd_m(f.mv.value), f"{f.name} market value")
     ltv = f"{L.cite(f.ltv, fmt.pct(f.ltv.value, 1), f'{f.name} LTV')} LTV" if f.ltv.value is not None else "no LTV reported"
     has_return = f.net_qtr.value is not None
     net = L.cite(f.net_qtr, fmt.pct(f.net_qtr.value), f"{f.name} quarter net return") if has_return else ""
     if not f.roles and f.mv.value == 0:  # a fund wound down to a zero balance is not described as a holding
         tail = f"; the flash reports a {net} net return for the Quarter on its residual balance" if has_return else ""
-        return f"<b>{f.name}</b> had no market value remaining at Quarter-end ({mv}){tail}."
+        logged = ""
+        if note:  # say why, in the committee's own words, where the log records it
+            said = L.quote(Fig(note.text, note.sources["Recommendation"]), f"{f.name}: committee log note", "ic_log")
+            logged = f' The Investment Committee log for the Quarter records: "{said}".'
+        return f"<b>{f.name}</b> had no market value remaining at Quarter-end ({mv}){tail}.{logged}"
     if not f.roles and not has_return:
         return (f"<b>{f.name}</b> had a market value of {mv} at Quarter-end and {ltv}; the flash reports no quarterly "
                 "return for the Fund.")
@@ -340,13 +345,13 @@ def _fund_line(L: Ledger, f: FundFacts) -> str:
             f"value was {mv} at Quarter-end and it carried {ltv}.")
 
 
-def _sleeve(L: Ledger, P, s, title: str) -> list[Block]:
+def _sleeve(L: Ledger, P, s, title: str, notes: dict) -> list[Block]:
     out = [P(f"The {title} represented approximately "
              f"{L.cite(s.mv_pct, fmt.pct(s.mv_pct.value, 1), f'{s.name} share of NAV')} of the Portfolio's market value "
              f"at Quarter-end and generated a {L.cite(s.net_qtr, fmt.pct(s.net_qtr.value), f'{s.name} quarter net return')} "
              f"net return during the Quarter.")]
     for f in s.funds:
-        out.append(P(_fund_line(L, f)))
+        out.append(P(_fund_line(L, f, notes.get(canonical(f.name)[0]))))
         if f.roles:  # featured funds get manager commentary, written later by narrative.py
             out.append(P("", origin="ai", status="pending", slot={"type": "fund_commentary", "subject": f.name}))
     return out

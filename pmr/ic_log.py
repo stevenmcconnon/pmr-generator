@@ -62,6 +62,7 @@ class Activity:
     reversals: list[Reversal] = field(default_factory=list)  # withdrawn or lapsed this quarter
     issues: list[Issue] = field(default_factory=list)
     examined: list[Source] = field(default_factory=list)  # the client's commitment rows, so a count of zero has a source
+    notes: dict[str, Decision] = field(default_factory=dict)  # fund key -> what else the committee recorded this quarter
 
 
 def parse_amount(text: str) -> float | None:
@@ -135,6 +136,10 @@ def activity(decisions: list[Decision], client_names: list[str], quarter: Quarte
     mine = [d for d in decisions if canonical(d.client or "")[0] in clients and norm(d.category) == c.IC_COMMITMENT
             and d.when <= quarter.end]
     act.examined = [d.sources["Committee Action"] for d in mine]
+    for d in sorted(decisions, key=lambda d: (d.when, d.order)):  # e.g. the wind-down of a fund the client holds
+        if (canonical(d.client or "")[0] in clients and norm(d.category) != c.IC_COMMITMENT and d.fund
+                and norm(d.action) == c.IC_APPROVED and quarter.start <= d.when <= quarter.end):
+            act.notes[canonical(d.fund)[0]] = d
     by_fund: dict[str, list[Decision]] = {}
     for d in sorted(mine, key=lambda d: (d.when, d.order)):
         by_fund.setdefault(canonical(d.fund)[0], []).append(d)

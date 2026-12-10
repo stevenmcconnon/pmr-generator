@@ -17,4 +17,3 @@ CPERS 1Q26 — DRAFT — ../pmr_rerun_1Q26/v2_output/CPERS_1Q26/CPERS_1Q26_PMR_D
 
 Cannot be finalized yet: clear the blockers and confirm the items marked 'confirm'.
 Run folder: ../pmr_rerun_1Q26/v2_output/CPERS_1Q26
-.venv/bin/python -m pmr CPERS 1Q26 --inputs ../pmr_rerun_1Q26/package/inputs   4.46s user 0.42s system 200% cpu 2.430 total

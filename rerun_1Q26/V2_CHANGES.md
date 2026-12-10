@@ -24,7 +24,8 @@ histories are still withheld. Where no usable history exists, the section stays 
 - Under the Market Update: "The deck's time-series exhibits end at 4Q25, before the Quarter this report covers; the
   figures taken from them above are as of 4Q25."
 - Tidewater's line now reads "had no market value remaining at Quarter-end ($0.0M); the flash reports a 5.25% net
-  return for the Quarter on its residual balance."
+  return for the Quarter on its residual balance. The Investment Committee log for the Quarter records: 'Note
+  completion of final wind-down and termination of the Fund'." The quotation is a claim tied to its log cell.
 - Review: 9 items to confirm (v1 had 7) and one new warning for the dated exhibits.
 - Every other figure is identical: same funds, roles, totals, compliance results and 19 chart values. The two blockers
   for the IRR and the multiple remain, correctly, so v2 is also held at draft. Narrative wording differs, as it does
@@ -47,13 +48,16 @@ Other places with that shape:
 | Chart readings the two models do not corroborate | Dropped, with a warning that counts them. | Unchanged; already flagged. |
 | Competing decks or competing manager reports for one fund | Withheld, flagged for confirmation, section stays with a notice. | Unchanged; this is a real ambiguity and already visible. |
 
-A smaller change of a different kind: a fund at a zero closing balance is no longer worded as a holding.
+A smaller change of a different kind: a fund at a zero closing balance is no longer worded as a holding, and where the
+committee log has a note on that fund for the quarter, the report quotes it.
 
 ## Not changed, deliberately
 
 - The IRR and multiple blockers. The figures are not in the inputs.
 - Labelling the forecast year on the NOI growth figures. That changes the chart-selection rule and deserves its own
   tests; I would do it next.
+- Detecting a reused deck by comparing its images with last quarter's. Last quarter's deck is not in the package, so
+  v2 goes by the dates on the exhibits themselves.
 - Carrying open approvals across log years. Only the 2026 log is supplied, and the fix needs the prior report's
   activity section read as data.
 - A reviewer override for blockers. A named person could approve publishing without the IRR, with the reason printed
@@ -63,5 +67,5 @@ A smaller change of a different kind: a fund at a zero closing balance is no lon
 ## Where the changes are
 
 `compute.py` (allocation rule, restatement check, horizon warning), `report.py` (`_allocation`, `_fund_line`),
-`narrative.py` (`_date_exhibits`), `prior_report.py` (allocation table), `pipeline.py` (unmatched report warning),
-`template.toml` (four sentences), and three new tests.
+`narrative.py` (`_date_exhibits`), `prior_report.py` (allocation table), `ic_log.py` (committee notes), `pipeline.py` (unmatched report warning),
+`template.toml` (four sentences), and three new tests. The committee-note quotation is checked by the 1Q26 run only; it has no test of its own yet.
