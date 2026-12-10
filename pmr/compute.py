@@ -371,6 +371,18 @@ def compute(flash: Flash, prior: Prior | None, activity: Activity | None, alloca
         issues.append(Issue("warning", "allocation_mismatch", "No allocation history series matches the reporting quarter, "
                             "closing NAV and target allocation. The exhibit is omitted.", "Allocation Over Time"))
 
+    # §1.12: the prior report is the comparison baseline. A history that restates what was printed last quarter is flagged.
+    was = prior.allocation if prior else {}
+    restated = [(q, t, n) for q, t, n in allocation
+                if q in was and (abs(t.value / 1e6 - was[q][0]) > 0.5 or abs(n.value / 1e6 - was[q][1]) > 0.5)]
+    if restated:
+        q, t, n = restated[-1]
+        issues.append(Issue("warning", "allocation_restated", f"The allocation history differs from the prior report for "
+                            f"{len(restated)} earlier quarter(s). For {q} it gives a target of ${t.value / 1e6:,.0f}M and a NAV "
+                            f"of ${n.value / 1e6:,.0f}M; the prior report printed ${was[q][0]:,.0f}M and ${was[q][1]:,.0f}M. "
+                            "The report says so; confirm the restatement.", "Allocation Over Time", needs_ack=True,
+                            sources=[*t.sources, Source(prior.file)]))
+
     checks = _checks(flash)
     for chk in checks:
         if not chk.ok:

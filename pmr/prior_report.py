@@ -42,10 +42,12 @@ class Prior:
     disclosure: Fig | None = None
     contents: list[str] = field(default_factory=list)
     issues: list[Issue] = field(default_factory=list)
+    allocation: dict[str, tuple[float, float]] = field(default_factory=dict)  # quarter -> (target, NAV) in $MM, if tabulated
 
     @property
     def text(self) -> str:
         return "\n".join(p for page in self.pages for p in page)
+
 
     @property
     def has_content(self) -> bool:
@@ -149,6 +151,12 @@ def load(path: Path, rel: str) -> Prior:
         first = doc[0].get_text() if len(doc) else ""
         prior = Prior(rel, Quarter.in_text(first), _paragraphs(doc))
         tables = [(i + 1, t.extract()) for i, pg in enumerate(doc) for t in pg.find_tables().tables]
+        raw = "\n".join(pg.get_text() for pg in doc)
+    # the allocation history as last quarter's report printed it: rows of a quarter code followed by two amounts.
+    # Fewer than three such rows is a chart's axis labels, not a table.
+    rows = {q: (float(t.replace(",", "")), float(n.replace(",", ""))) for q, t, n in re.findall(
+        r"^([1-4]Q\d{2})\s*\n\s*(\d[\d,]*(?:\.\d+)?)\s*\n\s*(\d[\d,]*(?:\.\d+)?)\s*$", raw, re.M)}
+    prior.allocation = rows if len(rows) >= 3 else {}
 
     # a report defines many terms this way ("NOI", "LTV"); the client is the one named on the cover
     m = next((m for m in _CODE.finditer(prior.text) if norm(m.group(1)) in norm(first)), None)

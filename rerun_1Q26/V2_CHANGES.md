@@ -1,6 +1,6 @@
 # v2: what changed, and what else has the same shape
 
-v2 is branch `v2`, started from tag `v1`. Its output from the same inputs is in `v2_output/`. 79 tests pass.
+v2 is branch `v2`, started from tag `v1`. Its output from the same inputs is in `v2_output/`. 81 tests pass.
 
 ## The fix
 
@@ -8,16 +8,27 @@ v2 is branch `v2`, started from tag `v1`. Its output from the same inputs is in 
 differ from the flash, v2 draws the exhibit from the history as supplied, says in the report that the closing figures
 differ, and raises an item that needs a named confirmation and names both figures and their cells. Two competing
 histories are still withheld. Where no usable history exists, the section stays in the report with one line saying so.
-(`compute.py`, `report._allocation`, `template.toml`, one new test.)
+
+## Two things the note said v1 missed, now caught
+
+- **Restated history.** The prior report is the baseline (§1.12). v2 reads the allocation table the prior report
+  printed and compares it with the history. Here it finds all 8 earlier quarters restated (4Q25 target $512M, printed
+  last quarter as $496M), says so in the report, and asks for a named confirmation.
+- **Dated market exhibits.** Where a time-axis exhibit's latest point is earlier than the reporting quarter, v2 says
+  so under the Market Update and warns the reviewer to check the deck is current. Here: slides 5, 8 and 9 end at 4Q25.
 
 ## How the v2 output differs from v1's
 
 - A 13th page: the Allocation Over Time section, with the chart, "$496M to $515M" for the target, the flash's $501.2M
-  beside it, and the sentence flagging the difference. One more item to confirm (8 instead of 7).
+  beside it, and one sentence for each of the two disagreements.
+- Under the Market Update: "The deck's time-series exhibits end at 4Q25, before the Quarter this report covers; the
+  figures taken from them above are as of 4Q25."
 - Tidewater's line now reads "had no market value remaining at Quarter-end ($0.0M); the flash reports a 5.25% net
   return for the Quarter on its residual balance."
+- Review: 9 items to confirm (v1 had 7) and one new warning for the dated exhibits.
 - Every other figure is identical: same funds, roles, totals, compliance results and 19 chart values. The two blockers
-  for the IRR and the multiple remain, correctly. Narrative wording differs, as it does between any two runs.
+  for the IRR and the multiple remain, correctly, so v2 is also held at draft. Narrative wording differs, as it does
+  between any two runs.
 
 ## The shape of the problem
 
@@ -36,14 +47,21 @@ Other places with that shape:
 | Chart readings the two models do not corroborate | Dropped, with a warning that counts them. | Unchanged; already flagged. |
 | Competing decks or competing manager reports for one fund | Withheld, flagged for confirmation, section stays with a notice. | Unchanged; this is a real ambiguity and already visible. |
 
-A second, smaller change of a different kind: a fund at a zero closing balance is no longer worded as a holding.
+A smaller change of a different kind: a fund at a zero closing balance is no longer worded as a holding.
 
 ## Not changed, deliberately
 
 - The IRR and multiple blockers. The figures are not in the inputs.
-- Dating the market figures and labelling the forecast year. That changes the chart-selection rule and deserves its
-  own tests; I would do it next.
-- Comparing restated history against the prior report, and carrying open approvals across log years.
+- Labelling the forecast year on the NOI growth figures. That changes the chart-selection rule and deserves its own
+  tests; I would do it next.
+- Carrying open approvals across log years. Only the 2026 log is supplied, and the fix needs the prior report's
+  activity section read as data.
 - A reviewer override for blockers. A named person could approve publishing without the IRR, with the reason printed
   in the report. I left it out because §1.15 makes a missing required figure a blocker, and a bypass should be your
   policy decision, not mine.
+
+## Where the changes are
+
+`compute.py` (allocation rule, restatement check, horizon warning), `report.py` (`_allocation`, `_fund_line`),
+`narrative.py` (`_date_exhibits`), `prior_report.py` (allocation table), `pipeline.py` (unmatched report warning),
+`template.toml` (four sentences), and three new tests.

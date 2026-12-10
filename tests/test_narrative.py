@@ -123,3 +123,17 @@ def test_chart_selection_never_substitutes_an_interior_point_for_a_missing_endpo
     llm.answers = lambda purpose, provider, parts, n: _chart(7.7) if provider == "anthropic" else None
     evidence, issues = narrative.read_charts(slides, "deck.pptx", llm, 0.15)
     assert not evidence and [i.code for i in issues] == ["chart_not_corroborated"]
+
+
+def test_an_exhibit_that_ends_before_the_reporting_quarter_is_dated_in_the_report():
+    """From the 1Q26 rerun: the deck's charts were last quarter's, and the report stated their figures as current."""
+    from pmr.contracts import Quarter
+    from pmr.report import Draft, Section
+    section = Section("market", "Market Update", 1, False, [])
+    draft = Draft("Client", "C", "1Q26", "First Quarter 2026", {}, [section])
+    point = lambda label: narrative.ChartPoint("Cap rates", "Office", label, 7.7, "%", True, 1, 2)  # noqa: E731
+    readings = [narrative.Evidence("e1", "", Source("deck.pptx", slide=9), "chart", point("25Q4"), headline=True),
+                narrative.Evidence("e2", "", Source("deck.pptx", slide=8), "chart", point("4Q25"), headline=True)]
+    issues = narrative._date_exhibits(draft, section, readings, Quarter.parse("1Q26"), "Exhibits end at {periods}.")
+    assert issues[0].code == "market_dated" and "4Q25" in issues[0].message and "Exhibits end at 4Q25." in section.blocks[-1].text
+    assert narrative._date_exhibits(draft, section, readings, Quarter.parse("4Q25"), "x {periods}") == []  # current: nothing said

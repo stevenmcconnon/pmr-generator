@@ -14,7 +14,7 @@
   position), Kestrel +$1,147,000, Redwood −$950,000 (also second-largest position), Silverline −$316,000. All 92
   footing checks and 9 cross-document checks pass; all 600 claims carry a source.
 - **Missing evidence.** Kestrel is featured and has no manager report; the report says so and invents nothing.
-- **Charts.** The deck's seven images are byte-identical to 4Q25's, and the 19 stated values equal the 4Q25 run's.
+- **Charts.** The deck's seven images are byte-identical to 4Q25's, and the 19 values v1 stated equal the 19 it stated in its own 4Q25 run.
 
 ## What did not, and why
 

@@ -5,8 +5,8 @@
  "pdf": "CPERS_1Q26_PMR_DRAFT.pdf",
  "can_finalize": false,
  "blockers": 2,
- "warnings": 9,
- "awaiting_confirmation": 8,
+ "warnings": 11,
+ "awaiting_confirmation": 9,
  "issues": [
   {
    "id": "if503a6e3",
@@ -44,6 +44,33 @@
      "file": "flash_1Q26.xlsx",
      "sheet": "FundingStatus(Agg)",
      "cell": "G35",
+     "page": null,
+     "slide": null,
+     "note": null
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "i945bc1ec",
+   "level": "warning",
+   "code": "allocation_restated",
+   "message": "The allocation history differs from the prior report for 8 earlier quarter(s). For 4Q25 it gives a target of $512M and a NAV of $436M; the prior report printed $496M and $436M. The report says so; confirm the restatement.",
+   "section": "Allocation Over Time",
+   "needs_ack": true,
+   "sources": [
+    {
+     "file": "allocation_history.xlsx",
+     "sheet": "Allocation History",
+     "cell": "B9",
+     "page": null,
+     "slide": null,
+     "note": null
+    },
+    {
+     "file": "prior_pmr_4Q25.pdf",
+     "sheet": null,
+     "cell": null,
      "page": null,
      "slide": null,
      "note": null
@@ -200,6 +227,41 @@
      "page": null,
      "slide": 10,
      "note": "exhibit 1: Retail: Population vs. Inventory Growth, 2007–2025 (%); read from the image by two models within tolerance"
+    }
+   ],
+   "ack": null
+  },
+  {
+   "id": "i212e96f7",
+   "level": "warning",
+   "code": "market_dated",
+   "message": "The exhibits on slide(s) 5, 8, 9 end at 4Q25, earlier than 1Q26. The Market Update says so; check that this is the current deck.",
+   "section": "Market Update",
+   "needs_ack": false,
+   "sources": [
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 5,
+     "note": "exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance"
+    },
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 8,
+     "note": "exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance"
+    },
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 9,
+     "note": "exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance"
     }
    ],
    "ack": null

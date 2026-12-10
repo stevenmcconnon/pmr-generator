@@ -14062,6 +14062,46 @@
   },
   {
    "id": "c595",
+   "section": "Market Update",
+   "kind": "template",
+   "text": "dates of the deck's exhibits",
+   "value": null,
+   "sources": [
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 5,
+     "note": "exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance",
+     "locator": "market_outlook_1Q26.pptx · slide 5 · exhibit 1: NPI Cap Rate vs. 10-Year Treasury; read from the image by two models within tolerance"
+    },
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 8,
+     "note": "exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance",
+     "locator": "market_outlook_1Q26.pptx · slide 8 · exhibit 1: U.S. Residential — Monthly Cost to Own vs. Rent; read from the image by two models within tolerance"
+    },
+    {
+     "file": "market_outlook_1Q26.pptx",
+     "sheet": null,
+     "cell": null,
+     "page": null,
+     "slide": 9,
+     "note": "exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance",
+     "locator": "market_outlook_1Q26.pptx · slide 9 · exhibit 1: U.S. Office — Appraisal vs. Transaction Cap Rate; read from the image by two models within tolerance"
+    }
+   ],
+   "formula": null,
+   "verified": true,
+   "display": "The deck's time-series exhibits end at 4Q25, before the Quarter this report covers; the figures taken from them above are as of 4Q25.",
+   "page": 7
+  },
+  {
+   "id": "c596",
    "section": "Strategic Portfolio",
    "kind": "template",
    "text": "no manager report",
@@ -14083,7 +14123,7 @@
    "page": 5
   },
   {
-   "id": "c596",
+   "id": "c597",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Two assets drove the result. One Financial Plaza (Chicago office) was written back up following a full-floor lease to an investment-grade tenant, reversing part of last year's markdown. Bayfront Apartments (San Diego) appreciated on rent growth as concession burn-off completed. Prairie Logistics (Kansas City) was held flat.",
@@ -14105,7 +14145,7 @@
    "page": 5
   },
   {
-   "id": "c597",
+   "id": "c598",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Two assets drove the result. One Financial Plaza (Chicago office) was written back up following a full-floor lease to an investment-grade tenant, reversing part of last year's markdown. Bayfront Apartments (San Diego) appreciated on rent growth as concession burn-off completed. Prairie Logistics (Kansas City) was held flat.",
@@ -14127,7 +14167,7 @@
    "page": 5
   },
   {
-   "id": "c598",
+   "id": "c599",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: The Fund returned approximately −0.6% net for the quarter. Income of $0.19 million was offset by roughly $0.39 million of depreciation, largely in the office allocation. Net asset value was approximately $49.6 million at quarter-end.",
@@ -14149,7 +14189,7 @@
    "page": 5
   },
   {
-   "id": "c599",
+   "id": "c600",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: Two suburban office assets in the Mid-Atlantic were written down on extended lease-up assumptions. The Fund's industrial and residential holdings were broadly stable. Leverage remains elevated at 50.8% LTV, the highest in the Program.",
@@ -14171,7 +14211,7 @@
    "page": 5
   },
   {
-   "id": "c600",
+   "id": "c601",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: The Manager is prioritising deleveraging and has suspended new acquisitions pending two planned dispositions in the second half of 2026.",
@@ -14193,7 +14233,7 @@
    "page": 5
   },
   {
-   "id": "c601",
+   "id": "c602",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: The markdown was concentrated in two assets. Gateway Logistics Center (Dallas) was written down as a large tenant exercised an early-termination option and re-leasing assumptions were extended. Harbor 40 Distribution (Savannah) was marked lower on softening market rents after a wave of competing supply delivered nearby. Cedar Ridge Infill completed its expansion on budget and was held flat.",
@@ -14215,7 +14255,7 @@
    "page": 5
   },
   {
-   "id": "c602",
+   "id": "c603",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: The markdown was concentrated in two assets. Gateway Logistics Center (Dallas) was written down as a large tenant exercised an early-termination option and re-leasing assumptions were extended. Harbor 40 Distribution (Savannah) was marked lower on softening market rents after a wave of competing supply delivered nearby. Cedar Ridge Infill completed its expansion on budget and was held flat.",
@@ -14237,7 +14277,7 @@
    "page": 5
   },
   {
-   "id": "c603",
+   "id": "c604",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: The markdown was concentrated in two assets. Gateway Logistics Center (Dallas) was written down as a large tenant exercised an early-termination option and re-leasing assumptions were extended. Harbor 40 Distribution (Savannah) was marked lower on softening market rents after a wave of competing supply delivered nearby. Cedar Ridge Infill completed its expansion on budget and was held flat.",
@@ -14259,7 +14299,7 @@
    "page": 5
   },
   {
-   "id": "c604",
+   "id": "c605",
    "section": "Strategic Portfolio",
    "kind": "manager_report",
    "text": "supported by: The markdown was concentrated in two assets. Gateway Logistics Center (Dallas) was written down as a large tenant exercised an early-termination option and re-leasing assumptions were extended. Harbor 40 Distribution (Savannah) was marked lower on softening market rents after a wave of competing supply delivered nearby. Cedar Ridge Infill completed its expansion on budget and was held flat.",
@@ -14281,7 +14321,7 @@
    "page": 5
   },
   {
-   "id": "c605",
+   "id": "c606",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Fund Overview & Strategy — First Quarter 2026 Calder Grove Real Estate • Closed-End Value-Add Industrial Fund • Newly Formed ¦ Calder Grove Industrial Partners is a value-add industrial fund targeting shallow-bay and last-mile distribution assets in inland port and intermodal markets. The strategy focuses on acquiring functionally obsolete assets at a discount to replacement cost, repositioning them, and marking below-market rents to market on rollover.",
@@ -14303,7 +14343,7 @@
    "page": 7
   },
   {
-   "id": "c606",
+   "id": "c607",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Calder Grove Industrial Partners is a value-add industrial fund targeting shallow-bay and last-mile distribution assets in inland port and intermodal markets. The strategy focuses on acquiring functionally obsolete assets at a discount to replacement cost, repositioning them, and marking below-market rents to market on rollover.",
@@ -14325,7 +14365,7 @@
    "page": 7
   },
   {
-   "id": "c607",
+   "id": "c608",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Fund Overview & Strategy — First Quarter 2026 Beacon Hill Healthcare Partners • Closed-End Core-Plus Medical Office Fund • Newly Formed ¦ Selected Portfolio Statistics (Quarter-End) | Metric Value | Commitment (this investor) $30,000,000 | Strategy Core-Plus Medical Office | Status Newly committed &mdash; not yet funded | First Close 1Q 2026 | Target Net IRR 9-11%",
@@ -14347,7 +14387,7 @@
    "page": 7
   },
   {
-   "id": "c608",
+   "id": "c609",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Beacon Hill Medical Office Fund acquires on- and near-campus medical office buildings affiliated with investment-grade health systems. The strategy emphasises long-duration leases, high tenant retention, and modest leverage, targeting a return profile weighted toward current income rather than appreciation.",
@@ -14369,7 +14409,7 @@
    "page": 7
   },
   {
-   "id": "c609",
+   "id": "c610",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Fund Overview & Strategy — First Quarter 2026 Auburn Ridge Capital • Closed-End Value-Add Residential Fund • Series II ¦ Auburn Ridge Residential Fund II is the second vintage in Auburn Ridge Capital's residential series, targeting the acquisition and renovation of 1980s and 1990s vintage garden apartments in secondary Sun Belt markets. The strategy emphasises unit-interior renovation, operating-expense reduction, and mark-to-market of below-market rents.",
@@ -14391,7 +14431,7 @@
    "page": 7
   },
   {
-   "id": "c610",
+   "id": "c611",
    "section": "Recent Investment Activity",
    "kind": "manager_report",
    "text": "supported by: Auburn Ridge Residential Fund II is the second vintage in Auburn Ridge Capital's residential series, targeting the acquisition and renovation of 1980s and 1990s vintage garden apartments in secondary Sun Belt markets. The strategy emphasises unit-interior renovation, operating-expense reduction, and mark-to-market of below-market rents.",
@@ -14413,7 +14453,7 @@
    "page": 7
   },
   {
-   "id": "c611",
+   "id": "c612",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 2 “Key Themes”: Core real-estate values are stabilizing after the 2023–2024 repricing; U.S. private funds have turned positive over the past year (see exhibits). ¦ Slide 3 “Macro & Capital Markets”: Global macro is stabilizing; core values are recovering following the significant 2023–2024 repricing. ¦ Slide 3 “Macro & Capital Markets”: U.S. private real estate fund returns have moved back into positive territory over the trailing year (exhibit).",
@@ -14444,7 +14484,7 @@
    "page": 7
   },
   {
-   "id": "c612",
+   "id": "c613",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), Latest Qtr: 1% ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 1-Yr: 3.3% ¦ Slide 4 “Return Backdrop — U.S. Private Real Estate”: Trailing 3-year returns still carry the drawdown, but the latest quarter and one-year figures have turned positive.",
@@ -14475,7 +14515,7 @@
    "page": 7
   },
   {
-   "id": "c613",
+   "id": "c614",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 3-Yr: -2.4% ¦ Slide 4 exhibit “U.S. Private Real Estate — Fund Total Return (net)” — Fund Total Return (net), 5-Yr: 3.3% ¦ Slide 4 “Return Backdrop — U.S. Private Real Estate”: Trailing 3-year returns still carry the drawdown, but the latest quarter and one-year figures have turned positive.",
@@ -14506,7 +14546,7 @@
    "page": 7
   },
   {
-   "id": "c614",
+   "id": "c615",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 5 “Capital Markets — Cap Rates and Rates”: Cap rates have held broadly stable as Treasury yields settled; the spread has re-widened versus the 2024 trough. ¦ Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — NPI Val-Wtd Cap Rate, 25Q4: 4.6% (estimated from the axis) ¦ Slide 5 exhibit “NPI Cap Rate vs. 10-Year Treasury” — 10-Yr Treasury Yield, 25Q4: 4.2% (estimated from the axis)",
@@ -14537,7 +14577,7 @@
    "page": 7
   },
   {
-   "id": "c615",
+   "id": "c616",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 3 “Macro & Capital Markets”: Cap rates have largely stabilized while the spread over Treasuries has widened, restoring the real-estate risk premium (exhibit). ¦ Slide 5 “Capital Markets — Cap Rates and Rates”: Cap rates have held broadly stable as Treasury yields settled; the spread has re-widened versus the 2024 trough. ¦ Slide 3 “Macro & Capital Markets”: Transaction activity is rebounding from cyclical lows as rate volatility eases and bid-ask spreads narrow.",
@@ -14568,7 +14608,7 @@
    "page": 7
   },
   {
-   "id": "c616",
+   "id": "c617",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 2 “Key Themes”: We favor industrial / logistics and multifamily, remain underweight office, and are selective in retail. ¦ Slide 13 “Positioning Summary”: Tilt toward industrial / logistics and multifamily; underweight office; be selective in retail.",
@@ -14599,7 +14639,7 @@
    "page": 7
   },
   {
-   "id": "c617",
+   "id": "c618",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 6 “Sector Outlook — Forecast NOI Growth”: Residential and industrial lead forecast income growth; office and retail lag across the horizon. ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Residential: 2.2% (estimated from the axis) ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Industrial: 1.7% (estimated from the axis)",
@@ -14630,7 +14670,7 @@
    "page": 7
   },
   {
-   "id": "c618",
+   "id": "c619",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 6 “Sector Outlook — Forecast NOI Growth”: Residential and industrial lead forecast income growth; office and retail lag across the horizon. ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Office: 0.6% (estimated from the axis) ¦ Slide 6 exhibit “Forecast NOI Growth by Sector (% per year)” — 2025, Retail: 0.2% (estimated from the axis)",
@@ -14661,7 +14701,7 @@
    "page": 7
   },
   {
-   "id": "c619",
+   "id": "c620",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 7 “Industrial & Logistics — Overweight”: Our top overweight: fundamentals remain tight and rent growth is normalizing from double-digit peaks. ¦ Slide 7 “Industrial & Logistics — Overweight”: Vacancy sits well below its long-run average; new supply is moderating after a record delivery wave. ¦ Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 1-Yr: 4.4%",
@@ -14692,7 +14732,7 @@
    "page": 7
   },
   {
-   "id": "c620",
+   "id": "c621",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 3-Yr: 1.6% ¦ Slide 7 exhibit “U.S. Industrial — Total Return (net, % annualized)” — NPI-Industrial, 5-Yr: 10.2%",
@@ -14714,7 +14754,7 @@
    "page": 7
   },
   {
-   "id": "c621",
+   "id": "c622",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 8 “Residential / Multifamily — Favored”: A widening own-versus-rent affordability gap supports durable rental demand (exhibit). ¦ Slide 8 “Residential / Multifamily — Favored”: Record new deliveries are peaking and set to taper, easing rent pressure. ¦ Slide 8 exhibit “U.S. Residential — Monthly Cost to Own vs. Rent” — Cost to Own, 4Q25: $3,400 ¦ Slide 8 exhibit “U.S. Residential — Monthly Cost to Own vs. Rent” — Cost to Rent, 4Q25: $2,500",
@@ -14745,7 +14785,7 @@
    "page": 7
   },
   {
-   "id": "c622",
+   "id": "c623",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 9 “Office — Underweight”: Transaction cap rates have repriced sharply higher — well above appraisal marks (exhibit). ¦ Slide 9 exhibit “U.S. Office — Appraisal vs. Transaction Cap Rate” — Appraisal Cap Rate, 25Q4: 5.6% (estimated from the axis) ¦ Slide 9 exhibit “U.S. Office — Appraisal vs. Transaction Cap Rate” — Transaction Cap Rate, 25Q4: 7.7% (estimated from the axis)",
@@ -14776,7 +14816,7 @@
    "page": 7
   },
   {
-   "id": "c623",
+   "id": "c624",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 10 “Retail — Selective”: Years of minimal new supply against steady population growth have tightened availability, especially in the Sun Belt (exhibit). ¦ Slide 10 exhibit “Retail: Population vs. Inventory Growth, 2007–2025 (%)” — Population Growth, Austin: 65% (estimated from the axis) ¦ Slide 10 exhibit “Retail: Population vs. Inventory Growth, 2007–2025 (%)” — Population Growth, LA: 0% (estimated from the axis)",
@@ -14807,7 +14847,7 @@
    "page": 7
   },
   {
-   "id": "c624",
+   "id": "c625",
    "section": "Market Update",
    "kind": "deck",
    "text": "supported by: Slide 12 “Risks We Are Monitoring”: A resurgence in rate volatility could re-widen bid-ask spreads and stall the transaction recovery. ¦ Slide 12 “Risks We Are Monitoring”: Refinancing of 2020–2021 vintage debt at higher rates remains a sector-wide overhang, most acute in office. ¦ Slide 12 “Risks We Are Monitoring”: Slower-than-expected supply absorption in select multifamily submarkets.",

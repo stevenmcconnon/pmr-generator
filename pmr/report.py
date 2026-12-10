@@ -420,8 +420,9 @@ def _allocation(L: Ledger, P, facts: Facts, template: dict) -> list[Block]:
             f"{m(first[1], f'target {first[0]}')} to {m(last[1], f'target {last[0]}')}. At Quarter-end the flash reports a "
             f"net asset value of {L.cite(n['nav'], fmt.usd_m(n['nav'].value), 'NAV')} against a target of "
             f"{L.cite(n['target'], fmt.usd_m(n['target'].value), 'target allocation')}.")
-    if any(i.code == "allocation_mismatch" for i in facts.issues):
-        text += " " + template["text"]["allocation_differs"]
+    for code in ("allocation_mismatch", "allocation_restated"):  # each disagreement is said in the report, not only flagged
+        if any(i.code == code for i in facts.issues):
+            text += " " + template["text"][code]
     for code, target, nav in facts.allocation:  # the plotted points, so the chart is traceable too
         L.cite(target, fmt.usd_m(target.value, 0), f"allocation history: target {code}")
         L.cite(nav, fmt.usd_m(nav.value, 0), f"allocation history: NAV {code}")

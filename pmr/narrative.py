@@ -303,6 +303,27 @@ def _chart_claims(draft: Draft, section: Section, readings: list[Evidence]) -> l
     return issues
 
 
+def _date_exhibits(draft: Draft, section: Section, readings: list[Evidence], quarter, wording: str) -> list[Issue]:
+    """Where a time-axis exhibit's latest stated point is earlier than the reporting quarter, say so in the report and
+    tell the reviewer: a deck carried over from last quarter otherwise reads as current."""
+    old = {}
+    for e in readings:
+        m = re.fullmatch(r"(?:([1-4])Q(\d{2})|(\d{2})Q([1-4]))", e.point.label.strip()) if e.headline and e.point else None
+        if m:
+            q, yy = int(m.group(1) or m.group(4)), int(m.group(2) or m.group(3))
+            if (2000 + yy, q) < (quarter.year, quarter.q):
+                old.setdefault(f"{q}Q{yy:02d}", []).append(e.source)
+    if not old:
+        return []
+    periods, sources = " and ".join(sorted(old)), list(dict.fromkeys(s for group in old.values() for s in group))
+    cid, said = f"c{len(draft.claims) + 1}", wording.format(periods=periods)
+    draft.claims.append(Claim(cid, section.title, "template", "dates of the deck's exhibits", None, sources, verified=True, display=said))
+    section.blocks.append(Block("note", mark(cid, said), origin="template", id=f"b{len(list(draft.blocks())) + 1}n"))
+    slides = ", ".join(str(s.slide) for s in sources)
+    return [Issue("warning", "market_dated", f"The exhibits on slide(s) {slides} end at {periods}, earlier than {quarter.code}. "
+                  "The Market Update says so; check that this is the current deck.", section.title, sources=sources)]
+
+
 # ---------- the writer-judge loop ----------
 
 class Loop(TypedDict, total=False):
@@ -478,6 +499,7 @@ def narrate(draft: Draft, facts: Facts, docs: list[Doc], slides: list[Slide], de
     if points:
         section = next(s for s in draft.sections if s.key == "market")
         issues += _chart_claims(draft, section, points)
+        issues += _date_exhibits(draft, section, points, facts.quarter, text["market_dated"])
     headline = [e for e in points if e.headline]
 
     def standing(block, key: str, status: str, **kw) -> None:

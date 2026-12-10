@@ -98,3 +98,19 @@ def test_pdf_verification_catches_wrong_table_value_despite_a_correct_duplicate(
         doc.save(altered)
     issues = verify.check(d, altered, tmp_path, started, regions)
     assert [(i.code, i.message.split(" (")[0]) for i in issues] == [("not_in_output", "Row 1")]
+
+
+def test_prior_report_allocation_table_is_read_but_chart_axis_labels_are_not(tmp_path):
+    """The prior report is the baseline (§1.12): a history that restates what it printed has to be noticed."""
+    import pymupdf
+    from pmr import prior_report
+
+    def pdf(name, lines):
+        doc = pymupdf.open()
+        doc.new_page().insert_text((72, 72), "\n".join(["Client Name", "Performance Measurement Report", "Fourth Quarter 2025", *lines]))
+        doc.save(tmp_path / name)
+        return prior_report.load(tmp_path / name, name)
+
+    table = pdf("t.pdf", ["Allocation Over Time", "2Q25", "491", "424", "3Q25", "489", "437", "4Q25", "496", "436"])
+    assert table.allocation == {"2Q25": (491.0, 424.0), "3Q25": (489.0, 437.0), "4Q25": (496.0, 436.0)}
+    assert pdf("c.pdf", ["3Q25", "320", "360"]).allocation == {}
