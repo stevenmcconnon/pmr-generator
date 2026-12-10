@@ -44,3 +44,6 @@ A second, smaller change of a different kind: a fund at a zero closing balance i
 - Dating the market figures and labelling the forecast year. That changes the chart-selection rule and deserves its
   own tests; I would do it next.
 - Comparing restated history against the prior report, and carrying open approvals across log years.
+- A reviewer override for blockers. A named person could approve publishing without the IRR, with the reason printed
+  in the report. I left it out because §1.15 makes a missing required figure a blocker, and a bypass should be your
+  policy decision, not mine.
