@@ -19,7 +19,7 @@ histories are still withheld. Where no usable history exists, the section stays 
 - Every other figure is identical: same funds, roles, totals, compliance results and 19 chart values. The two blockers
   for the IRR and the multiple remain, correctly. Narrative wording differs, as it does between any two runs.
 
-## The shape of the defect
+## The shape of the problem
 
 A rule written to **choose between candidates** was also deciding **whether to show anything**. With one candidate, a
 disagreement between two sources was settled by silently dropping one of them, and the report did not say so. The

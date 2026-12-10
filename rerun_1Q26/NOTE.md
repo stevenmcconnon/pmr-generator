@@ -21,7 +21,7 @@
 1. **Since-inception IRR and equity multiple print "n/a", with two blockers.** The root cause is the input: both
    columns are blank on every row of the 1Q26 flash, workbook and PDF. v1 behaved as designed (§1.15). It did not
    compute them or carry forward last quarter's 9.3% and 1.45x.
-2. **The Allocation Over Time section is missing. This is a v1 defect.** v1 accepts an allocation history only if its
+2. **The Allocation Over Time section is missing. Here v1 was too strict.** v1 accepts an allocation history only if its
    closing target and NAV both match the flash. The history gives a 1Q26 target of $515M; the flash gives $501.2M. The
    rule was written to choose between competing files. With one file it acted as a gate: the exhibit and its heading
    were dropped, and the only trace was a warning that named neither figure.
